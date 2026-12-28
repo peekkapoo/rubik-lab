@@ -20191,7 +20191,7 @@ Error generating stack: ` + x.message + `
     [[0, 0, -1], [[1, y1, -1], [-1, y1, -1], [-1, y0, -1], [1, y0, -1]]],
     [[-1, 0, 0], [[-1, y1, -1], [-1, y1, 1], [-1, y0, 1], [-1, y0, -1]]]
   ];
-  function mascot(deg, mood = "awake", top = "#cdbdff") {
+  function mascot(deg, mood = "awake", top = "#cdbdff", gaze = null) {
     let t = deg * Math.PI / 180, out = [], K = 60 / 3.12, cy = 0.02, xy = (p) => {
       let [x, y] = flat(p);
       return `${(32 + x * K).toFixed(2)},${(32 + (y - cy) * K).toFixed(2)}`;
@@ -20199,8 +20199,11 @@ Error generating stack: ` + x.message + `
     if (lo.slice(0, 2).forEach(([, q]) => poly(q, BODY2, R)), poly(inset2(lo[0][1], 0.2), "#b5dcff", 0.1), poly(inset2(lo[1][1], 0.2), "#b9efd2", 0.1), hi.forEach(([n, q]) => seen(n) && poly(q, BODY2, R)), poly(lid, BODY2, R), poly(inset2(lid, 0.2), top, 0.1), ["#ffffff", "#ffc4d8", "#ffd9a8", "#fbe58f"].forEach((c, i) => seen(hi[i][0]) && poly(inset2(hi[i][1], 0.2), c, 0.1)), (hi[0][0][0] + hi[0][0][2]) * Q2 < 0.3) return out;
     let m = (CUT + TOP) / 2 + 0.06, at2 = (x, y) => turnY([x, y, 1], t), S4 = [-1, -0.6, -0.2, 0.2, 0.6, 1];
     for (let s of [-1, 1]) {
-      let x = s * 0.36;
-      if (mood === "awake") line([at2(x, m - 0.1), at2(x, m + 0.11)], INK, 0.23);
+      let x = s * 0.36, e = gaze ? s * 0.38 : x;
+      if (mood === "awake" && gaze) {
+        let [gx, gy] = gaze, px = e + gx * 0.065, py = m + 0.01 + gy * 0.115;
+        line([at2(e, m - 0.08), at2(e, m + 0.1)], INK, 0.42), line([at2(e, m - 0.08), at2(e, m + 0.1)], "#ffffff", 0.29), line([at2(px, py - 0.02), at2(px, py + 0.02)], INK, 0.18);
+      } else if (mood === "awake") line([at2(x, m - 0.1), at2(x, m + 0.11)], INK, 0.23);
       else if (mood === "blink") line([at2(x - 0.13, m), at2(x + 0.13, m)], INK, 0.12);
       else {
         let g = mood === "happy" ? 1 : -1;
@@ -20313,17 +20316,25 @@ Error generating stack: ` + x.message + `
   // src/mascot.tsx
   var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1), REST = 36, fans = /* @__PURE__ */ new Set(), cheer = () => fans.forEach((f) => f());
   function useHead(follow) {
-    let ref = (0, import_react21.useRef)(null), [deg, setDeg] = (0, import_react21.useState)(REST), turns = (0, import_react21.useRef)(0), sp = (0, import_react21.useRef)(null);
-    sp.current ??= createSpring(REST, { config: { stiffness: 120, damping: 15, rest: 0.05 }, onUpdate: setDeg });
-    let aim = (d) => sp.current.set(d + turns.current * -90);
-    return (0, import_react21.useEffect)(() => () => sp.current?.stop(), []), (0, import_react21.useEffect)(() => {
-      if (!follow || prefersReducedMotion() || !matchMedia("(hover:hover)").matches) return;
+    let ref = (0, import_react21.useRef)(null), [pose, setPose] = (0, import_react21.useState)({ deg: REST, x: 0, y: 0 }), turns = (0, import_react21.useRef)(0), sp = (0, import_react21.useRef)(null), mk2 = (k, v, stiffness, damping, rest) => createSpring(v, { config: { stiffness, damping, rest }, onUpdate: (n) => setPose((p) => ({ ...p, [k]: n })) });
+    sp.current ??= { deg: mk2("deg", REST, 90, 14, 0.05), x: mk2("x", 0, 420, 32, 4e-3), y: mk2("y", 0, 420, 32, 4e-3) };
+    let aim = (d) => sp.current.deg.set(d + turns.current * -90), look = (x, y) => {
+      sp.current.x.set(x), sp.current.y.set(y);
+    };
+    return (0, import_react21.useEffect)(() => () => Object.values(sp.current).forEach((s) => s.stop()), []), (0, import_react21.useEffect)(() => {
+      if (!follow || prefersReducedMotion()) return;
       let f = (e) => {
         let r2 = ref.current?.getBoundingClientRect();
-        r2 && turns.current % 4 === 0 && aim(45 + Math.max(-1, Math.min(1, (e.clientX - r2.left - r2.width / 2) / 420)) * 26);
+        if (!r2 || turns.current % 4) return;
+        let dx = e.clientX - r2.left - r2.width / 2, dy = r2.top + r2.height * 0.48 - e.clientY, l = Math.hypot(dx, dy) || 1, k = Math.min(1, l / 90);
+        look(dx / l * k, dy / l * k), aim(45 + Math.max(-1, Math.min(1, dx / 420)) * 26);
+      }, away = () => {
+        look(0, 0), turns.current % 4 === 0 && aim(REST);
       };
-      return addEventListener("pointermove", f, { passive: !0 }), () => removeEventListener("pointermove", f);
-    }, [follow]), { ref, deg, turn: (n = 1) => (turns.current += n, aim(turns.current % 4 ? 45 : REST), turns.current % 4) };
+      return addEventListener("pointermove", f, { passive: !0 }), addEventListener("pointerdown", f, { passive: !0 }), document.documentElement.addEventListener("pointerleave", away), () => {
+        removeEventListener("pointermove", f), removeEventListener("pointerdown", f), document.documentElement.removeEventListener("pointerleave", away);
+      };
+    }, [follow]), { ref, ...pose, turn: (n = 1) => (turns.current += n, aim(turns.current % 4 ? 45 : REST), turns.current % 4) };
   }
   function Mascot({ size, top = "var(--tint)", mood: forced, head, awake }) {
     let dark = useDark(), own = useHead(!head && !dark && !forced), h = head ?? own, [blink, setBlink] = (0, import_react21.useState)(!1), [joy, setJoy] = (0, import_react21.useState)(!1), was = (0, import_react21.useRef)(dark);
@@ -20354,7 +20365,7 @@ Error generating stack: ` + x.message + `
       }
       was.current = dark;
     }, [dark]);
-    let mood = forced ?? (joy ? "happy" : dark && !awake ? "sleep" : blink ? "blink" : "awake"), shapes = (0, import_react21.useMemo)(() => mascot(h.deg, mood, "T"), [h.deg, mood]);
+    let mood = forced ?? (joy ? "happy" : dark && !awake ? "sleep" : blink ? "blink" : "awake"), shapes = (0, import_react21.useMemo)(() => mascot(h.deg, mood, "T", [h.x, h.y]), [h.deg, h.x, h.y, mood]);
     return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("svg", { ref: h.ref, viewBox: "0 0 64 64", width: size, height: size, className: "mascot", "aria-hidden": "true", children: shapes.map((s, i) => {
       let c = s.c === "T" ? top : s.c === BODY2 ? "var(--mbody)" : s.c;
       return s.k === "poly" ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("polygon", { points: s.pts, fill: c, stroke: c, strokeWidth: s.w, strokeLinejoin: "round" }, i) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("polyline", { points: s.pts, fill: "none", stroke: c, strokeWidth: s.w, strokeLinecap: "round", strokeLinejoin: "round" }, i);

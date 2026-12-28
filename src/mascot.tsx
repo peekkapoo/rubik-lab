@@ -10,17 +10,25 @@ const REST = 36, fans = new Set<() => void>();
 export const cheer = () => fans.forEach((f) => f());
 
 function useHead(follow: boolean) {
-  const ref = useRef<SVGSVGElement>(null), [deg, setDeg] = useState(REST), turns = useRef(0), sp = useRef<SpringHandle | null>(null);
-  sp.current ??= createSpring(REST, { config: { stiffness: 120, damping: 15, rest: 0.05 } as never, onUpdate: setDeg });
-  const aim = (d: number) => sp.current!.set(d + turns.current * -90);
-  useEffect(() => () => sp.current?.stop(), []);
+  const ref = useRef<SVGSVGElement>(null), [pose, setPose] = useState({ deg: REST, x: 0, y: 0 }), turns = useRef(0), sp = useRef<Record<"deg" | "x" | "y", SpringHandle> | null>(null);
+  // Con ngươi nhanh hơn đầu: mắt liếc trước, đầu quay theo sau.
+  const mk = (k: "deg" | "x" | "y", v: number, stiffness: number, damping: number, rest: number) => createSpring(v, { config: { stiffness, damping, rest } as never, onUpdate: (n) => setPose((p) => ({ ...p, [k]: n })) });
+  sp.current ??= { deg: mk("deg", REST, 90, 14, 0.05), x: mk("x", 0, 420, 32, 0.004), y: mk("y", 0, 420, 32, 0.004) };
+  const aim = (d: number) => sp.current!.deg.set(d + turns.current * -90), look = (x: number, y: number) => { sp.current!.x.set(x); sp.current!.y.set(y); };
+  useEffect(() => () => Object.values(sp.current!).forEach((s) => s.stop()), []);
   useEffect(() => {
-    if (!follow || prefersReducedMotion() || !matchMedia("(hover:hover)").matches) return;
-    const f = (e: PointerEvent) => { const r = ref.current?.getBoundingClientRect(); if (r && turns.current % 4 === 0) aim(45 + Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 420)) * 26); };
-    addEventListener("pointermove", f, { passive: true });
-    return () => removeEventListener("pointermove", f);
+    if (!follow || prefersReducedMotion()) return;
+    const f = (e: PointerEvent) => {
+      const r = ref.current?.getBoundingClientRect();
+      if (!r || turns.current % 4) return;
+      const dx = e.clientX - r.left - r.width / 2, dy = r.top + r.height * 0.48 - e.clientY, l = Math.hypot(dx, dy) || 1, k = Math.min(1, l / 90); // con trỏ ở gần thì mắt chỉ liếc nhẹ
+      look((dx / l) * k, (dy / l) * k); aim(45 + Math.max(-1, Math.min(1, dx / 420)) * 26);
+    };
+    const away = () => { look(0, 0); if (turns.current % 4 === 0) aim(REST); };
+    addEventListener("pointermove", f, { passive: true }); addEventListener("pointerdown", f, { passive: true }); document.documentElement.addEventListener("pointerleave", away);
+    return () => { removeEventListener("pointermove", f); removeEventListener("pointerdown", f); document.documentElement.removeEventListener("pointerleave", away); };
   }, [follow]); // eslint-disable-line
-  return { ref, deg, turn: (n = 1) => { turns.current += n; aim(turns.current % 4 ? 45 : REST); return turns.current % 4; } };
+  return { ref, ...pose, turn: (n = 1) => { turns.current += n; aim(turns.current % 4 ? 45 : REST); return turns.current % 4; } };
 }
 export function Mascot({ size, top = "var(--tint)", mood: forced, head, awake }: { size: number; top?: string; mood?: Mood; head?: ReturnType<typeof useHead>; awake?: boolean }) {
   const dark = useDark(), own = useHead(!head && !dark && !forced), h = head ?? own, [blink, setBlink] = useState(false), [joy, setJoy] = useState(false), was = useRef(dark);
@@ -32,7 +40,7 @@ export function Mascot({ size, top = "var(--tint)", mood: forced, head, awake }:
   const smile = (ms: number) => { setJoy(true); return window.setTimeout(() => setJoy(false), ms); };
   useEffect(() => { let t = 0; const f = () => { clearTimeout(t); t = smile(2200); h.turn(4); }; fans.add(f); return () => { fans.delete(f); clearTimeout(t); }; }, []); // eslint-disable-line
   useEffect(() => { if (was.current && !dark) { was.current = dark; const t = smile(1100); return () => clearTimeout(t); } was.current = dark; }, [dark]); // vừa bật đèn: tỉnh dậy
-  const mood: Mood = forced ?? (joy ? "happy" : dark && !awake ? "sleep" : blink ? "blink" : "awake"), shapes = useMemo(() => mascot(h.deg, mood, "T"), [h.deg, mood]);
+  const mood: Mood = forced ?? (joy ? "happy" : dark && !awake ? "sleep" : blink ? "blink" : "awake"), shapes = useMemo(() => mascot(h.deg, mood, "T", [h.x, h.y]), [h.deg, h.x, h.y, mood]);
   return (
     <svg ref={h.ref} viewBox="0 0 64 64" width={size} height={size} className="mascot" aria-hidden="true">
       {shapes.map((s, i) => { const c = s.c === "T" ? top : s.c === BODY ? "var(--mbody)" : s.c; return s.k === "poly" ? <polygon key={i} points={s.pts} fill={c} stroke={c} strokeWidth={s.w} strokeLinejoin="round" /> : <polyline key={i} points={s.pts} fill="none" stroke={c} strokeWidth={s.w} strokeLinecap="round" strokeLinejoin="round" />; })}

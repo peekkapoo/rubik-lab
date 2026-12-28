@@ -16,8 +16,9 @@ const SIDES = (y0: number, y1: number): [V, V[]][] => [
   [[0, 0, 1], [[-1, y1, 1], [1, y1, 1], [1, y0, 1], [-1, y0, 1]]], [[1, 0, 0], [[1, y1, 1], [1, y1, -1], [1, y0, -1], [1, y0, 1]]],
   [[0, 0, -1], [[1, y1, -1], [-1, y1, -1], [-1, y0, -1], [1, y0, -1]]], [[-1, 0, 0], [[-1, y1, -1], [-1, y1, 1], [-1, y0, 1], [-1, y0, -1]]],
 ];
-/** deg = 45 là nhìn thẳng. Lớn hơn thì quay sang phải người xem. Kết quả nằm trong khung 64 × 64. */
-export function mascot(deg: number, mood: Mood = "awake", top = "#cdbdff"): Shape[] {
+/** gaze: hướng con ngươi, mỗi chiều từ -1 đến 1 (phải, lên). null là mắt chấm đơn giản, dùng cho logo nhỏ.
+ *  deg = 45 là nhìn thẳng. Lớn hơn thì quay sang phải người xem. Kết quả nằm trong khung 64 × 64. */
+export function mascot(deg: number, mood: Mood = "awake", top = "#cdbdff", gaze: [number, number] | null = null): Shape[] {
   const t = (deg * Math.PI) / 180, out: Shape[] = [], K = 60 / 3.12, cy = 0.02;
   const xy = (p: V) => { const [x, y] = flat(p); return `${(32 + x * K).toFixed(2)},${(32 + (y - cy) * K).toFixed(2)}`; };
   const poly = (q: V[], c: string, r: number) => out.push({ k: "poly", pts: q.map(xy).join(" "), c, w: +(2 * r * K).toFixed(2) });
@@ -33,7 +34,12 @@ export function mascot(deg: number, mood: Mood = "awake", top = "#cdbdff"): Shap
   const m = (CUT + TOP) / 2 + 0.06, at = (x: number, y: number) => turnY([x, y, 1], t), S = [-1, -0.6, -0.2, 0.2, 0.6, 1];
   for (const s of [-1, 1]) {
     const x = s * 0.36;
-    if (mood === "awake") line([at(x, m - 0.1), at(x, m + 0.11)], INK, 0.23);
+    const e = gaze ? s * 0.38 : x;
+    if (mood === "awake" && gaze) {
+      const [gx, gy] = gaze, px = e + gx * 0.065, py = m + 0.01 + gy * 0.115;
+      line([at(e, m - 0.08), at(e, m + 0.1)], INK, 0.42); line([at(e, m - 0.08), at(e, m + 0.1)], "#ffffff", 0.29);
+      line([at(px, py - 0.02), at(px, py + 0.02)], INK, 0.18);
+    } else if (mood === "awake") line([at(x, m - 0.1), at(x, m + 0.11)], INK, 0.23);
     else if (mood === "blink") line([at(x - 0.13, m), at(x + 0.13, m)], INK, 0.12);
     else { const g = mood === "happy" ? 1 : -1; line(S.map((d) => at(x + d * 0.17, m + (g > 0 ? -0.05 : 0.07) + g * 0.14 * (1 - d * d))), INK, 0.12); }
     line([at(s * 0.66 - 0.03, m - 0.27), at(s * 0.66 + 0.03, m - 0.27)], "#ff9fbd", 0.17);
