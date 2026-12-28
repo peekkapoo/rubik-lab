@@ -1,0 +1,24 @@
+{
+  "name": "rubik-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trang học giải Rubik bằng tiếng Việt cho chín loại khối, có mô phỏng 3D.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/verify.mjs",
+    "start": "npx --yes serve docs"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
