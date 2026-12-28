@@ -179,7 +179,7 @@ export function Roadmap({ go }: { go: Go }) {
   const total = ORDER.length * STAGES.length, got = ok.length;
   return (
     <>
-      <header className="lead home"><div><h2>Lộ trình học Rubik</h2><p>Chín khối, mỗi khối sáu chặng giống nhau. Học xong một chặng thì tự kiểm rồi mới đi tiếp.</p>
+      <header className="lead home"><div><h2 lang="en">Plot twist: you solve it.</h2><p>Lộ trình học Rubik cho chín loại khối, mỗi khối sáu chặng. Học xong một chặng thì tự kiểm rồi mới đi tiếp.</p>
         <div className="row"><Button size="lg" onClick={() => go(last[0], last[1])}>{seen ? `Học tiếp: ${nameOf(last[0])}, ${lt.t.toLowerCase()}` : "Bắt đầu với 3×3"}</Button></div>
         <p className="tot"><b><AnimatedNumber value={got} /></b> trên {total} chặng đã đạt</p></div><MascotHero /></header>
       <section><h3>Bạn đang ở đâu?</h3>

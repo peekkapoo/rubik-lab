@@ -1,4 +1,5 @@
 // Vẽ khối Rubik 3D lên canvas 2D. Chuyển động dùng lò xo createSpring của Knowns UI.
+import { setZoom, Zoom } from "./zoom";
 import { createSpring, prefersReducedMotion, SPRING, type SpringHandle } from "@/registry/knowns/lib/knowns/motion";
 import { key, kind, type Cube, type Move, type Sticker, type V3 } from "./engine";
 
@@ -29,7 +30,10 @@ export class Scene {
   private dirty = false; private raf = 0;
   private hits: { s: Sticker; q: number[][] }[] = [];
 
+  private end = new AbortController();
+  private zoom: Zoom;
   constructor(private cv: HTMLCanvasElement) {
+    this.zoom = new Zoom(cv, () => this.mark(), this.end.signal);
     this.g = cv.getContext("2d")!;
     const paint = () => this.mark();
     this.yaw = createSpring(HOME.yaw, { config: { ...SPRING.glide, rest: 0.0005 } as never, onUpdate: paint });
@@ -55,7 +59,8 @@ export class Scene {
   }
   jump(c: Cube) { this.queue = []; this.cur?.sp.stop(); this.cur = null; this.cube = c; this.mark(); }
   explode(v: number) { this.gap.set(v); }
-  home() { this.yaw.set(HOME.yaw); this.pitch.set(HOME.pitch); }
+  home() { this.yaw.set(HOME.yaw); this.pitch.set(HOME.pitch); setZoom(1); }
+  dispose() { this.end.abort(); }
   animate(m: Move, next: Cube, speed: number, cb?: () => void) {
     this.queue.push({ m, speed, cb: () => { this.cube = next; cb?.(); } });
     if (!this.cur) this.pump();
@@ -81,7 +86,7 @@ export class Scene {
   }
   private proj(v: V3) {
     const [x, y, z] = this.cam(v), d = 12.5;
-    const f = (Math.min(this.w, this.h * 1.02) / (5.5 + this.gap.value * 4.7)) * d;
+    const f = (Math.min(this.w, this.h * 1.02) / (5.5 + this.gap.value * 4.7)) * d * this.zoom.value;
     return [this.w / 2 + (x * f) / (d - z), this.h * 0.49 - (y * f) / (d - z)];
   }
   private poly(q: number[][], fill: string, stroke?: boolean, round = 0) {
@@ -105,7 +110,7 @@ export class Scene {
     const gap = Math.max(0, this.gap.value), e = 1 + gap * 1.25;
     const c = this.cur, ax = c ? c.m.axis : 1;
     // Bóng đổ trên sàn
-    const fl = this.proj([0, -1.5 * e - 0.55, 0]), rx = Math.min(w, h) * (0.3 + gap * 0.03);
+    const fl = this.proj([0, -1.5 * e - 0.55, 0]), rx = Math.min(w, h) * (0.3 + gap * 0.03) * this.zoom.value;
     g.fillStyle = mix(this.ground, "#000000", 0.1);
     g.beginPath(); g.ellipse(fl[0], fl[1], rx, rx * Math.max(0.12, Math.sin(Math.abs(this.pitch.value))) * 0.72, 0, 0, 7); g.fill();
 
@@ -176,9 +181,11 @@ export class Scene {
     cv.addEventListener("pointerdown", (e) => {
       const [x, y] = pos(e);
       cv.setPointerCapture(e.pointerId);
+      if (this.zoom.pinching) { st = null; return; }
       st = { x, y, s: this.busy ? null : this.hit(x, y), yaw: this.yaw.value, pitch: this.pitch.value, done: false };
     });
     cv.addEventListener("pointermove", (e) => {
+      if (this.zoom.pinching) return;
       const [x, y] = pos(e);
       if (!st) { cv.style.cursor = this.hit(x, y) ? "grab" : "move"; return; }
       if (st.done) return;

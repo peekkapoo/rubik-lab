@@ -1,4 +1,5 @@
 // Vẽ mọi khối trong twisty.ts. Mỗi lát sau khi cắt là một khối lồi, nên vẽ lát xa trước, lát gần sau là đủ.
+import { setZoom, Zoom } from "./zoom";
 import { createSpring, SPRING, type SpringHandle } from "@/registry/knowns/lib/knowns/motion";
 import { around, section, type P3, type Puzzle, type Turn } from "./twisty";
 import { PAINT } from "./scene";
@@ -17,7 +18,10 @@ export class PScene {
   private queue: { t: Turn; speed: number; cb: () => void }[] = [];
   private cur: { t: Turn; k: number; sp: SpringHandle; cb: () => void } | null = null;
   private hits: { i: number; q: number[][] }[] = [];
+  private end = new AbortController();
+  private zoom: Zoom;
   constructor(private cv: HTMLCanvasElement) {
+    this.zoom = new Zoom(cv, () => this.mark(), this.end.signal);
     this.g = cv.getContext("2d")!;
     const o = () => ({ config: { ...SPRING.glide, rest: 0.0005 } as never, onUpdate: () => this.mark() });
     this.yaw = createSpring(-0.6, o()); this.pitch = createSpring(0.5, o());
@@ -25,8 +29,10 @@ export class PScene {
   }
   private size() { const r = this.cv.getBoundingClientRect(); this.dpr = Math.min(2.5, devicePixelRatio || 1); this.w = r.width; this.h = r.height; this.cv.width = Math.round(r.width * this.dpr); this.cv.height = Math.round(r.height * this.dpr); this.draw(); }
   mark() { if (this.dirty) return; this.dirty = true; requestAnimationFrame(() => { this.dirty = false; this.draw(); }); }
-  show(p: Puzzle, st: number[]) { const other = this.puz !== p; this.queue = []; this.cur?.sp.stop(); this.cur = null; this.puz = p; this.st = st; if (other) { this.yaw.jump(p.view.yaw - 0.5); this.home(); } this.mark(); }
-  home() { this.yaw.set(this.puz.view.yaw); this.pitch.set(this.puz.view.pitch); }
+  show(p: Puzzle, st: number[]) { const other = this.puz !== p; this.queue = []; this.cur?.sp.stop(); this.cur = null; this.puz = p; this.st = st; if (other) { this.yaw.jump(p.view.yaw - 0.5); this.face(); } this.mark(); }
+  private face() { this.yaw.set(this.puz.view.yaw); this.pitch.set(this.puz.view.pitch); }
+  home() { this.face(); setZoom(1); }
+  dispose() { this.end.abort(); }
   animate(t: Turn, next: number[], speed: number, cb?: () => void) { this.queue.push({ t, speed, cb: () => { this.st = next; cb?.(); } }); if (!this.cur) this.pump(); }
   private pump() {
     const n = this.queue.shift(); if (!n) return;
@@ -34,7 +40,7 @@ export class PScene {
     cur.sp = createSpring(0, { config: { stiffness: 210 * s * s, damping: 26 * s, rest: 0.004 } as never, onUpdate: (v) => { cur.k = v; this.mark(); }, onRest: () => { if (this.cur !== cur) return; this.cur = null; cur.cb(); this.mark(); if (!this.cur) this.pump(); } });
     this.cur = cur; cur.sp.set(1);
   }
-  private proj(v: P3) { const [x, y, z] = cam(v, this.yaw.value, this.pitch.value), f = (Math.min(this.w, this.h * 1.02) / this.puz.view.fit) * D; return [this.w / 2 + (x * f) / (D - z), this.h * (this.puz.id === "pyra" ? 0.56 : 0.49) - (y * f) / (D - z)]; }
+  private proj(v: P3) { const [x, y, z] = cam(v, this.yaw.value, this.pitch.value), f = (Math.min(this.w, this.h * 1.02) / this.puz.view.fit) * D * this.zoom.value; return [this.w / 2 + (x * f) / (D - z), this.h * (this.puz.id === "pyra" ? 0.56 : 0.49) - (y * f) / (D - z)]; }
   private path(q: number[][], fill: string, round: boolean) {
     const g = this.g, n = q.length; g.beginPath();
     q.forEach((p, i) => {
@@ -48,7 +54,7 @@ export class PScene {
   draw() {
     const { g, w, h, puz } = this; if (!w || !puz) return;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, w, h);
-    const low = Math.min(...puz.cells.map((c) => c.c[1])), fl = this.proj([0, low - 0.5, 0]), rx = Math.min(w, h) * 0.3;
+    const low = Math.min(...puz.cells.map((c) => c.c[1])), fl = this.proj([0, low - 0.5, 0]), rx = Math.min(w, h) * 0.3 * this.zoom.value;
     g.fillStyle = dim(this.ground, 0.1); g.beginPath(); g.ellipse(fl[0], fl[1], rx, rx * Math.max(0.12, Math.sin(Math.abs(this.pitch.value))) * 0.72, 0, 0, 7); g.fill();
     // Mắt nhìn trong hệ tọa độ của khối
     const a = this.pitch.value, b = this.yaw.value, ey = Math.sin(a) * D, ez = Math.cos(a) * D, eye: P3 = [-Math.sin(b) * ez, ey, Math.cos(b) * ez];
@@ -83,8 +89,9 @@ export class PScene {
   private pointer() {
     const cv = this.cv; let s: { x: number; y: number; i: number; yaw: number; pitch: number; done: boolean } | null = null;
     const at = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.addEventListener("pointerdown", (e) => { const [x, y] = at(e); cv.setPointerCapture(e.pointerId); s = { x, y, i: this.cur ? -1 : this.hit(x, y), yaw: this.yaw.value, pitch: this.pitch.value, done: false }; });
+    cv.addEventListener("pointerdown", (e) => { const [x, y] = at(e); cv.setPointerCapture(e.pointerId); if (this.zoom.pinching) { s = null; return; } s = { x, y, i: this.cur ? -1 : this.hit(x, y), yaw: this.yaw.value, pitch: this.pitch.value, done: false }; });
     cv.addEventListener("pointermove", (e) => {
+      if (this.zoom.pinching) return;
       const [x, y] = at(e); if (!s) { cv.style.cursor = this.hit(x, y) >= 0 ? "grab" : "move"; return; } if (s.done) return;
       const dx = x - s.x, dy = y - s.y;
       if (s.i < 0) { this.yaw.jump(s.yaw + dx * 0.009); this.pitch.jump(Math.max(-1.35, Math.min(1.35, s.pitch + dy * 0.009))); return; }

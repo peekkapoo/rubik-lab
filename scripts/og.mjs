@@ -10,8 +10,8 @@ const hero = mascot(26, "awake", "#cdbdff", [-0.9, 0.1]).map((s) => s.k === "pol
 const F = process.env.FONTS ?? "node_modules/@fontsource", face = (n, w, p) => ["vietnamese", "latin"].map((s) => `@font-face{font-family:${n}${s[0]};src:url("${pathToFileURL(path.resolve(F, p, "files", `${p}-${s}-${w}-normal.woff2`)).href}")}`).join("");
 fs.writeFileSync("og.html", `<!doctype html><meta charset="utf-8"><style>${face("D", 800, "m-plus-rounded-1c")}${face("B", 500, "be-vietnam-pro")}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#fff;color:#111;overflow:hidden;position:relative}
-h1{font:800 128px/1.05 Dl,Dv;letter-spacing:-2px;position:absolute;left:72px;top:104px}p{font:500 35px/1.42 Bl,Bv;position:absolute;left:78px;top:268px;width:600px;color:#333;text-wrap:balance}
+h1{font:800 128px/1.05 Dl,Dv;letter-spacing:-2px;position:absolute;left:72px;top:92px}p{font:800 46px/1.2 Dl,Dv;position:absolute;left:76px;top:252px}small{font:500 29px/1.3 Bl,Bv;position:absolute;left:78px;top:326px;color:#444}
 .m{position:absolute;right:52px;top:12px;width:436px;height:436px;overflow:visible}ul{position:absolute;inset:auto 0 0 0;height:172px;display:grid;grid-template-columns:repeat(9,1fr);padding:0;list-style:none}
 li{display:grid;justify-items:center;align-content:center;gap:4px;font:800 19px/1 Dl,Dv}li svg{width:96px;height:96px}</style>
-<h1>Học Rubik</h1><p>Chín loại khối, từ lượt xoay đầu tiên đến nâng cao</p><svg class="m" viewBox="0 0 64 64">${hero}</svg>
+<h1>Rubic Lab</h1><p>Plot twist: you solve it.</p><small>Học 9 loại khối bằng tiếng Việt</small><svg class="m" viewBox="0 0 64 64">${hero}</svg>
 <ul>${ORDER.map((id) => `<li style="background:${TINT[id]}">${thumb(id)}${nameOf(id)}</li>`).join("")}</ul>`);

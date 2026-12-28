@@ -18,6 +18,7 @@ import { Menu } from "@/registry/knowns/ui/knowns/menu";
 import { f2l, STEPS } from "./steps";
 import { F2L } from "./f2l";
 import { I, Icon, Pause, Play, save, store } from "./ui";
+import { setZoom, useZoom, ZMAX, ZMIN, zoomBy } from "./zoom";
 import { cheer, Mascot } from "./mascot";
 import { flipTheme, startTheme, useDark } from "./theme";
 import { originFromEvent, SunMoonIcon } from "@/registry/knowns/ui/knowns/theme-toggle";
@@ -49,6 +50,14 @@ function ThemeButton() {
   const dark = useDark(), t = dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối";
   return <Button size="lg" variant="secondary" className="theme" icon={<SunMoonIcon dark={dark} />} aria-label={t} title={t} onClick={(e) => flipTheme(originFromEvent(e))} />;
 }
+function ZoomButtons() {
+  const z = useZoom();
+  return <div className="zoom" role="group" aria-label="Phóng to, thu nhỏ khối">
+    <Button size="lg" variant="secondary" icon={<Icon d="M8 3.5v9M3.5 8h9" />} aria-label="Phóng to" title="Phóng to" onClick={() => zoomBy(z >= ZMAX ? 1 : 1.25)} />
+    <button type="button" className="pct" aria-label={`Đang ở ${Math.round(z * 100)} phần trăm. Về cỡ gốc`} title="Về cỡ gốc" onClick={() => setZoom(1)}>{Math.round(z * 100)}%</button>
+    <Button size="lg" variant="secondary" icon={<Icon d="M3.5 8h9" />} aria-label="Thu nhỏ" title="Thu nhỏ" onClick={() => zoomBy(z <= ZMIN ? 1 : 0.8)} />
+  </div>;
+}
 const useBoth = (other: boolean) => { const a = useStage(), b = usePStage(); return other ? b : a; };
 function StageView({ other }: { other: boolean }) {
   const s = useBoth(other), st = other ? pstage : stage, cv = useRef<HTMLCanvasElement>(null), strip = useRef<HTMLDivElement>(null), root = useRef<HTMLElement>(null);
@@ -58,7 +67,7 @@ function StageView({ other }: { other: boolean }) {
     paint(); st.attach(sc as never);
     const mo = new MutationObserver(paint); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     document.fonts?.ready.then(() => sc.mark());
-    return () => { mo.disconnect(); st.detach(); };
+    return () => { mo.disconnect(); st.detach(); sc.dispose(); };
   }, []); // eslint-disable-line
   useEffect(() => {
     const el = strip.current, b = el?.children[Math.max(0, s.pos - 1)] as HTMLElement | undefined;
@@ -68,9 +77,9 @@ function StageView({ other }: { other: boolean }) {
   const n = s.item.moves.length, free = s.free.length;
   return (
     <aside className="stage" ref={root} aria-label="Khối Rubik mô phỏng">
-      <header><div className="ttl"><h1><a href="#lo-trinh"><Mascot size={44} />Học Rubik</a></h1><p><SwapText value={s.item.id + s.item.hidden}><b>{s.item.hidden ? "Ca này là gì?" : s.item.title}</b>{s.item.note && !s.item.hidden && <span>{s.item.note}</span>}</SwapText></p></div>
+      <header><div className="ttl"><h1><a href="#lo-trinh"><Mascot size={44} />Rubic Lab</a></h1><p><SwapText value={s.item.id + s.item.hidden}><b>{s.item.hidden ? "Ca này là gì?" : s.item.title}</b>{s.item.note && !s.item.hidden && <span>{s.item.note}</span>}</SwapText></p></div>
         <div className="acts">{free > 0 && <Button size="lg" variant="ghost" icon={<Icon d={I.undo} />} onClick={() => st.undo()}>Hoàn tác</Button>}<Button size="lg" variant="ghost" icon={<Icon d={I.reset} />} onClick={() => st.reset()}>Đặt lại</Button><ThemeButton /></div></header>
-      <canvas ref={cv} role="img" aria-label={`${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}`} />
+      <div className="view"><canvas ref={cv} role="img" aria-label={`${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}`} /><ZoomButtons /></div>
       <footer>
         {n > 0 && !s.item.hidden ? <>
           <div className="strip" ref={strip}>{(s.item.moves as { id: string }[]).map((m, i) => <button key={i} type="button" data-s={free ? undefined : i === s.pos - 1 ? "now" : i < s.pos ? "done" : undefined} onClick={() => st.seek(i + 1)} aria-label={`Đến lượt ${i + 1}: ${m.id}`}>{m.id}</button>)}</div>
@@ -102,6 +111,8 @@ function App() {
     const k = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).closest?.("input,textarea,[role=menu]") || document.querySelector('.pad[data-st="run"]')) return;
       const c = e.key.toUpperCase();
+      if (c === "+" || c === "=") return zoomBy(1.25);
+      if (c === "-") return zoomBy(0.8);
       if (getActive() === "other") { if (c === "Z") pstage.undo(); else if (/^[RLUDFB]$/.test(c)) pstage.key(c + (e.shiftKey ? "'" : "")); return; }
       if (c === "Z") return stage.undo();
       if (/^[RLUDFB]$/.test(c)) stage.free(parseMove(c + (e.shiftKey ? "'" : ""))!);

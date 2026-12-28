@@ -34,21 +34,21 @@ SOFTWARE.
       throw mod = 0, e;
     }
   };
-  var __export = (target, all) => {
+  var __export = (target2, all) => {
     for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: !0 });
+      __defProp(target2, name, { get: all[name], enumerable: !0 });
   }, __copyProps = (to, from, except, desc) => {
     if (from && typeof from == "object" || typeof from == "function")
       for (let key2 of __getOwnPropNames(from))
         !__hasOwnProp.call(to, key2) && key2 !== except && __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
     return to;
   };
-  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  var __toESM = (mod, isNodeMode, target2) => (target2 = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
     // If the importer is in node compatibility mode or this is not an ESM
     // file that has been converted to a CommonJS file using a Babel-
     // compatible transform (i.e. "__esModule" has not been set), then set
     // "default" to the CommonJS "module.exports" for node compatibility.
-    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: !0 }) : target,
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target2, "default", { value: mod, enumerable: !0 }) : target2,
     mod
   ));
 
@@ -1056,11 +1056,11 @@ SOFTWARE.
         }
       }
       var searchTarget = null, searchBoundary = null;
-      function isFiberPrecedingCheck(child, target, boundary) {
-        return child === boundary ? !0 : child === target ? (searchTarget = child, !0) : !1;
+      function isFiberPrecedingCheck(child, target2, boundary) {
+        return child === boundary ? !0 : child === target2 ? (searchTarget = child, !0) : !1;
       }
-      function isFiberFollowingCheck(child, target, boundary) {
-        return child === boundary ? (searchBoundary = child, !1) : child === target ? (searchBoundary !== null && (searchTarget = child), !0) : !1;
+      function isFiberFollowingCheck(child, target2, boundary) {
+        return child === boundary ? (searchBoundary = child, !1) : child === target2 ? (searchBoundary !== null && (searchTarget = child), !0) : !1;
       }
       function getParentForFragmentAncestors(inst) {
         if (inst === null) return null;
@@ -1944,14 +1944,14 @@ Error generating stack: ` + x.message + `
         return nativeEvent = nativeEvent.target || nativeEvent.srcElement || window, nativeEvent.correspondingUseElement && (nativeEvent = nativeEvent.correspondingUseElement), nativeEvent.nodeType === 3 ? nativeEvent.parentNode : nativeEvent;
       }
       var restoreTarget = null, restoreQueue = null;
-      function restoreStateOfTarget(target) {
-        var internalInstance = getInstanceFromNode(target);
-        if (internalInstance && (target = internalInstance.stateNode)) {
-          var props = target[internalPropsKey] || null;
-          a: switch (target = internalInstance.stateNode, internalInstance.type) {
+      function restoreStateOfTarget(target2) {
+        var internalInstance = getInstanceFromNode(target2);
+        if (internalInstance && (target2 = internalInstance.stateNode)) {
+          var props = target2[internalPropsKey] || null;
+          a: switch (target2 = internalInstance.stateNode, internalInstance.type) {
             case "input":
               if (updateInput(
-                target,
+                target2,
                 props.value,
                 props.defaultValue,
                 props.defaultValue,
@@ -1960,14 +1960,14 @@ Error generating stack: ` + x.message + `
                 props.type,
                 props.name
               ), internalInstance = props.name, props.type === "radio" && internalInstance != null) {
-                for (props = target; props.parentNode; ) props = props.parentNode;
+                for (props = target2; props.parentNode; ) props = props.parentNode;
                 for (props = props.querySelectorAll(
                   'input[name="' + escapeSelectorAttributeValueInsideDoubleQuotes(
                     "" + internalInstance
                   ) + '"][type="radio"]'
                 ), internalInstance = 0; internalInstance < props.length; internalInstance++) {
                   var otherNode = props[internalInstance];
-                  if (otherNode !== target && otherNode.form === target.form) {
+                  if (otherNode !== target2 && otherNode.form === target2.form) {
                     var otherProps = otherNode[internalPropsKey] || null;
                     if (!otherProps) throw Error(formatProdErrorMessage(90));
                     updateInput(
@@ -1983,14 +1983,14 @@ Error generating stack: ` + x.message + `
                   }
                 }
                 for (internalInstance = 0; internalInstance < props.length; internalInstance++)
-                  otherNode = props[internalInstance], otherNode.form === target.form && updateValueIfChanged(otherNode);
+                  otherNode = props[internalInstance], otherNode.form === target2.form && updateValueIfChanged(otherNode);
               }
               break a;
             case "textarea":
-              updateTextarea(target, props.value, props.defaultValue);
+              updateTextarea(target2, props.value, props.defaultValue);
               break a;
             case "select":
-              internalInstance = props.value, internalInstance != null && updateOptions(target, !!props.multiple, internalInstance, !1);
+              internalInstance = props.value, internalInstance != null && updateOptions(target2, !!props.multiple, internalInstance, !1);
           }
         }
       }
@@ -2327,13 +2327,13 @@ Error generating stack: ` + x.message + `
         var nodeName = elem && elem.nodeName && elem.nodeName.toLowerCase();
         return nodeName === "input" ? !!supportedInputTypes[elem.type] : nodeName === "textarea";
       }
-      function createAndAccumulateChangeEvent(dispatchQueue, inst, nativeEvent, target) {
-        restoreTarget ? restoreQueue ? restoreQueue.push(target) : restoreQueue = [target] : restoreTarget = target, inst = accumulateTwoPhaseListeners(inst, "onChange"), 0 < inst.length && (nativeEvent = new SyntheticEvent(
+      function createAndAccumulateChangeEvent(dispatchQueue, inst, nativeEvent, target2) {
+        restoreTarget ? restoreQueue ? restoreQueue.push(target2) : restoreQueue = [target2] : restoreTarget = target2, inst = accumulateTwoPhaseListeners(inst, "onChange"), 0 < inst.length && (nativeEvent = new SyntheticEvent(
           "onChange",
           "change",
           null,
           nativeEvent,
-          target
+          target2
         ), dispatchQueue.push({ event: nativeEvent, listeners: inst }));
       }
       var activeElement$1 = null, activeElementInst$1 = null;
@@ -2364,8 +2364,8 @@ Error generating stack: ` + x.message + `
           ), batchedUpdates$1(runEventInBatch, dispatchQueue);
         }
       }
-      function handleEventsForInputEventPolyfill(domEventName, target, targetInst) {
-        domEventName === "focusin" ? (stopWatchingForValueChange(), activeElement$1 = target, activeElementInst$1 = targetInst, activeElement$1.attachEvent("onpropertychange", handlePropertyChange)) : domEventName === "focusout" && stopWatchingForValueChange();
+      function handleEventsForInputEventPolyfill(domEventName, target2, targetInst) {
+        domEventName === "focusin" ? (stopWatchingForValueChange(), activeElement$1 = target2, activeElementInst$1 = targetInst, activeElement$1.attachEvent("onpropertychange", handlePropertyChange)) : domEventName === "focusout" && stopWatchingForValueChange();
       }
       function getTargetInstForInputEventPolyfill(domEventName) {
         if (domEventName === "selectionchange" || domEventName === "keyup" || domEventName === "keydown")
@@ -9117,10 +9117,10 @@ Error generating stack: ` + x.message + `
         var listenerSetKey = domEventName + "__bubble";
         JSCompiler_inline_result.has(listenerSetKey) || (addTrappedEventListener(targetElement, domEventName, 2, !1), JSCompiler_inline_result.add(listenerSetKey));
       }
-      function listenToNativeEvent(domEventName, isCapturePhaseListener, target) {
+      function listenToNativeEvent(domEventName, isCapturePhaseListener, target2) {
         var eventSystemFlags = 0;
         isCapturePhaseListener && (eventSystemFlags |= 4), addTrappedEventListener(
-          target,
+          target2,
           domEventName,
           eventSystemFlags,
           isCapturePhaseListener
@@ -9440,15 +9440,15 @@ Error generating stack: ` + x.message + `
         while (inst && inst.tag !== 5 && inst.tag !== 27);
         return inst || null;
       }
-      function accumulateEnterLeaveListenersForEvent(dispatchQueue, event, target, common, inCapturePhase) {
-        for (var registrationName = event._reactName, listeners = []; target !== null && target !== common; ) {
-          var _instance3 = target, alternate = _instance3.alternate, stateNode = _instance3.stateNode;
+      function accumulateEnterLeaveListenersForEvent(dispatchQueue, event, target2, common, inCapturePhase) {
+        for (var registrationName = event._reactName, listeners = []; target2 !== null && target2 !== common; ) {
+          var _instance3 = target2, alternate = _instance3.alternate, stateNode = _instance3.stateNode;
           if (_instance3 = _instance3.tag, alternate !== null && alternate === common) break;
-          _instance3 !== 5 && _instance3 !== 26 && _instance3 !== 27 || stateNode === null || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target, registrationName), stateNode != null && listeners.unshift(
-            createDispatchListener(target, stateNode, alternate)
-          )) : inCapturePhase || (stateNode = getListener(target, registrationName), stateNode != null && listeners.push(
-            createDispatchListener(target, stateNode, alternate)
-          ))), target = target.return;
+          _instance3 !== 5 && _instance3 !== 26 && _instance3 !== 27 || stateNode === null || (alternate = stateNode, inCapturePhase ? (stateNode = getListener(target2, registrationName), stateNode != null && listeners.unshift(
+            createDispatchListener(target2, stateNode, alternate)
+          )) : inCapturePhase || (stateNode = getListener(target2, registrationName), stateNode != null && listeners.push(
+            createDispatchListener(target2, stateNode, alternate)
+          ))), target2 = target2.return;
         }
         listeners.length !== 0 && dispatchQueue.push({ event, listeners });
       }
@@ -12050,12 +12050,12 @@ Error generating stack: ` + x.message + `
       function ReactDOMHydrationRoot(internalRoot) {
         this._internalRoot = internalRoot;
       }
-      ReactDOMHydrationRoot.prototype.unstable_scheduleHydration = function(target) {
-        if (target) {
+      ReactDOMHydrationRoot.prototype.unstable_scheduleHydration = function(target2) {
+        if (target2) {
           var updatePriority = resolveUpdatePriority();
-          target = { blockedOn: null, target, priority: updatePriority };
+          target2 = { blockedOn: null, target: target2, priority: updatePriority };
           for (var i = 0; i < queuedExplicitHydrationTargets.length && updatePriority !== 0 && updatePriority < queuedExplicitHydrationTargets[i].priority; i++) ;
-          queuedExplicitHydrationTargets.splice(i, 0, target), i === 0 && attemptExplicitHydrationTarget(target);
+          queuedExplicitHydrationTargets.splice(i, 0, target2), i === 0 && attemptExplicitHydrationTarget(target2);
         }
       };
       var isomorphicReactPackageVersion$jscomp$inline_2043 = React.version;
@@ -12179,7 +12179,7 @@ Error generating stack: ` + x.message + `
   });
 
   // src/app.tsx
-  var import_react23 = __toESM(require_react(), 1), import_client = __toESM(require_client(), 1);
+  var import_react24 = __toESM(require_react(), 1), import_client = __toESM(require_client(), 1);
 
   // node_modules/clsx/dist/clsx.mjs
   function r(e) {
@@ -15448,23 +15448,23 @@ Error generating stack: ` + x.message + `
     glide: { stiffness: 380, damping: 34 },
     pop: { stiffness: 500, damping: 18 }
   };
-  function stepSpring(s, target, dt, cfg) {
-    let t = Math.max(0, dt) / 1e3, m = cfg.mass ?? 1, w0 = Math.sqrt(cfg.stiffness / m), zeta = cfg.damping / (2 * Math.sqrt(cfg.stiffness * m)), x0 = s.x - target, v0 = s.v;
+  function stepSpring(s, target2, dt, cfg) {
+    let t = Math.max(0, dt) / 1e3, m = cfg.mass ?? 1, w0 = Math.sqrt(cfg.stiffness / m), zeta = cfg.damping / (2 * Math.sqrt(cfg.stiffness * m)), x0 = s.x - target2, v0 = s.v;
     if (t === 0) return { x: s.x, v: s.v };
     if (Math.abs(zeta - 1) < 1e-6) {
       let e = Math.exp(-w0 * t), b = v0 + w0 * x0;
-      return { x: target + e * (x0 + b * t), v: e * (b - w0 * (x0 + b * t)) };
+      return { x: target2 + e * (x0 + b * t), v: e * (b - w0 * (x0 + b * t)) };
     }
     if (zeta < 1) {
       let wd = w0 * Math.sqrt(1 - zeta * zeta), a = zeta * w0, e = Math.exp(-a * t), c = Math.cos(wd * t), sn = Math.sin(wd * t), b = (v0 + a * x0) / wd;
-      return { x: target + e * (x0 * c + b * sn), v: e * (-a * (x0 * c + b * sn) + (-x0 * wd * sn + b * wd * c)) };
+      return { x: target2 + e * (x0 * c + b * sn), v: e * (-a * (x0 * c + b * sn) + (-x0 * wd * sn + b * wd * c)) };
     }
     let r2 = w0 * Math.sqrt(zeta * zeta - 1), r1 = -zeta * w0 + r2, r22 = -zeta * w0 - r2, c2 = (v0 - r1 * x0) / (r22 - r1), c1 = x0 - c2, e1 = Math.exp(r1 * t), e2 = Math.exp(r22 * t);
-    return { x: target + c1 * e1 + c2 * e2, v: c1 * r1 * e1 + c2 * r22 * e2 };
+    return { x: target2 + c1 * e1 + c2 * e2, v: c1 * r1 * e1 + c2 * r22 * e2 };
   }
-  var isSettled = (s, target, cfg) => {
+  var isSettled = (s, target2, cfg) => {
     let rest = cfg.rest ?? 0.01;
-    return Math.abs(s.x - target) < rest && Math.abs(s.v) < rest;
+    return Math.abs(s.x - target2) < rest && Math.abs(s.v) < rest;
   };
   var ODOMETER_STAGGER = 40, ODOMETER_SPREAD = 240, isDigit = (c) => c >= "0" && c <= "9";
   function odometerPlan(prev, next, dir, stagger = ODOMETER_STAGGER, spread = ODOMETER_SPREAD) {
@@ -15579,23 +15579,23 @@ Error generating stack: ` + x.message + `
     }, [open, ms]), mounted ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Tag, { ref: el, className: cn("kn-m-fold", className), "data-open": shown || void 0, children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Tag, { children }) }) : null;
   }
   function createSpring(initial, { config = SPRING.glide, onUpdate, onRest, reduced = prefersReducedMotion } = {}) {
-    let s = { x: initial, v: 0 }, target = initial, raf = 0, last = 0, settle = () => {
-      raf = 0, s = { x: target, v: 0 }, onUpdate?.(target), onRest?.(target);
+    let s = { x: initial, v: 0 }, target2 = initial, raf = 0, last = 0, settle = () => {
+      raf = 0, s = { x: target2, v: 0 }, onUpdate?.(target2), onRest?.(target2);
     }, tick = (now) => {
-      if (s = stepSpring(s, target, now - last, config), last = now, isSettled(s, target, config)) return settle();
+      if (s = stepSpring(s, target2, now - last, config), last = now, isSettled(s, target2, config)) return settle();
       onUpdate?.(s.x), raf = requestAnimationFrame(tick);
     };
     return {
       set(next, opts) {
-        if (target = next, opts?.velocity !== void 0 && (s = { x: s.x, v: opts.velocity }), reduced())
+        if (target2 = next, opts?.velocity !== void 0 && (s = { x: s.x, v: opts.velocity }), reduced())
           return raf && cancelAnimationFrame(raf), settle();
         if (!raf) {
-          if (isSettled(s, target, config)) return settle();
+          if (isSettled(s, target2, config)) return settle();
           last = performance.now(), raf = requestAnimationFrame(tick);
         }
       },
       jump(value) {
-        raf && cancelAnimationFrame(raf), raf = 0, s = { x: value, v: 0 }, target = value, onUpdate?.(value);
+        raf && cancelAnimationFrame(raf), raf = 0, s = { x: value, v: 0 }, target2 = value, onUpdate?.(value);
       },
       stop() {
         raf && cancelAnimationFrame(raf), raf = 0;
@@ -15607,7 +15607,7 @@ Error generating stack: ` + x.message + `
         return s.v;
       },
       get target() {
-        return target;
+        return target2;
       },
       get running() {
         return raf !== 0;
@@ -16203,8 +16203,8 @@ Error generating stack: ` + x.message + `
     (0, import_react3.useEffect)(() => {
       if (!open) return;
       let onDown = (e) => {
-        let target = e.target;
-        target.closest?.(`[data-kn-menu="${baseId}"]`) || triggerEl.current?.contains(target) || close(!1);
+        let target2 = e.target;
+        target2.closest?.(`[data-kn-menu="${baseId}"]`) || triggerEl.current?.contains(target2) || close(!1);
       };
       return document.addEventListener("pointerdown", onDown), () => document.removeEventListener("pointerdown", onDown);
     }, [open, close, baseId]);
@@ -16428,9 +16428,9 @@ Error generating stack: ` + x.message + `
     });
     (0, import_react4.useEffect)(() => () => springs.stop(), [springs]);
     let moveThumb = (0, import_react4.useCallback)(
-      (target, instant, velocity) => {
+      (target2, instant, velocity) => {
         let thumb = thumbRef.current;
-        thumb && (thumb.style.opacity = target ? "" : "0", target && (placedRef.current || (Object.assign(thumb.style, { top: "0px", left: "0px", bottom: "auto", translate: "none" }), placedRef.current = !0), instant || prefersReducedMotion() ? (springs.x.jump(target.offsetLeft), springs.y.jump(target.offsetTop), springs.w.jump(target.offsetWidth), springs.h.jump(target.offsetHeight), springs.scale.jump(1)) : (springs.x.set(target.offsetLeft, velocity !== void 0 ? { velocity } : void 0), springs.y.set(target.offsetTop), springs.w.set(target.offsetWidth), springs.h.set(target.offsetHeight), springs.scale.set(1))));
+        thumb && (thumb.style.opacity = target2 ? "" : "0", target2 && (placedRef.current || (Object.assign(thumb.style, { top: "0px", left: "0px", bottom: "auto", translate: "none" }), placedRef.current = !0), instant || prefersReducedMotion() ? (springs.x.jump(target2.offsetLeft), springs.y.jump(target2.offsetTop), springs.w.jump(target2.offsetWidth), springs.h.jump(target2.offsetHeight), springs.scale.jump(1)) : (springs.x.set(target2.offsetLeft, velocity !== void 0 ? { velocity } : void 0), springs.y.set(target2.offsetTop), springs.w.set(target2.offsetWidth), springs.h.set(target2.offsetHeight), springs.scale.set(1))));
       },
       [springs]
     ), findSelectedElement = (0, import_react4.useCallback)((root2, val) => val ? root2.querySelector(`${PILL_ITEM_SELECTOR}[data-value="${CSS.escape(val)}"]`) : null, []), updateOverflowAttributes = (0, import_react4.useCallback)((root2) => {
@@ -16444,8 +16444,8 @@ Error generating stack: ` + x.message + `
       if (!root2 || isDraggingRef.current) return;
       let velocity = pendingVelocityRef.current;
       pendingVelocityRef.current = void 0;
-      let target = findSelectedElement(root2, current);
-      moveThumb(target, !placedRef.current, velocity);
+      let target2 = findSelectedElement(root2, current);
+      moveThumb(target2, !placedRef.current, velocity);
     }, [current, options, overflow, findSelectedElement, moveThumb]), (0, import_react4.useEffect)(() => {
       let root2 = rootRef.current;
       if (!root2) return;
@@ -16470,9 +16470,9 @@ Error generating stack: ` + x.message + `
     }, [findSelectedElement, moveThumb, updateOverflowAttributes]), (0, import_react4.useEffect)(() => {
       let root2 = rootRef.current;
       if (!root2) return;
-      let target = findSelectedElement(root2, current);
-      if (!target) return;
-      let start = target.offsetLeft - SCROLL_INSET_PX, end = target.offsetLeft + target.offsetWidth + SCROLL_INSET_PX - root2.clientWidth, left = root2.scrollLeft > start ? start : root2.scrollLeft < end ? end : null, smooth = hasScrolledRef.current && !prefersReducedMotion();
+      let target2 = findSelectedElement(root2, current);
+      if (!target2) return;
+      let start = target2.offsetLeft - SCROLL_INSET_PX, end = target2.offsetLeft + target2.offsetWidth + SCROLL_INSET_PX - root2.clientWidth, left = root2.scrollLeft > start ? start : root2.scrollLeft < end ? end : null, smooth = hasScrolledRef.current && !prefersReducedMotion();
       hasScrolledRef.current = !0, left !== null && typeof root2.scrollTo == "function" && root2.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "instant" });
     }, [current, findSelectedElement]), (0, import_react4.useEffect)(() => {
       let root2 = rootRef.current, thumb = thumbRef.current;
@@ -17415,6 +17415,46 @@ Error generating stack: ` + x.message + `
     return out.map((t) => parseMove(t));
   }
 
+  // src/zoom.ts
+  var import_react8 = __toESM(require_react(), 1);
+  var ZMIN = 0.5, ZMAX = 2.5, target = 1, subs = /* @__PURE__ */ new Set(), live = /* @__PURE__ */ new Set();
+  function setZoom(v, instant = !1) {
+    target = Math.min(ZMAX, Math.max(ZMIN, v)), live.forEach((f) => f(target, instant)), subs.forEach((f) => f());
+  }
+  var zoomBy = (f) => setZoom(Math.abs(target * f - 1) < 0.04 ? 1 : target * f), useZoom = () => (0, import_react8.useSyncExternalStore)((f) => (subs.add(f), () => {
+    subs.delete(f);
+  }), () => target), Zoom = class {
+    pinching = !1;
+    sp;
+    pts = /* @__PURE__ */ new Map();
+    base = { d: 1, z: 1 };
+    constructor(cv, mark, signal) {
+      this.sp = createSpring(target, { config: { stiffness: 260, damping: 28, rest: 1e-3 }, onUpdate: mark });
+      let apply3 = (v, now) => now ? this.sp.jump(v) : this.sp.set(v);
+      live.add(apply3), signal.addEventListener("abort", () => {
+        live.delete(apply3), this.sp.stop();
+      }), cv.addEventListener("wheel", (e) => {
+        let next = Math.min(ZMAX, Math.max(ZMIN, target * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : e.deltaMode ? 0.05 : 16e-4))));
+        next === target && !e.ctrlKey || (e.preventDefault(), setZoom(next));
+      }, { passive: !1, signal });
+      let gap = () => {
+        let [a, b] = [...this.pts.values()];
+        return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+      };
+      cv.addEventListener("pointerdown", (e) => {
+        this.pts.set(e.pointerId, [e.clientX, e.clientY]), this.pts.size === 2 && (this.pinching = !0, this.base = { d: gap(), z: target });
+      }, { signal }), cv.addEventListener("pointermove", (e) => {
+        this.pts.has(e.pointerId) && (this.pts.set(e.pointerId, [e.clientX, e.clientY]), this.pinching && this.pts.size === 2 && setZoom(this.base.z * gap() / this.base.d, !0));
+      }, { signal });
+      for (let t of ["pointerup", "pointercancel"]) cv.addEventListener(t, (e) => {
+        this.pts.delete(e.pointerId), this.pts.size || (this.pinching = !1);
+      }, { signal });
+    }
+    get value() {
+      return this.sp.value;
+    }
+  };
+
   // src/scene.ts
   var PAINT = { W: "#f3f8f9", Y: "#ffd32e", G: "#17a673", B: "#2272f0", O: "#ff8a2b", R: "#e2394b", x: "#7c7c80" }, BODY = "#161618", STEEL = "#cdbdff", hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, t) => {
     let x = hex(a), y = hex(b);
@@ -17426,7 +17466,7 @@ Error generating stack: ` + x.message + `
   }, NAMES = { "1,1": "U", "1,-1": "D", "0,1": "R", "0,-1": "L", "2,1": "F", "2,-1": "B", "0,0": "M", "1,0": "E", "2,0": "S" }, HOME = { yaw: -0.62, pitch: 0.5 }, Scene = class {
     constructor(cv) {
       this.cv = cv;
-      this.g = cv.getContext("2d");
+      this.zoom = new Zoom(cv, () => this.mark(), this.end.signal), this.g = cv.getContext("2d");
       let paint = () => this.mark();
       this.yaw = createSpring(HOME.yaw, { config: { ...SPRING.glide, rest: 5e-4 }, onUpdate: paint }), this.pitch = createSpring(HOME.pitch, { config: { ...SPRING.glide, rest: 5e-4 }, onUpdate: paint }), this.gap = createSpring(0, { config: { stiffness: 120, damping: 19, rest: 5e-4 }, onUpdate: paint }), new ResizeObserver(() => this.size()).observe(cv), this.size(), this.pointer();
     }
@@ -17449,6 +17489,8 @@ Error generating stack: ` + x.message + `
     dirty = !1;
     raf = 0;
     hits = [];
+    end = new AbortController();
+    zoom;
     size() {
       let r2 = this.cv.getBoundingClientRect();
       this.dpr = Math.min(2.5, window.devicePixelRatio || 1), this.w = r2.width, this.h = r2.height, this.cv.width = Math.round(r2.width * this.dpr), this.cv.height = Math.round(r2.height * this.dpr), this.draw();
@@ -17465,7 +17507,10 @@ Error generating stack: ` + x.message + `
       this.gap.set(v);
     }
     home() {
-      this.yaw.set(HOME.yaw), this.pitch.set(HOME.pitch);
+      this.yaw.set(HOME.yaw), this.pitch.set(HOME.pitch), setZoom(1);
+    }
+    dispose() {
+      this.end.abort();
     }
     animate(m, next, speed, cb) {
       this.queue.push({ m, speed, cb: () => {
@@ -17494,7 +17539,7 @@ Error generating stack: ` + x.message + `
       return spin(a, 0, this.pitch.value);
     }
     proj(v) {
-      let [x, y, z] = this.cam(v), d = 12.5, f = Math.min(this.w, this.h * 1.02) / (5.5 + this.gap.value * 4.7) * d;
+      let [x, y, z] = this.cam(v), d = 12.5, f = Math.min(this.w, this.h * 1.02) / (5.5 + this.gap.value * 4.7) * d * this.zoom.value;
       return [this.w / 2 + x * f / (d - z), this.h * 0.49 - y * f / (d - z)];
     }
     poly(q, fill, stroke, round = 0) {
@@ -17508,7 +17553,7 @@ Error generating stack: ` + x.message + `
       let { g, w, h } = this;
       if (!w || !this.cube.length) return;
       g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0), g.clearRect(0, 0, w, h);
-      let gap = Math.max(0, this.gap.value), e = 1 + gap * 1.25, c = this.cur, ax = c ? c.m.axis : 1, fl = this.proj([0, -1.5 * e - 0.55, 0]), rx = Math.min(w, h) * (0.3 + gap * 0.03);
+      let gap = Math.max(0, this.gap.value), e = 1 + gap * 1.25, c = this.cur, ax = c ? c.m.axis : 1, fl = this.proj([0, -1.5 * e - 0.55, 0]), rx = Math.min(w, h) * (0.3 + gap * 0.03) * this.zoom.value;
       g.fillStyle = mix(this.ground, "#000000", 0.1), g.beginPath(), g.ellipse(fl[0], fl[1], rx, rx * Math.max(0.12, Math.sin(Math.abs(this.pitch.value))) * 0.72, 0, 0, 7), g.fill();
       let eye = ((v) => spin(spin(v, 0, -this.pitch.value), 1, -this.yaw.value))([0, 0, 12.5]), by = {};
       for (let s of this.cube) (by[key(s.p)] ??= []).push(s);
@@ -17567,8 +17612,13 @@ Error generating stack: ` + x.message + `
       };
       cv.addEventListener("pointerdown", (e) => {
         let [x, y] = pos(e);
-        cv.setPointerCapture(e.pointerId), st = { x, y, s: this.busy ? null : this.hit(x, y), yaw: this.yaw.value, pitch: this.pitch.value, done: !1 };
+        if (cv.setPointerCapture(e.pointerId), this.zoom.pinching) {
+          st = null;
+          return;
+        }
+        st = { x, y, s: this.busy ? null : this.hit(x, y), yaw: this.yaw.value, pitch: this.pitch.value, done: !1 };
       }), cv.addEventListener("pointermove", (e) => {
+        if (this.zoom.pinching) return;
         let [x, y] = pos(e);
         if (!st) {
           cv.style.cursor = this.hit(x, y) ? "grab" : "move";
@@ -17602,13 +17652,13 @@ Error generating stack: ` + x.message + `
   };
 
   // src/stage.ts
-  var import_react9 = __toESM(require_react(), 1);
+  var import_react10 = __toESM(require_react(), 1);
 
   // src/active.ts
-  var import_react8 = __toESM(require_react(), 1), cur = "c3", subs = /* @__PURE__ */ new Set(), setActive = (v) => {
-    cur !== v && (cur = v, subs.forEach((f) => f()));
-  }, getActive = () => cur, useActive = () => (0, import_react8.useSyncExternalStore)((f) => (subs.add(f), () => {
-    subs.delete(f);
+  var import_react9 = __toESM(require_react(), 1), cur = "c3", subs2 = /* @__PURE__ */ new Set(), setActive = (v) => {
+    cur !== v && (cur = v, subs2.forEach((f) => f()));
+  }, getActive = () => cur, useActive = () => (0, import_react9.useSyncExternalStore)((f) => (subs2.add(f), () => {
+    subs2.delete(f);
   }), getActive);
 
   // src/stage.ts
@@ -17706,7 +17756,7 @@ Error generating stack: ` + x.message + `
     reveal() {
       this.set({ item: { ...this.s.item, hidden: !1 } });
     }
-  }, stage = new Stage(), useStage = () => (0, import_react9.useSyncExternalStore)(stage.sub, stage.get);
+  }, stage = new Stage(), useStage = () => (0, import_react10.useSyncExternalStore)(stage.sub, stage.get);
 
   // src/twisty.ts
   var dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = (a) => {
@@ -17891,7 +17941,7 @@ Error generating stack: ` + x.message + `
   }, D = 12.5, PScene = class {
     constructor(cv) {
       this.cv = cv;
-      this.g = cv.getContext("2d");
+      this.zoom = new Zoom(cv, () => this.mark(), this.end.signal), this.g = cv.getContext("2d");
       let o = () => ({ config: { ...SPRING.glide, rest: 5e-4 }, onUpdate: () => this.mark() });
       this.yaw = createSpring(-0.6, o()), this.pitch = createSpring(0.5, o()), new ResizeObserver(() => this.size()).observe(cv), this.pointer();
     }
@@ -17912,6 +17962,8 @@ Error generating stack: ` + x.message + `
     queue = [];
     cur = null;
     hits = [];
+    end = new AbortController();
+    zoom;
     size() {
       let r2 = this.cv.getBoundingClientRect();
       this.dpr = Math.min(2.5, devicePixelRatio || 1), this.w = r2.width, this.h = r2.height, this.cv.width = Math.round(r2.width * this.dpr), this.cv.height = Math.round(r2.height * this.dpr), this.draw();
@@ -17923,10 +17975,16 @@ Error generating stack: ` + x.message + `
     }
     show(p, st) {
       let other = this.puz !== p;
-      this.queue = [], this.cur?.sp.stop(), this.cur = null, this.puz = p, this.st = st, other && (this.yaw.jump(p.view.yaw - 0.5), this.home()), this.mark();
+      this.queue = [], this.cur?.sp.stop(), this.cur = null, this.puz = p, this.st = st, other && (this.yaw.jump(p.view.yaw - 0.5), this.face()), this.mark();
+    }
+    face() {
+      this.yaw.set(this.puz.view.yaw), this.pitch.set(this.puz.view.pitch);
     }
     home() {
-      this.yaw.set(this.puz.view.yaw), this.pitch.set(this.puz.view.pitch);
+      this.face(), setZoom(1);
+    }
+    dispose() {
+      this.end.abort();
     }
     animate(t, next, speed, cb) {
       this.queue.push({ t, speed, cb: () => {
@@ -17944,7 +18002,7 @@ Error generating stack: ` + x.message + `
       } }), this.cur = cur2, cur2.sp.set(1);
     }
     proj(v) {
-      let [x, y, z] = cam(v, this.yaw.value, this.pitch.value), f = Math.min(this.w, this.h * 1.02) / this.puz.view.fit * D;
+      let [x, y, z] = cam(v, this.yaw.value, this.pitch.value), f = Math.min(this.w, this.h * 1.02) / this.puz.view.fit * D * this.zoom.value;
       return [this.w / 2 + x * f / (D - z), this.h * (this.puz.id === "pyra" ? 0.56 : 0.49) - y * f / (D - z)];
     }
     path(q, fill, round) {
@@ -17962,7 +18020,7 @@ Error generating stack: ` + x.message + `
       let { g, w, h, puz } = this;
       if (!w || !puz) return;
       g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0), g.clearRect(0, 0, w, h);
-      let low = Math.min(...puz.cells.map((c2) => c2.c[1])), fl = this.proj([0, low - 0.5, 0]), rx = Math.min(w, h) * 0.3;
+      let low = Math.min(...puz.cells.map((c2) => c2.c[1])), fl = this.proj([0, low - 0.5, 0]), rx = Math.min(w, h) * 0.3 * this.zoom.value;
       g.fillStyle = dim(this.ground, 0.1), g.beginPath(), g.ellipse(fl[0], fl[1], rx, rx * Math.max(0.12, Math.sin(Math.abs(this.pitch.value))) * 0.72, 0, 0, 7), g.fill();
       let a = this.pitch.value, b = this.yaw.value, ey = Math.sin(a) * D, ez = Math.cos(a) * D, eye = [-Math.sin(b) * ez, ey, Math.cos(b) * ez], c = this.cur, L = [-0.38, 0.8, 0.47], v = c ? puz.axes[c.t.axis].v : null, slabs = [];
       if (c && v) {
@@ -18014,8 +18072,13 @@ Error generating stack: ` + x.message + `
       };
       cv.addEventListener("pointerdown", (e) => {
         let [x, y] = at2(e);
-        cv.setPointerCapture(e.pointerId), s = { x, y, i: this.cur ? -1 : this.hit(x, y), yaw: this.yaw.value, pitch: this.pitch.value, done: !1 };
+        if (cv.setPointerCapture(e.pointerId), this.zoom.pinching) {
+          s = null;
+          return;
+        }
+        s = { x, y, i: this.cur ? -1 : this.hit(x, y), yaw: this.yaw.value, pitch: this.pitch.value, done: !1 };
       }), cv.addEventListener("pointermove", (e) => {
+        if (this.zoom.pinching) return;
         let [x, y] = at2(e);
         if (!s) {
           cv.style.cursor = this.hit(x, y) >= 0 ? "grab" : "move";
@@ -18050,7 +18113,7 @@ Error generating stack: ` + x.message + `
   };
 
   // src/pstage.ts
-  var import_react10 = __toESM(require_react(), 1);
+  var import_react11 = __toESM(require_react(), 1);
 
   // src/others.ts
   var rep = (a, n) => Array(n).fill(a).join(" "), S = "R U' R' F", DR = "R' DR' R DR", OP = "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'", PAIR = "Uw' R U R' F R' F' R Uw", INFO = [
@@ -18309,7 +18372,7 @@ Error generating stack: ` + x.message + `
       for (; done(p, play(p, fresh(p), m)); ) m = mix2(p, n);
       this.load(freeP(p.id, title, "Kéo ô màu để xoay. Đưa mỗi mặt về một màu.", m, !0));
     }
-  }, pstage = new PStage(), usePStage = () => (0, import_react10.useSyncExternalStore)(pstage.sub, pstage.get);
+  }, pstage = new PStage(), usePStage = () => (0, import_react11.useSyncExternalStore)(pstage.sub, pstage.get);
 
   // src/libs.ts
   var libs_exports = {};
@@ -18460,12 +18523,12 @@ Error generating stack: ` + x.message + `
   }, lvKey = (s) => s === "co-ban" ? "cb" : s === "trung-cap" ? "tc" : s === "nang-cao" ? "nc" : null;
 
   // src/course.tsx
-  var import_react22 = __toESM(require_react(), 1);
+  var import_react23 = __toESM(require_react(), 1);
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/accordion.tsx
-  var import_react11 = __toESM(require_react());
-  var import_jsx_runtime9 = __toESM(require_jsx_runtime()), AccordionCtx = (0, import_react11.createContext)(null), ItemCtx = (0, import_react11.createContext)(null), useAcc = () => {
-    let c = (0, import_react11.useContext)(AccordionCtx);
+  var import_react12 = __toESM(require_react());
+  var import_jsx_runtime9 = __toESM(require_jsx_runtime()), AccordionCtx = (0, import_react12.createContext)(null), ItemCtx = (0, import_react12.createContext)(null), useAcc = () => {
+    let c = (0, import_react12.useContext)(AccordionCtx);
     if (!c) throw new Error("Accordion parts must be inside <Accordion>");
     return c;
   };
@@ -18485,7 +18548,7 @@ Error generating stack: ` + x.message + `
     children,
     className
   }) {
-    let [own, setOwn] = (0, import_react11.useState)(() => asSet(defaultValue)), open = value !== void 0 ? asSet(value) : own, id = (0, import_react11.useId)(), toggle = (v) => {
+    let [own, setOwn] = (0, import_react12.useState)(() => asSet(defaultValue)), open = value !== void 0 ? asSet(value) : own, id = (0, import_react12.useId)(), toggle = (v) => {
       let next = new Set(open);
       if (next.has(v)) {
         if (type === "single" && !collapsible) return;
@@ -18500,7 +18563,7 @@ Error generating stack: ` + x.message + `
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ItemCtx.Provider, { value, children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: cn("border-b", className), "data-open": useAcc().open.has(value) || void 0, children }) });
   }
   function AccordionTrigger({ children, className }) {
-    let acc = useAcc(), value = (0, import_react11.useContext)(ItemCtx);
+    let acc = useAcc(), value = (0, import_react12.useContext)(ItemCtx);
     if (!value) throw new Error("AccordionTrigger must be inside AccordionItem");
     let on = acc.open.has(value), panel = `${acc.id}-${value}`;
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { className: "m-0", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
@@ -18547,7 +18610,7 @@ Error generating stack: ` + x.message + `
     ) });
   }
   function AccordionContent({ children, className }) {
-    let acc = useAcc(), value = (0, import_react11.useContext)(ItemCtx);
+    let acc = useAcc(), value = (0, import_react12.useContext)(ItemCtx);
     if (!value) throw new Error("AccordionContent must be inside AccordionItem");
     let on = acc.open.has(value);
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
@@ -18568,13 +18631,13 @@ Error generating stack: ` + x.message + `
   }
 
   // src/chapters.tsx
-  var import_react18 = __toESM(require_react(), 1);
+  var import_react19 = __toESM(require_react(), 1);
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/badge.tsx
-  var import_react13 = __toESM(require_react());
+  var import_react14 = __toESM(require_react());
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/tooltip.tsx
-  var import_react12 = __toESM(require_react(), 1), import_react_dom2 = __toESM(require_react_dom(), 1);
+  var import_react13 = __toESM(require_react(), 1), import_react_dom2 = __toESM(require_react_dom(), 1);
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/tooltip-utils.ts
   function cubicBezier(x1, y1, x2, y2) {
@@ -18606,7 +18669,7 @@ Error generating stack: ` + x.message + `
   var OUT = easing(EASE.out), IN_OUT = easing(EASE.inOut), STRETCH_MS = MOTION.base;
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/tooltip.tsx
-  var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1), lastClosed = 0, WARM_MS = 400, GroupApiContext = (0, import_react12.createContext)(null), GroupActiveContext = (0, import_react12.createContext)(null), GroupHotContext = (0, import_react12.createContext)(null), joinIds = (...ids) => ids.filter((v) => typeof v == "string" && v !== "").join(" ") || void 0, isExpanded = (v) => v === !0 || v === "true";
+  var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1), lastClosed = 0, WARM_MS = 400, GroupApiContext = (0, import_react13.createContext)(null), GroupActiveContext = (0, import_react13.createContext)(null), GroupHotContext = (0, import_react13.createContext)(null), joinIds = (...ids) => ids.filter((v) => typeof v == "string" && v !== "").join(" ") || void 0, isExpanded = (v) => v === !0 || v === "true";
   var ARROW_EDGE = {
     top: "-bottom-1 -translate-x-1/2",
     bottom: "-top-1 -translate-x-1/2",
@@ -18626,13 +18689,13 @@ Error generating stack: ` + x.message + `
     );
   }
   function Tooltip(props) {
-    let api = (0, import_react12.useContext)(GroupApiContext);
+    let api = (0, import_react13.useContext)(GroupApiContext);
     return api ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(GroupedTooltip, { ...props, api }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SoloTooltip, { ...props });
   }
   function SoloTooltip({ content, description, children, side = "top", align = "center", delay = 300, closeDelay = 80, disabled, arrow, open: controlledOpen, onOpenChange, className, style: wrapStyle }) {
-    let [ownWant, setOwnWant] = (0, import_react12.useState)(!1), controlled = controlledOpen !== void 0, want = controlled ? controlledOpen : ownWant, setWant = (next) => {
+    let [ownWant, setOwnWant] = (0, import_react13.useState)(!1), controlled = controlledOpen !== void 0, want = controlled ? controlledOpen : ownWant, setWant = (next) => {
       controlled || setOwnWant(next), next !== want && onOpenChange?.(next);
-    }, timer = (0, import_react12.useRef)(void 0), id = (0, import_react12.useId)(), child = (0, import_react12.isValidElement)(children) ? children : null, suppressed = disabled || (child ? isExpanded(child.props["aria-expanded"]) : !1), open = want && !suppressed, { triggerRef, floatingRef, style, placement, arrowOffset, portalHost, closing } = useFloating({ open, side, align, offset: arrow ? 10 : 6 }), [warm, setWarm] = (0, import_react12.useState)(!1), show = (now = !1) => {
+    }, timer = (0, import_react13.useRef)(void 0), id = (0, import_react13.useId)(), child = (0, import_react13.isValidElement)(children) ? children : null, suppressed = disabled || (child ? isExpanded(child.props["aria-expanded"]) : !1), open = want && !suppressed, { triggerRef, floatingRef, style, placement, arrowOffset, portalHost, closing } = useFloating({ open, side, align, offset: arrow ? 10 : 6 }), [warm, setWarm] = (0, import_react13.useState)(!1), show = (now = !1) => {
       clearTimeout(timer.current);
       let w = Date.now() - lastClosed < WARM_MS;
       setWarm(w), now || w ? setWant(!0) : timer.current = setTimeout(() => setWant(!0), delay);
@@ -18643,14 +18706,14 @@ Error generating stack: ` + x.message + `
       };
       now ? close() : timer.current = setTimeout(close, closeDelay);
     };
-    (0, import_react12.useEffect)(() => () => clearTimeout(timer.current), []);
-    let [wasSuppressed, setWasSuppressed] = (0, import_react12.useState)(suppressed);
-    suppressed !== wasSuppressed && (setWasSuppressed(suppressed), suppressed && setWant(!1)), (0, import_react12.useEffect)(() => {
+    (0, import_react13.useEffect)(() => () => clearTimeout(timer.current), []);
+    let [wasSuppressed, setWasSuppressed] = (0, import_react13.useState)(suppressed);
+    suppressed !== wasSuppressed && (setWasSuppressed(suppressed), suppressed && setWant(!1)), (0, import_react13.useEffect)(() => {
       if (!open) return;
       let onKey = (e) => e.key === "Escape" && hide(!0);
       return document.addEventListener("keydown", onKey), () => document.removeEventListener("keydown", onKey);
     }, [open]);
-    let describedBy = open ? id : void 0, trigger = child ? (0, import_react12.cloneElement)(child, { "aria-describedby": joinIds(child.props["aria-describedby"], describedBy) }) : children;
+    let describedBy = open ? id : void 0, trigger = child ? (0, import_react13.cloneElement)(child, { "aria-describedby": joinIds(child.props["aria-describedby"], describedBy) }) : children;
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
       "span",
       {
@@ -18698,13 +18761,13 @@ Error generating stack: ` + x.message + `
     );
   }
   function GroupedTooltip({ content, description, children, side = "top", align = "center", delay = 300, disabled, arrow, className, style: wrapStyle, api }) {
-    let id = (0, import_react12.useId)(), el = (0, import_react12.useRef)(null), activeId = (0, import_react12.useContext)(GroupActiveContext), child = (0, import_react12.isValidElement)(children) ? children : null, suppressed = disabled || (child ? isExpanded(child.props["aria-expanded"]) : !1), entry = () => ({ id, el: el.current, content, description, side, align, arrow }), mine = activeId === id;
-    (0, import_react12.useEffect)(() => {
+    let id = (0, import_react13.useId)(), el = (0, import_react13.useRef)(null), activeId = (0, import_react13.useContext)(GroupActiveContext), child = (0, import_react13.isValidElement)(children) ? children : null, suppressed = disabled || (child ? isExpanded(child.props["aria-expanded"]) : !1), entry = () => ({ id, el: el.current, content, description, side, align, arrow }), mine = activeId === id;
+    (0, import_react13.useEffect)(() => {
       mine && el.current && api.sync(entry());
-    }, [mine, content, description, side, align, arrow]), (0, import_react12.useEffect)(() => {
+    }, [mine, content, description, side, align, arrow]), (0, import_react13.useEffect)(() => {
       suppressed && mine && api.hide(id, !0);
-    }, [suppressed, mine, api, id]), (0, import_react12.useEffect)(() => () => api.hide(id, !0), [api, id]);
-    let describedBy = mine ? api.panelId : void 0, trigger = child ? (0, import_react12.cloneElement)(child, { "aria-describedby": joinIds(child.props["aria-describedby"], describedBy) }) : children;
+    }, [suppressed, mine, api, id]), (0, import_react13.useEffect)(() => () => api.hide(id, !0), [api, id]);
+    let describedBy = mine ? api.panelId : void 0, trigger = child ? (0, import_react13.cloneElement)(child, { "aria-describedby": joinIds(child.props["aria-describedby"], describedBy) }) : children;
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
       "span",
       {
@@ -18756,7 +18819,7 @@ Error generating stack: ` + x.message + `
   }
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/progress.tsx
-  var import_react14 = __toESM(require_react());
+  var import_react15 = __toESM(require_react());
   var import_jsx_runtime13 = (
     // The band: a crisp core and a rounded head at its leading end. Transform only, so it stays on the compositor.
     __toESM(require_jsx_runtime())
@@ -18822,7 +18885,7 @@ Error generating stack: ` + x.message + `
     className,
     "aria-label": ariaLabel
   }) {
-    let id = (0, import_react14.useId)(), spans = segments && !indeterminate ? segmentSpans(segments, max) : null, main = spans ? spans[0]?.value ?? 0 : value, pct = progressPercent(main, max), fmt2 = format ?? (formatOptions ? (v, p) => formatWithOptions(v, p, formatOptions, locale) : formatPercent), segText = spans && segments ? segmentReadout(segments, max, unit) : null, text = indeterminate ? "" : spans && segments ? format || formatOptions ? fmt2(main, pct) : segmentValueText(segments, max, unit) : fmt2(value, pct), showValue = valueLabel !== "none" && !indeterminate, bar = /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+    let id = (0, import_react15.useId)(), spans = segments && !indeterminate ? segmentSpans(segments, max) : null, main = spans ? spans[0]?.value ?? 0 : value, pct = progressPercent(main, max), fmt2 = format ?? (formatOptions ? (v, p) => formatWithOptions(v, p, formatOptions, locale) : formatPercent), segText = spans && segments ? segmentReadout(segments, max, unit) : null, text = indeterminate ? "" : spans && segments ? format || formatOptions ? fmt2(main, pct) : segmentValueText(segments, max, unit) : fmt2(value, pct), showValue = valueLabel !== "none" && !indeterminate, bar = /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
       "div",
       {
         role: "progressbar",
@@ -18902,7 +18965,7 @@ Error generating stack: ` + x.message + `
   }
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/question-card/question-card.tsx
-  var import_react15 = __toESM(require_react());
+  var import_react16 = __toESM(require_react());
 
   // vendor/knowns-ui/registry/knowns/lib/knowns/quiz-glyphs.tsx
   var import_jsx_runtime14 = __toESM(require_jsx_runtime());
@@ -18960,12 +19023,12 @@ Error generating stack: ` + x.message + `
     return submitted && reveal ? gradeQuestion(q, value).correct ? "correct" : "wrong" : submitted || isAnswered(q, value) ? "answered" : "idle";
   }
   function QuestionCard({ question: q, value, defaultValue, onValueChange, submitted, defaultSubmitted, onSubmit, reveal = !0, number, showKeys = !0, submitLabel = "Check answer", autoFocus, actions, disabled, className }) {
-    let uid = (0, import_react15.useId)(), root2 = (0, import_react15.useRef)(null), [innerValue, setInnerValue] = (0, import_react15.useState)(defaultValue ?? []), [innerDone, setInnerDone] = (0, import_react15.useState)(defaultSubmitted ?? !1), val = value ?? innerValue, done2 = submitted ?? innerDone, choices = choicesOf(q), multi = q.kind === "multi", isShort = q.kind === "short", grade = gradeQuestion(q, val), state = questionState(q, val, done2, reveal), locked = done2 || disabled, canSubmit = !locked && isAnswered(q, val), shown = done2 && reveal, set = (0, import_react15.useCallback)(
+    let uid = (0, import_react16.useId)(), root2 = (0, import_react16.useRef)(null), [innerValue, setInnerValue] = (0, import_react16.useState)(defaultValue ?? []), [innerDone, setInnerDone] = (0, import_react16.useState)(defaultSubmitted ?? !1), val = value ?? innerValue, done2 = submitted ?? innerDone, choices = choicesOf(q), multi = q.kind === "multi", isShort = q.kind === "short", grade = gradeQuestion(q, val), state = questionState(q, val, done2, reveal), locked = done2 || disabled, canSubmit = !locked && isAnswered(q, val), shown = done2 && reveal, set = (0, import_react16.useCallback)(
       (next) => {
         value === void 0 && setInnerValue(next), onValueChange?.(next);
       },
       [value, onValueChange]
-    ), submit = (0, import_react15.useCallback)(() => {
+    ), submit = (0, import_react16.useCallback)(() => {
       canSubmit && (submitted === void 0 && setInnerDone(!0), onSubmit?.(val, gradeQuestion(q, val)));
     }, [canSubmit, submitted, onSubmit, val, q]), pick2 = (id) => {
       locked || set(multi ? val.includes(id) ? val.filter((v) => v !== id) : [...val, id] : [id]);
@@ -19107,7 +19170,7 @@ Error generating stack: ` + x.message + `
   }
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/slider.tsx
-  var import_react16 = __toESM(require_react());
+  var import_react17 = __toESM(require_react());
   var import_jsx_runtime16 = __toESM(require_jsx_runtime());
   function decimals(step) {
     let s = String(step);
@@ -19184,11 +19247,11 @@ Error generating stack: ` + x.message + `
     id,
     className
   }) {
-    let isRange = Array.isArray(value ?? defaultValue), toList = (v) => v === void 0 ? isRange ? [min, max] : [min] : Array.isArray(v) ? [v[0], v[1]] : [v], [own, setOwn] = (0, import_react16.useState)(() => toList(defaultValue).map((v) => snap2(v, min, max, step))), values = value !== void 0 ? toList(value).map((v) => clamp2(v, min, max)) : own, latest = (0, import_react16.useRef)(values);
-    (0, import_react16.useLayoutEffect)(() => {
+    let isRange = Array.isArray(value ?? defaultValue), toList = (v) => v === void 0 ? isRange ? [min, max] : [min] : Array.isArray(v) ? [v[0], v[1]] : [v], [own, setOwn] = (0, import_react17.useState)(() => toList(defaultValue).map((v) => snap2(v, min, max, step))), values = value !== void 0 ? toList(value).map((v) => clamp2(v, min, max)) : own, latest = (0, import_react17.useRef)(values);
+    (0, import_react17.useLayoutEffect)(() => {
       latest.current = values;
     });
-    let big2 = largeStep ?? step * 10, s = SIZE3[size], base2 = (0, import_react16.useId)(), labelId = `${base2}-label`, track = (0, import_react16.useRef)(null), thumbs = (0, import_react16.useRef)([]), active = (0, import_react16.useRef)(-1), [dragging, setDragging] = (0, import_react16.useState)(-1), [hoverTick, setHoverTick] = (0, import_react16.useState)(null), [keyFocus, setKeyFocus] = (0, import_react16.useState)(-1), out = (list) => isRange ? [list[0], list[1]] : list[0], update = (index, next) => {
+    let big2 = largeStep ?? step * 10, s = SIZE3[size], base2 = (0, import_react17.useId)(), labelId = `${base2}-label`, track = (0, import_react17.useRef)(null), thumbs = (0, import_react17.useRef)([]), active = (0, import_react17.useRef)(-1), [dragging, setDragging] = (0, import_react17.useState)(-1), [hoverTick, setHoverTick] = (0, import_react17.useState)(null), [keyFocus, setKeyFocus] = (0, import_react17.useState)(-1), out = (list) => isRange ? [list[0], list[1]] : list[0], update = (index, next) => {
       let cur2 = latest.current, list = setThumb(cur2, index, next);
       return list[index] === cur2[index] ? cur2 : (value === void 0 && setOwn(list), latest.current = list, onValueChange?.(out(list)), list);
     }, fromPointer = (clientX) => {
@@ -19251,7 +19314,7 @@ Error generating stack: ` + x.message + `
               ticks.map((m, i) => {
                 let inside = m.value >= lo && m.value <= hi;
                 if (ruler) {
-                  let x = percent(m.value, min, max), target = dragging >= 0 ? percent(values[dragging] ?? min, min, max) : disabled ? null : hoverTick, proximity = target === null ? 0 : Math.max(0, 1 - Math.abs(x - target) / 10);
+                  let x = percent(m.value, min, max), target2 = dragging >= 0 ? percent(values[dragging] ?? min, min, max) : disabled ? null : hoverTick, proximity = target2 === null ? 0 : Math.max(0, 1 - Math.abs(x - target2) / 10);
                   return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
                     "span",
                     {
@@ -19531,10 +19594,10 @@ Error generating stack: ` + x.message + `
   ], TWO_OLL_IDS = [27, 26, 21, 22, 23, 24, 25], OLL_NAMES = { 21: "H", 22: "Pi", 23: "Đèn pha", 24: "Chữ T", 25: "Nơ", 26: "Anti-Sune", 27: "Sune", 45: "T", 33: "T dài", 44: "P", 43: "P ngược", 57: "H cạnh", 28: "Góc xong", 37: "Cá", 35: "Cá lớn", 20: "X" };
 
   // src/ui.tsx
-  var import_react17 = __toESM(require_react(), 1);
+  var import_react18 = __toESM(require_react(), 1);
   var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1), Play = () => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", { d: "M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z", fill: "currentColor" }) }), Pause = () => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", { viewBox: "0 0 16 16", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", { d: "M4 3h2.6v10H4zM9.4 3H12v10H9.4z", fill: "currentColor" }) }), Icon = ({ d }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("path", { d }) }), I = { prev: "M10 3.5 5.5 8l4.5 4.5", next: "M6 3.5 10.5 8 6 12.5", reset: "M3 8a5 5 0 1 0 1.6-3.7M3 2.8v2.7h2.7", undo: "M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7M3 6.5 6 3.5M3 6.5l3 3", check: "M3.5 8.5 6.5 11.5 12.5 4.8", x: "M4 4l8 8M12 4l-8 8" }, Alg = ({ a }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "alg", children: a.split(" ").map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { children: m }, i)) });
   function AlgRow({ item, a, name, when }) {
-    let id = (0, import_react17.useMemo)(() => item().id, []), on = useStage().item.id === id;
+    let id = (0, import_react18.useMemo)(() => item().id, []), on = useStage().item.id === id;
     return /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "algrow", "data-on": on || void 0, children: [
       /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("b", { children: name }),
@@ -19546,7 +19609,7 @@ Error generating stack: ` + x.message + `
   }
   var Tile = ({ x, y, w, h, c }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("rect", { x, y, width: w, height: h, rx: Math.min(w, h) * 0.22, fill: c });
   function TopView({ a, mode }) {
-    let v = (0, import_react17.useMemo)(() => {
+    let v = (0, import_react18.useMemo)(() => {
       let c = run(solved(), invert(alg(a))), cells = [], G = "var(--off)", col = (s) => mode === "pll" || s.c === "Y" ? PAINT[s.c] : G;
       for (let x = -1; x < 2; x++) for (let z = -1; z < 2; z++) cells.push(/* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Tile, { x: 13 + (x + 1) * 20, y: 13 + (z + 1) * 20, w: 18, h: 18, c: col(at(c, [x, 1, z], [0, 1, 0])) }, `${x}${z}`));
       for (let i = -1; i < 2; i++) {
@@ -19568,7 +19631,7 @@ Error generating stack: ` + x.message + `
     return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("svg", { viewBox: "0 0 84 84", className: "thumb", "aria-hidden": "true", children: v });
   }
   function IsoView({ a, pick: pick2 }) {
-    let v = (0, import_react17.useMemo)(() => {
+    let v = (0, import_react18.useMemo)(() => {
       let c = run(solved(), invert(alg(a))), P = (x, y, z) => [42 + (x - z) * 12, 43 + (x + z) * 6.6 - y * 13.4];
       return c.filter((s) => s.n[0] + s.n[1] + s.n[2] > 0).map((s, i) => {
         let ax = s.n.findIndex(Boolean), k = 0.43, q = [[-k, -k], [k, -k], [k, k], [-k, k]].map((u) => {
@@ -19598,7 +19661,7 @@ Error generating stack: ` + x.message + `
     }
     ver++, watch.forEach((f) => f());
   }
-  var useSaves = () => (0, import_react17.useSyncExternalStore)((f) => (watch.add(f), () => {
+  var useSaves = () => (0, import_react18.useSyncExternalStore)((f) => (watch.add(f), () => {
     watch.delete(f);
   }), () => ver);
 
@@ -19613,7 +19676,7 @@ Error generating stack: ` + x.message + `
     { v: "3", l: "Góc", n: 8, t: "Góc có 3 màu, được ba cạnh kề giữ lại. Mỗi góc có 3 cách xoay tại một chỗ." }
   ];
   function Laws() {
-    let s = useStage(), v = (0, import_react18.useMemo)(() => invariants(s.cube), [s.cube]), ready = () => {
+    let s = useStage(), v = (0, import_react19.useMemo)(() => invariants(s.cube), [s.cube]), ready = () => {
       stage.s.item.id !== "co-che" && stage.load(START()), stage.s.explode > 0.1 && stage.view({ explode: 0, hi: null });
     }, mess = () => {
       ready(), stage.many(scramble(6));
@@ -19654,7 +19717,7 @@ Error generating stack: ` + x.message + `
     ] });
   }
   function Mechanism() {
-    let s = useStage(), [p, setP] = (0, import_react18.useState)("0"), info = PIECES.find((x) => x.v === p), ensure = () => {
+    let s = useStage(), [p, setP] = (0, import_react19.useState)("0"), info = PIECES.find((x) => x.v === p), ensure = () => {
       stage.s.item.id !== "co-che" && stage.load(START());
     };
     return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
@@ -19718,7 +19781,7 @@ Error generating stack: ` + x.message + `
     { t: "Xoay cả khối", d: "Đổi cách cầm, không đổi trạng thái: x theo R, y theo U, z theo F.", m: ["x", "x'", "y", "y'", "z", "z'"] }
   ], MEAN = { R: "mặt phải", L: "mặt trái", U: "mặt trên", D: "mặt dưới", F: "mặt trước", B: "mặt sau" };
   function Drill() {
-    let [q, setQ] = (0, import_react18.useState)(null), [got, setGot] = (0, import_react18.useState)(null), [run_, setRun] = (0, import_react18.useState)(0), [best, setBest] = (0, import_react18.useState)(() => store("drill", 0)), ask = () => {
+    let [q, setQ] = (0, import_react19.useState)(null), [got, setGot] = (0, import_react19.useState)(null), [run_, setRun] = (0, import_react19.useState)(0), [best, setBest] = (0, import_react19.useState)(() => store("drill", 0)), ask = () => {
       let f = ["R", "L", "U", "F"], m = f[Math.floor(Math.random() * 4)] + ["", "'"][Math.floor(Math.random() * 2)], set = /* @__PURE__ */ new Set([m, m.length > 1 ? m[0] : m + "'"]);
       for (; set.size < 4; ) set.add(f[Math.floor(Math.random() * 4)] + ["", "'"][Math.floor(Math.random() * 2)]);
       stage.load(LETTERS("Lượt vừa rồi là gì?")), setQ({ m, o: [...set].sort() }), setGot(null), setTimeout(() => stage.free(parseMove(m)), 450);
@@ -19779,7 +19842,7 @@ Error generating stack: ` + x.message + `
     ] });
   }
   function Basics() {
-    let [done2, setDone] = (0, import_react18.useState)(() => store("steps", [])), [open, setOpen] = (0, import_react18.useState)("b1"), [seen2, setSeen] = (0, import_react18.useState)([]), toggle = (id) => {
+    let [done2, setDone] = (0, import_react19.useState)(() => store("steps", [])), [open, setOpen] = (0, import_react19.useState)("b1"), [seen2, setSeen] = (0, import_react19.useState)([]), toggle = (id) => {
       let n = done2.includes(id) ? done2.filter((x) => x !== id) : [...done2, id];
       if (setDone(n), save("steps", n), !done2.includes(id)) {
         let i = STEPS.findIndex((s) => s.id === id);
@@ -19828,7 +19891,7 @@ Error generating stack: ` + x.message + `
     pll: [{ v: "edge", l: "Chỉ cạnh" }, { v: "corner", l: "Chỉ góc" }, { v: "adj", l: "Hai góc kề" }, { v: "diag", l: "Hai góc chéo" }]
   };
   function useLearned() {
-    let [l, setL] = (0, import_react18.useState)(() => store("learned", []));
+    let [l, setL] = (0, import_react19.useState)(() => store("learned", []));
     return [l, (id) => setL((o) => {
       let n = o.includes(id) ? o.filter((x) => x !== id) : [...o, id];
       return save("learned", n), n;
@@ -19884,7 +19947,7 @@ Error generating stack: ` + x.message + `
     ] });
   }
   function Advanced() {
-    let [k, setK] = (0, import_react18.useState)("f2l"), [g, setG] = (0, import_react18.useState)("side"), [l] = useLearned(), all = { f2l: E_F2L, oll: E_OLL, pll: E_PLL }[k], list = all.filter((e) => e.g === g), text = { f2l: "Ghép một góc trắng với cạnh cùng màu ở tầng trên, rồi đưa cả cặp vào rãnh. Hãy hiểu bốn ca ngắn nhất trước, các ca khác chỉ là đường đi tới bốn ca đó. Số ca ở đây xếp theo nhóm và độ dài, không theo bảng nào khác.", oll: "Làm vàng cả mặt trên trong một lần. Học theo hình của các cạnh vàng, bắt đầu từ nhóm Chữ thập vì bạn đã biết 7 ca.", pll: "Hoán vị tầng cuối trong một lần. Mũi tên chỉ viên đó sẽ đi đâu. Nên học đủ 21 ca PLL trước khi học đủ OLL." }[k];
+    let [k, setK] = (0, import_react19.useState)("f2l"), [g, setG] = (0, import_react19.useState)("side"), [l] = useLearned(), all = { f2l: E_F2L, oll: E_OLL, pll: E_PLL }[k], list = all.filter((e) => e.g === g), text = { f2l: "Ghép một góc trắng với cạnh cùng màu ở tầng trên, rồi đưa cả cặp vào rãnh. Hãy hiểu bốn ca ngắn nhất trước, các ca khác chỉ là đường đi tới bốn ca đó. Số ca ở đây xếp theo nhóm và độ dài, không theo bảng nào khác.", oll: "Làm vàng cả mặt trên trong một lần. Học theo hình của các cạnh vàng, bắt đầu từ nhóm Chữ thập vì bạn đã biết 7 ca.", pll: "Hoán vị tầng cuối trong một lần. Mũi tên chỉ viên đó sẽ đi đâu. Nên học đủ 21 ca PLL trước khi học đủ OLL." }[k];
     return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("section", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("ol", { className: "cfop", children: [
@@ -19953,7 +20016,7 @@ Error generating stack: ` + x.message + `
     { n: "Bốn lượt", m: "U F' R2 D", h: "Thử một lượt, đếm số cặp dính liền tăng hay giảm, rồi mới đi tiếp." }
   ];
   function OrderLab() {
-    let [t, setT] = (0, import_react18.useState)("R U"), p = (0, import_react18.useMemo)(() => parseAlg(t), [t]), n = (0, import_react18.useMemo)(() => p?.length ? order(p) : 0, [p]), play2 = (times) => {
+    let [t, setT] = (0, import_react19.useState)("R U"), p = (0, import_react19.useMemo)(() => parseAlg(t), [t]), n = (0, import_react19.useMemo)(() => p?.length ? order(p) : 0, [p]), play2 = (times) => {
       if (!p) return;
       let ms = [];
       for (let i = 0; i < times; i++) ms = ms.concat(p);
@@ -19977,12 +20040,12 @@ Error generating stack: ` + x.message + `
     ] });
   }
   function Challenges() {
-    let s = useStage(), [won, setWon] = (0, import_react18.useState)(() => store("won", [])), [hint, setHint] = (0, import_react18.useState)(0), cur2 = /^ch(\d+)$/.exec(s.item.id), i = cur2 ? +cur2[1] : -1, start = (k) => {
+    let s = useStage(), [won, setWon] = (0, import_react19.useState)(() => store("won", [])), [hint, setHint] = (0, import_react19.useState)(0), cur2 = /^ch(\d+)$/.exec(s.item.id), i = cur2 ? +cur2[1] : -1, start = (k) => {
       setHint(0);
       let m = alg(LEVELS2[k].m);
       stage.load(freeItem("ch" + k, LEVELS2[k].n, "Đưa khối về một màu mỗi mặt. Kéo ô màu để xoay.", run(solved("W"), m), { goal: m.length }));
     };
-    (0, import_react18.useEffect)(() => {
+    (0, import_react19.useEffect)(() => {
       if (s.won && i >= 0 && !won.includes(i)) {
         let n = [...won, i];
         setWon(n), save("won", n);
@@ -20061,13 +20124,13 @@ Error generating stack: ` + x.message + `
     return v.reduce((x, y) => x + y, 0) / v.length;
   }, tkey = (p) => p === "c3" ? "times" : "times-" + p, shuffle = (p) => p === "c3" ? scramble() : mix2(puzzleOf(p), INFO.find((x) => x.id === p).scr);
   function Timer({ p }) {
-    let [sc, setSc] = (0, import_react18.useState)(() => shuffle(p)), [list, setList] = (0, import_react18.useState)(() => store(tkey(p), [])), [st, setSt] = (0, import_react18.useState)("idle"), [t, setT] = (0, import_react18.useState)(0), r2 = (0, import_react18.useRef)({ st, t0: 0, hold: 0, raf: 0 });
+    let [sc, setSc] = (0, import_react19.useState)(() => shuffle(p)), [list, setList] = (0, import_react19.useState)(() => store(tkey(p), [])), [st, setSt] = (0, import_react19.useState)("idle"), [t, setT] = (0, import_react19.useState)(0), r2 = (0, import_react19.useRef)({ st, t0: 0, hold: 0, raf: 0 });
     r2.current.st = st;
     let show = (m) => p !== "c3" ? pstage.load(freeP(p, "Khối sau khi xáo", "So với khối thật của bạn.", m)) : stage.load(freeItem("xao", "Khối sau khi xáo", "Trắng ở trên, xanh lá phía trước. So với khối thật của bạn.", run(solved("W"), m))), text = sc.map((m) => m.id).join(" "), fresh2 = () => {
       let n = shuffle(p);
       setSc(n), show(n);
     };
-    (0, import_react18.useEffect)(() => (show(sc), () => cancelAnimationFrame(r2.current.raf)), []);
+    (0, import_react19.useEffect)(() => (show(sc), () => cancelAnimationFrame(r2.current.raf)), []);
     let go = (x) => {
       r2.current.st = x, setSt(x);
     }, down = () => {
@@ -20089,8 +20152,8 @@ Error generating stack: ` + x.message + `
         };
         f();
       } else r2.current.st === "hold" && go("idle");
-    }, h = (0, import_react18.useRef)({ down, up });
-    h.current = { down, up }, (0, import_react18.useEffect)(() => {
+    }, h = (0, import_react19.useRef)({ down, up });
+    h.current = { down, up }, (0, import_react19.useEffect)(() => {
       let typing = (e) => e.target.closest?.("input,textarea,button,[role=slider],[role=tab],[role=radio]"), d = (e) => {
         if (r2.current.st === "run") {
           e.preventDefault(), e.repeat || h.current.down();
@@ -20130,7 +20193,7 @@ Error generating stack: ` + x.message + `
     ] });
   }
   function Recall() {
-    let [k, setK] = (0, import_react18.useState)("2"), s = useStage(), two = [...TWO_OLL_IDS.map((i) => "oll" + i), "pllT", "pllY", "pllUa", "pllUb", "pllH", "pllZ"], ask = () => {
+    let [k, setK] = (0, import_react19.useState)("2"), s = useStage(), two = [...TWO_OLL_IDS.map((i) => "oll" + i), "pllT", "pllY", "pllUa", "pllUb", "pllH", "pllZ"], ask = () => {
       let p = k === "2" ? [...E_OLL, ...E_PLL].filter((e2) => two.includes(e2.id)) : k === "oll" ? E_OLL : k === "pll" ? E_PLL : E_F2L, e = p[Math.floor(Math.random() * p.length)];
       stage.load({ ...itemOf(e), hidden: !0 });
     }, active = s.item.hidden !== void 0;
@@ -20173,7 +20236,7 @@ Error generating stack: ` + x.message + `
   }
 
   // src/mascot.tsx
-  var import_react21 = __toESM(require_react(), 1);
+  var import_react22 = __toESM(require_react(), 1);
 
   // src/mascot-shape.ts
   var PH = 25 * Math.PI / 180, CP = Math.cos(PH), SP = Math.sin(PH), Q2 = Math.SQRT1_2, flat = (p) => [(p[0] - p[2]) * Q2, (p[0] + p[2]) * Q2 * SP - p[1] * CP], turnY = ([x, y, z], t) => {
@@ -20215,10 +20278,10 @@ Error generating stack: ` + x.message + `
   }
 
   // src/theme.ts
-  var import_react20 = __toESM(require_react(), 1), import_react_dom4 = __toESM(require_react_dom(), 1);
+  var import_react21 = __toESM(require_react(), 1), import_react_dom4 = __toESM(require_react_dom(), 1);
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/theme-toggle.tsx
-  var import_react19 = __toESM(require_react()), import_react_dom3 = __toESM(require_react_dom());
+  var import_react20 = __toESM(require_react()), import_react_dom3 = __toESM(require_react_dom());
   var import_jsx_runtime19 = __toESM(require_jsx_runtime());
   function revealRadius(x, y, w, h) {
     return Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
@@ -20270,7 +20333,7 @@ Error generating stack: ` + x.message + `
     return "animated";
   }
   function SunMoonIcon({ dark, className }) {
-    let id = `kn-sm-${(0, import_react19.useId)().replace(/[^a-zA-Z0-9_-]/g, "")}`, ease = "transition-transform duration-(--kn-dur-slow) ease-(--kn-ease-out) motion-reduce:transition-none";
+    let id = `kn-sm-${(0, import_react20.useId)().replace(/[^a-zA-Z0-9_-]/g, "")}`, ease = "transition-transform duration-(--kn-dur-slow) ease-(--kn-ease-out) motion-reduce:transition-none";
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("svg", { viewBox: "0 0 24 24", className, "aria-hidden": "true", "data-dark": dark || void 0, children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("mask", { id, children: [
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { width: "24", height: "24", fill: "#fff" }),
@@ -20292,13 +20355,13 @@ Error generating stack: ` + x.message + `
   }
 
   // src/theme.ts
-  var root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)"), subs2 = /* @__PURE__ */ new Set(), wanted = () => {
+  var root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)"), subs3 = /* @__PURE__ */ new Set(), wanted = () => {
     let t = store("theme", null) ?? root.dataset.theme;
     return t === "dark" || t === "light" ? t === "dark" : mq.matches;
   }, isDark = () => root.classList.contains("dark");
   function apply2() {
     let d = wanted();
-    root.classList.toggle("dark", d), document.querySelector('meta[name="theme-color"]')?.setAttribute("content", d ? "#262626" : "#f1f1f1"), subs2.forEach((f) => f());
+    root.classList.toggle("dark", d), document.querySelector('meta[name="theme-color"]')?.setAttribute("content", d ? "#262626" : "#f1f1f1"), subs3.forEach((f) => f());
   }
   function startTheme() {
     apply2(), mq.addEventListener("change", apply2), new MutationObserver(apply2).observe(root, { attributes: !0, attributeFilter: ["data-theme"] });
@@ -20309,19 +20372,19 @@ Error generating stack: ` + x.message + `
       save("theme", next), apply2();
     }), { origin });
   }
-  var useDark = () => (0, import_react20.useSyncExternalStore)((f) => (subs2.add(f), () => {
-    subs2.delete(f);
+  var useDark = () => (0, import_react21.useSyncExternalStore)((f) => (subs3.add(f), () => {
+    subs3.delete(f);
   }), isDark);
 
   // src/mascot.tsx
   var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1), REST = 36, fans = /* @__PURE__ */ new Set(), cheer = () => fans.forEach((f) => f());
   function useHead(follow) {
-    let ref = (0, import_react21.useRef)(null), [pose, setPose] = (0, import_react21.useState)({ deg: REST, x: 0, y: 0 }), turns = (0, import_react21.useRef)(0), sp = (0, import_react21.useRef)(null), mk2 = (k, v, stiffness, damping, rest) => createSpring(v, { config: { stiffness, damping, rest }, onUpdate: (n) => setPose((p) => ({ ...p, [k]: n })) });
+    let ref = (0, import_react22.useRef)(null), [pose, setPose] = (0, import_react22.useState)({ deg: REST, x: 0, y: 0 }), turns = (0, import_react22.useRef)(0), sp = (0, import_react22.useRef)(null), mk2 = (k, v, stiffness, damping, rest) => createSpring(v, { config: { stiffness, damping, rest }, onUpdate: (n) => setPose((p) => ({ ...p, [k]: n })) });
     sp.current ??= { deg: mk2("deg", REST, 90, 14, 0.05), x: mk2("x", 0, 420, 32, 4e-3), y: mk2("y", 0, 420, 32, 4e-3) };
     let aim = (d) => sp.current.deg.set(d + turns.current * -90), look = (x, y) => {
       sp.current.x.set(x), sp.current.y.set(y);
     };
-    return (0, import_react21.useEffect)(() => () => Object.values(sp.current).forEach((s) => s.stop()), []), (0, import_react21.useEffect)(() => {
+    return (0, import_react22.useEffect)(() => () => Object.values(sp.current).forEach((s) => s.stop()), []), (0, import_react22.useEffect)(() => {
       if (!follow || prefersReducedMotion()) return;
       let f = (e) => {
         let r2 = ref.current?.getBoundingClientRect();
@@ -20337,8 +20400,8 @@ Error generating stack: ` + x.message + `
     }, [follow]), { ref, ...pose, turn: (n = 1) => (turns.current += n, aim(turns.current % 4 ? 45 : REST), turns.current % 4) };
   }
   function Mascot({ size, top = "var(--tint)", mood: forced, head, awake }) {
-    let dark = useDark(), own = useHead(!head && !dark && !forced), h = head ?? own, [blink, setBlink] = (0, import_react21.useState)(!1), [joy, setJoy] = (0, import_react21.useState)(!1), was = (0, import_react21.useRef)(dark);
-    (0, import_react21.useEffect)(() => {
+    let dark = useDark(), own = useHead(!head && !dark && !forced), h = head ?? own, [blink, setBlink] = (0, import_react22.useState)(!1), [joy, setJoy] = (0, import_react22.useState)(!1), was = (0, import_react22.useRef)(dark);
+    (0, import_react22.useEffect)(() => {
       if (prefersReducedMotion()) return;
       let t = 0, loop = () => {
         t = window.setTimeout(() => {
@@ -20350,14 +20413,14 @@ Error generating stack: ` + x.message + `
       return loop(), () => clearTimeout(t);
     }, []);
     let smile = (ms) => (setJoy(!0), window.setTimeout(() => setJoy(!1), ms));
-    (0, import_react21.useEffect)(() => {
+    (0, import_react22.useEffect)(() => {
       let t = 0, f = () => {
         clearTimeout(t), t = smile(2200), h.turn(4);
       };
       return fans.add(f), () => {
         fans.delete(f), clearTimeout(t);
       };
-    }, []), (0, import_react21.useEffect)(() => {
+    }, []), (0, import_react22.useEffect)(() => {
       if (was.current && !dark) {
         was.current = dark;
         let t = smile(1100);
@@ -20365,7 +20428,7 @@ Error generating stack: ` + x.message + `
       }
       was.current = dark;
     }, [dark]);
-    let mood = forced ?? (joy ? "happy" : dark && !awake ? "sleep" : blink ? "blink" : "awake"), shapes = (0, import_react21.useMemo)(() => mascot(h.deg, mood, "T", [h.x, h.y]), [h.deg, h.x, h.y, mood]);
+    let mood = forced ?? (joy ? "happy" : dark && !awake ? "sleep" : blink ? "blink" : "awake"), shapes = (0, import_react22.useMemo)(() => mascot(h.deg, mood, "T", [h.x, h.y]), [h.deg, h.x, h.y, mood]);
     return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("svg", { ref: h.ref, viewBox: "0 0 64 64", width: size, height: size, className: "mascot", "aria-hidden": "true", children: shapes.map((s, i) => {
       let c = s.c === "T" ? top : s.c === BODY2 ? "var(--mbody)" : s.c;
       return s.k === "poly" ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("polygon", { points: s.pts, fill: c, stroke: c, strokeWidth: s.w, strokeLinejoin: "round" }, i) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("polyline", { points: s.pts, fill: "none", stroke: c, strokeWidth: s.w, strokeLinecap: "round", strokeLinejoin: "round" }, i);
@@ -20373,7 +20436,7 @@ Error generating stack: ` + x.message + `
   }
   var SAY = ["Bốn lượt U thì đầu mình về như cũ.", "Mình vừa quay đầu một lượt U.", "Hai lượt rồi, viết gọn là U2.", "Ba lượt U cũng bằng một lượt U'."];
   function MascotHero() {
-    let dark = useDark(), [near, setNear] = (0, import_react21.useState)(!1), head = useHead(!dark || near), [n, setN] = (0, import_react21.useState)(0), said = dark && !near && n % 4 === 0 ? "Đang ngủ. Bấm để gọi mình dậy." : n ? SAY[n % 4] : "Bấm vào đầu mình thử xem.";
+    let dark = useDark(), [near, setNear] = (0, import_react22.useState)(!1), head = useHead(!dark || near), [n, setN] = (0, import_react22.useState)(0), said = dark && !near && n % 4 === 0 ? "Đang ngủ. Bấm để gọi mình dậy." : n ? SAY[n % 4] : "Bấm vào đầu mình thử xem.";
     return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "hero-m", children: [
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { type: "button", onPointerEnter: () => setNear(!0), onPointerLeave: () => setNear(!1), onFocus: () => setNear(!0), onBlur: () => setNear(!1), onClick: () => {
         head.turn(), setN(n + 1);
@@ -20391,7 +20454,7 @@ Error generating stack: ` + x.message + `
   // src/course.tsx
   var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
   function Thumb({ id, a, cols }) {
-    let v = (0, import_react22.useMemo)(() => {
+    let v = (0, import_react23.useMemo)(() => {
       let p = puzzleOf(id), { yaw, pitch, fit } = p.view, tilt = a ? Math.max(pitch, 0.62) : pitch, k = 100 / fit, P = (q) => {
         let c = cam(q, yaw, tilt);
         return [50 + c[0] * k, (id === "pyra" ? 58 : 50) - c[1] * k].map((t) => t.toFixed(1)).join();
@@ -20472,13 +20535,13 @@ Error generating stack: ` + x.message + `
     a: { l: "Viên trục", d: "", t: { pyra: "Bốn viên ngay dưới đỉnh, cũng chỉ xoay tại chỗ. Chúng là mốc màu, đóng vai trò của tâm." } }
   };
   function Understand({ p }) {
-    let x = infoOf(p), z = puzzleOf(p), ks = (0, import_react22.useMemo)(() => {
+    let x = infoOf(p), z = puzzleOf(p), ks = (0, import_react23.useMemo)(() => {
       let k = kinds(z), s = pieceOf(z), c = {};
       return new Set(s).forEach((q) => {
         let t = k[s.indexOf(q)];
         c[t] = (c[t] ?? 0) + 1;
       }), { k, c };
-    }, [z]), [v, setV] = (0, import_react22.useState)("*"), list = ["t", "a", "1", "2", "3"].filter((q) => ks.c[q]);
+    }, [z]), [v, setV] = (0, import_react23.useState)("*"), list = ["t", "a", "1", "2", "3"].filter((q) => ks.c[q]);
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Các loại viên" }),
@@ -20528,7 +20591,7 @@ Error generating stack: ` + x.message + `
     mega: [["Mặt trên và năm mặt quanh nó", "U ở trên. Đi vòng quanh: F phía trước, R bên phải, BR, BL ở sau, L bên trái. Mỗi lượt 72°.", ["U", "F", "R", "BR", "BL", "L"]], ["Nửa dưới", "D ở đáy, DR và DL nằm dưới mặt trước.", ["D", "DR", "DL"]]]
   }, inv = (m) => m.endsWith("'") ? m.slice(0, -1) : m + "'";
   function NotationOther({ p }) {
-    let [q, setQ] = (0, import_react22.useState)(null), [got, setGot] = (0, import_react22.useState)(null), [n, setN] = (0, import_react22.useState)(0), pool = KEYS2[p][0][2].concat(p[0] === "c" && +p[1] > 3 ? KEYS2[p][1][2].slice(0, 3) : []), ask = () => {
+    let [q, setQ] = (0, import_react23.useState)(null), [got, setGot] = (0, import_react23.useState)(null), [n, setN] = (0, import_react23.useState)(0), pool = KEYS2[p][0][2].concat(p[0] === "c" && +p[1] > 3 ? KEYS2[p][1][2].slice(0, 3) : []), ask = () => {
       let r2 = () => pool[Math.floor(Math.random() * pool.length)] + ["", "'"][Math.floor(Math.random() * 2)], m = r2(), o = /* @__PURE__ */ new Set([m, inv(m)]);
       for (; o.size < 4; ) o.add(r2());
       loadPuzzle(p), setQ({ m, o: [...o].sort() }), setGot(null), setTimeout(() => pstage.key(m), 450);
@@ -20561,7 +20624,7 @@ Error generating stack: ` + x.message + `
   var LN = { CLL: "CLL", L4E: "L4E", SK: "Ca", MF2L: "Cặp" }, libCases = (l) => libOf(l.k).flatMap((x, j) => l.f.some((f) => f[0] === x[0]) ? [{ id: l.k + j, g: x[0], alg: x[1], cols: x[2], name: "" }] : []).map((c, i) => ({ ...c, name: `${LN[l.k]} ${i + 1}` }));
   function Library2({ p, lib, note }) {
     useSaves();
-    let all = (0, import_react22.useMemo)(() => libCases(lib), [lib]), [g, setG] = (0, import_react22.useState)(lib.f[0][0]), s = usePStage(), l = marks();
+    let all = (0, import_react23.useMemo)(() => libCases(lib), [lib]), [g, setG] = (0, import_react23.useState)(lib.f[0][0]), s = usePStage(), l = marks();
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "libbox", children: [
       lib.f.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "chips", role: "group", "aria-label": "Lọc theo hình", children: lib.f.map(([v, t]) => {
         let a = all.filter((c) => c.g === v);
@@ -20588,11 +20651,11 @@ Error generating stack: ` + x.message + `
   }
   function Lessons({ p, s }) {
     useSaves();
-    let lv = LEVELS[p][lvKey(s)], [open, setOpen] = (0, import_react22.useState)("0"), st = usePStage(), l = marks(), note = `${nameOf(p)}, ${STAGES.find((x) => x.id === s).t.toLowerCase()}`, show = (i) => {
+    let lv = LEVELS[p][lvKey(s)], [open, setOpen] = (0, import_react23.useState)("0"), st = usePStage(), l = marks(), note = `${nameOf(p)}, ${STAGES.find((x) => x.id === s).t.toLowerCase()}`, show = (i) => {
       let c = lv.lessons[i]?.cases?.[0];
       c && pstage.load(caseItem(p, `${p}-${s}-${i}-0`, c, note));
     };
-    return (0, import_react22.useEffect)(() => {
+    return (0, import_react23.useEffect)(() => {
       let i = lv.lessons.findIndex((x) => x.cases?.length), b = lv.lessons.find((x) => x.lib)?.lib;
       if (lv.lessons[0].cases?.length) show(0);
       else if (b) {
@@ -20635,7 +20698,7 @@ Error generating stack: ` + x.message + `
     }) });
   }
   function RecallOther({ p }) {
-    let s = usePStage(), lv = LEVELS[p], [k, setK] = (0, import_react22.useState)("tc"), pool = (0, import_react22.useMemo)(() => {
+    let s = usePStage(), lv = LEVELS[p], [k, setK] = (0, import_react23.useState)("tc"), pool = (0, import_react23.useMemo)(() => {
       let out = [];
       return lv[k].lessons.forEach((l, i) => {
         l.cases?.forEach((c, j) => out.push({ id: `r-${i}-${j}`, c })), l.lib && libCases(l.lib).forEach((c) => out.push({ id: "r-" + c.id, c: { name: c.name, alg: c.alg, when: "", cols: c.cols } }));
@@ -20698,8 +20761,8 @@ Error generating stack: ` + x.message + `
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("header", { className: "lead home", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: "Lộ trình học Rubik" }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Chín khối, mỗi khối sáu chặng giống nhau. Học xong một chặng thì tự kiểm rồi mới đi tiếp." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { lang: "en", children: "Plot twist: you solve it." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Lộ trình học Rubik cho chín loại khối, mỗi khối sáu chặng. Học xong một chặng thì tự kiểm rồi mới đi tiếp." }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "row", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", onClick: () => go(last[0], last[1]), children: seen2 ? `Học tiếp: ${nameOf(last[0])}, ${lt.t.toLowerCase()}` : "Bắt đầu với 3×3" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "tot", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AnimatedNumber, { value: got }) }),
@@ -20782,25 +20845,36 @@ Error generating stack: ` + x.message + `
     let dark = useDark(), t = dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối";
     return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "secondary", className: "theme", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SunMoonIcon, { dark }), "aria-label": t, title: t, onClick: (e) => flipTheme(originFromEvent(e)) });
   }
+  function ZoomButtons() {
+    let z = useZoom();
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "zoom", role: "group", "aria-label": "Phóng to, thu nhỏ khối", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { d: "M8 3.5v9M3.5 8h9" }), "aria-label": "Phóng to", title: "Phóng to", onClick: () => zoomBy(z >= ZMAX ? 1 : 1.25) }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("button", { type: "button", className: "pct", "aria-label": `Đang ở ${Math.round(z * 100)} phần trăm. Về cỡ gốc`, title: "Về cỡ gốc", onClick: () => setZoom(1), children: [
+        Math.round(z * 100),
+        "%"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { d: "M3.5 8h9" }), "aria-label": "Thu nhỏ", title: "Thu nhỏ", onClick: () => zoomBy(z <= ZMIN ? 1 : 0.8) })
+    ] });
+  }
   var useBoth = (other) => {
     let a = useStage(), b = usePStage();
     return other ? b : a;
   };
   function StageView({ other }) {
-    let s = useBoth(other), st = other ? pstage : stage, cv = (0, import_react23.useRef)(null), strip = (0, import_react23.useRef)(null), root2 = (0, import_react23.useRef)(null);
-    (0, import_react23.useEffect)(() => {
+    let s = useBoth(other), st = other ? pstage : stage, cv = (0, import_react24.useRef)(null), strip = (0, import_react24.useRef)(null), root2 = (0, import_react24.useRef)(null);
+    (0, import_react24.useEffect)(() => {
       let sc = other ? new PScene(cv.current) : new Scene(cv.current), paint = () => {
         sc.ground = getComputedStyle(root2.current).getPropertyValue("--ground").trim(), sc.mark();
       };
       paint(), st.attach(sc);
       let mo = new MutationObserver(paint);
       return mo.observe(document.documentElement, { attributes: !0, attributeFilter: ["class"] }), document.fonts?.ready.then(() => sc.mark()), () => {
-        mo.disconnect(), st.detach();
+        mo.disconnect(), st.detach(), sc.dispose();
       };
-    }, []), (0, import_react23.useEffect)(() => {
+    }, []), (0, import_react24.useEffect)(() => {
       let el = strip.current, b = el?.children[Math.max(0, s.pos - 1)];
       el && b && el.scrollTo({ left: b.offsetLeft - el.clientWidth / 2 + 20, behavior: prefersReducedMotion() ? "instant" : "smooth" });
-    }, [s.pos, s.item]), (0, import_react23.useEffect)(() => {
+    }, [s.pos, s.item]), (0, import_react24.useEffect)(() => {
       s.won && cheer();
     }, [s.won]);
     let n = s.item.moves.length, free = s.free.length;
@@ -20809,7 +20883,7 @@ Error generating stack: ` + x.message + `
         /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "ttl", children: [
           /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h1", { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("a", { href: "#lo-trinh", children: [
             /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Mascot, { size: 44 }),
-            "Học Rubik"
+            "Rubic Lab"
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(SwapText, { value: s.item.id + s.item.hidden, children: [
             /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("b", { children: s.item.hidden ? "Ca này là gì?" : s.item.title }),
@@ -20822,7 +20896,10 @@ Error generating stack: ` + x.message + `
           /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ThemeButton, {})
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("canvas", { ref: cv, role: "img", "aria-label": `${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "view", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("canvas", { ref: cv, role: "img", "aria-label": `${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ZoomButtons, {})
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("footer", { children: n > 0 && !s.item.hidden ? /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "strip", ref: strip, children: s.item.moves.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { type: "button", "data-s": free ? void 0 : i === s.pos - 1 ? "now" : i < s.pos ? "done" : void 0, onClick: () => st.seek(i + 1), "aria-label": `Đến lượt ${i + 1}: ${m.id}`, children: m.id }, i)) }),
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "scrub", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(TimelineScrubber, { min: 0, max: n, step: 1, tickEvery: Math.max(1, Math.ceil(n / 8)), value: s.pos, onValueChange: (v) => st.seek(v), label: "Vị trí trong công thức", formatValue: (v) => `Lượt ${v} trên ${n}` }) }),
@@ -20840,13 +20917,13 @@ Error generating stack: ` + x.message + `
     ] });
   }
   function App() {
-    let other = useActive() === "other", [r2, setR] = (0, import_react23.useState)(read), panel = (0, import_react23.useRef)(null), first = (0, import_react23.useRef)(!0), id = r2.v === "hoc" ? `${r2.p}-${r2.s}` : r2.v;
-    (0, import_react23.useEffect)(() => {
+    let other = useActive() === "other", [r2, setR] = (0, import_react24.useState)(read), panel = (0, import_react24.useRef)(null), first = (0, import_react24.useRef)(!0), id = r2.v === "hoc" ? `${r2.p}-${r2.s}` : r2.v;
+    (0, import_react24.useEffect)(() => {
       let f = () => setR(read());
       return addEventListener("hashchange", f), () => removeEventListener("hashchange", f);
-    }, []), (0, import_react23.useLayoutEffect)(() => {
+    }, []), (0, import_react24.useLayoutEffect)(() => {
       opening(r2);
-    }, [id]), (0, import_react23.useEffect)(() => {
+    }, [id]), (0, import_react24.useEffect)(() => {
       if (r2.v === "hoc" && save("last", [r2.p, r2.s]), first.current) {
         first.current = !1;
         return;
@@ -20857,10 +20934,12 @@ Error generating stack: ` + x.message + `
     let to = (n) => {
       setR(n), location.hash = n.v === "hoc" ? `${n.p}-${n.s}` : n.v;
     }, go = (p, s) => to({ v: "hoc", p, s });
-    (0, import_react23.useEffect)(() => {
+    (0, import_react24.useEffect)(() => {
       let k = (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,textarea,[role=menu]") || document.querySelector('.pad[data-st="run"]')) return;
         let c = e.key.toUpperCase();
+        if (c === "+" || c === "=") return zoomBy(1.25);
+        if (c === "-") return zoomBy(0.8);
         if (getActive() === "other") {
           c === "Z" ? pstage.undo() : /^[RLUDFB]$/.test(c) && pstage.key(c + (e.shiftKey ? "'" : ""));
           return;

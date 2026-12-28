@@ -2479,6 +2479,35 @@
   touch-action: none;
   user-select: none;
 }
+.view {
+  position: relative;
+  min-height: 0;
+  margin-inline: -26px;
+}
+.view canvas {
+  mask-image: linear-gradient(#0000,#000 22px,#000 calc(100% - 22px),#0000);
+}
+.zoom {
+  position: absolute;
+  right: 22px;
+  bottom: 6px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.pct {
+  min-height: 28px !important;
+  padding: 0 7px;
+  background: var(--ground);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+  cursor: pointer;
+  border-radius: 9px;
+}
+.pct:focus-visible {
+  outline: 2px solid var(--ring);
+}
 .stage footer {
   display: grid;
   gap: 10px;
@@ -3435,6 +3464,12 @@ label {
   .stage h1 .mascot {
     width: 34px;
     height: 34px;
+  }
+  .view {
+    margin-inline: -16px;
+  }
+  .zoom {
+    right: 12px;
   }
   .stage h1 a {
     gap: 7px;
