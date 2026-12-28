@@ -16,5 +16,5 @@ const css = (o) => Object.entries(o).map(([k, v]) => (typeof v === "string" ? `$
 const tmp = "src/.build.css";
 fs.writeFileSync(tmp, fs.readFileSync("src/style.css", "utf8").replace("/*SOURCES*/", src.map((f) => `@source "${f.replaceAll("\\", "/")}";`).join("\n")) + "\n" + css(JSON.parse(fs.readFileSync(path.join(KUI, "core-css.json"), "utf8"))));
 execFileSync(process.execPath, [path.join(ROOT, "node_modules/@tailwindcss/cli/dist/index.mjs"), "-i", tmp, "-o", "docs/style.css"], { stdio: ["ignore", "ignore", "inherit"] });
-fs.rmSync(tmp); for (const f of ["index.html", "favicon.svg", "apple-touch-icon.png"]) fs.copyFileSync("src/" + f, "docs/" + f); fs.writeFileSync("docs/.nojekyll", "");
+fs.rmSync(tmp); for (const f of ["index.html", "favicon.svg", "apple-touch-icon.png", "og.png"]) fs.copyFileSync("src/" + f, "docs/" + f); fs.writeFileSync("docs/.nojekyll", "");
 console.log("Đã đóng gói vào docs/");
