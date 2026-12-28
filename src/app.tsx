@@ -17,7 +17,9 @@ import { loadPuzzle, Roadmap, StageBody, StagePage, Thumb } from "./course";
 import { Menu } from "@/registry/knowns/ui/knowns/menu";
 import { f2l, STEPS } from "./steps";
 import { F2L } from "./f2l";
-import { I, Icon, Pause, Play, save, store } from "./ui";
+import { I, Icon, Logo, Pause, Play, save, store } from "./ui";
+import { flipTheme, startTheme, useDark } from "./theme";
+import { originFromEvent, SunMoonIcon } from "@/registry/knowns/ui/knowns/theme-toggle";
 import { START, Thinking } from "./chapters";
 
 type Route = { v: "lo-trinh" | "hoc" | "tu-duy"; p: string; s: StageId };
@@ -42,6 +44,10 @@ function opening(r: Route) {
   if (r.s === "nang-cao") stage.load(mk("f2l0", "F2L ca 1", F2L[0][1], { note: "F2L", focus: (s) => f2l(s) }));
 }
 
+function ThemeButton() {
+  const dark = useDark(), t = dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối";
+  return <Button size="lg" variant="secondary" className="theme" icon={<SunMoonIcon dark={dark} />} aria-label={t} title={t} onClick={(e) => flipTheme(originFromEvent(e))} />;
+}
 const useBoth = (other: boolean) => { const a = useStage(), b = usePStage(); return other ? b : a; };
 function StageView({ other }: { other: boolean }) {
   const s = useBoth(other), st = other ? pstage : stage, cv = useRef<HTMLCanvasElement>(null), strip = useRef<HTMLDivElement>(null), root = useRef<HTMLElement>(null);
@@ -60,8 +66,8 @@ function StageView({ other }: { other: boolean }) {
   const n = s.item.moves.length, free = s.free.length;
   return (
     <aside className="stage" ref={root} aria-label="Khối Rubik mô phỏng">
-      <header><div className="ttl"><h1>Học Rubik</h1><p><SwapText value={s.item.id + s.item.hidden}><b>{s.item.hidden ? "Ca này là gì?" : s.item.title}</b>{s.item.note && !s.item.hidden && <span>{s.item.note}</span>}</SwapText></p></div>
-        <div className="acts">{free > 0 && <Button size="lg" variant="ghost" icon={<Icon d={I.undo} />} onClick={() => st.undo()}>Hoàn tác</Button>}<Button size="lg" variant="ghost" icon={<Icon d={I.reset} />} onClick={() => st.reset()}>Đặt lại</Button></div></header>
+      <header><div className="ttl"><h1><a href="#lo-trinh"><Logo />Học Rubik</a></h1><p><SwapText value={s.item.id + s.item.hidden}><b>{s.item.hidden ? "Ca này là gì?" : s.item.title}</b>{s.item.note && !s.item.hidden && <span>{s.item.note}</span>}</SwapText></p></div>
+        <div className="acts">{free > 0 && <Button size="lg" variant="ghost" icon={<Icon d={I.undo} />} onClick={() => st.undo()}>Hoàn tác</Button>}<Button size="lg" variant="ghost" icon={<Icon d={I.reset} />} onClick={() => st.reset()}>Đặt lại</Button><ThemeButton /></div></header>
       <canvas ref={cv} role="img" aria-label={`${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}`} />
       <footer>
         {n > 0 && !s.item.hidden ? <>
@@ -120,8 +126,5 @@ function App() {
     </div>
   );
 }
-const dark = () => { const t = document.documentElement.dataset.theme; document.documentElement.classList.toggle("dark", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches); };
-dark();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dark);
-new MutationObserver(dark).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+startTheme();
 createRoot(document.getElementById("root")!).render(<App />);

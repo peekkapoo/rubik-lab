@@ -1407,24 +1407,24 @@ Error generating stack: ` + x.message + `
             return lanes;
         }
       }
-      function getNextLanes(root2, wipLanes, rootHasPendingCommit) {
-        var pendingLanes = root2.pendingLanes;
+      function getNextLanes(root3, wipLanes, rootHasPendingCommit) {
+        var pendingLanes = root3.pendingLanes;
         if (pendingLanes === 0) return 0;
-        var nextLanes = 0, suspendedLanes = root2.suspendedLanes, pingedLanes = root2.pingedLanes;
-        root2 = root2.warmLanes;
+        var nextLanes = 0, suspendedLanes = root3.suspendedLanes, pingedLanes = root3.pingedLanes;
+        root3 = root3.warmLanes;
         var nonIdlePendingLanes = pendingLanes & 134217727;
-        return nonIdlePendingLanes !== 0 ? (pendingLanes = nonIdlePendingLanes & ~suspendedLanes, pendingLanes !== 0 ? nextLanes = getHighestPriorityLanes(pendingLanes) : (pingedLanes &= nonIdlePendingLanes, pingedLanes !== 0 ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = nonIdlePendingLanes & ~root2, rootHasPendingCommit !== 0 && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit))))) : (nonIdlePendingLanes = pendingLanes & ~suspendedLanes, nonIdlePendingLanes !== 0 ? nextLanes = getHighestPriorityLanes(nonIdlePendingLanes) : pingedLanes !== 0 ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = pendingLanes & ~root2, rootHasPendingCommit !== 0 && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit)))), nextLanes === 0 ? 0 : wipLanes !== 0 && wipLanes !== nextLanes && (wipLanes & suspendedLanes) === 0 && (suspendedLanes = nextLanes & -nextLanes, rootHasPendingCommit = wipLanes & -wipLanes, suspendedLanes >= rootHasPendingCommit || suspendedLanes === 32 && (rootHasPendingCommit & 4194048) !== 0) ? wipLanes : nextLanes;
+        return nonIdlePendingLanes !== 0 ? (pendingLanes = nonIdlePendingLanes & ~suspendedLanes, pendingLanes !== 0 ? nextLanes = getHighestPriorityLanes(pendingLanes) : (pingedLanes &= nonIdlePendingLanes, pingedLanes !== 0 ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = nonIdlePendingLanes & ~root3, rootHasPendingCommit !== 0 && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit))))) : (nonIdlePendingLanes = pendingLanes & ~suspendedLanes, nonIdlePendingLanes !== 0 ? nextLanes = getHighestPriorityLanes(nonIdlePendingLanes) : pingedLanes !== 0 ? nextLanes = getHighestPriorityLanes(pingedLanes) : rootHasPendingCommit || (rootHasPendingCommit = pendingLanes & ~root3, rootHasPendingCommit !== 0 && (nextLanes = getHighestPriorityLanes(rootHasPendingCommit)))), nextLanes === 0 ? 0 : wipLanes !== 0 && wipLanes !== nextLanes && (wipLanes & suspendedLanes) === 0 && (suspendedLanes = nextLanes & -nextLanes, rootHasPendingCommit = wipLanes & -wipLanes, suspendedLanes >= rootHasPendingCommit || suspendedLanes === 32 && (rootHasPendingCommit & 4194048) !== 0) ? wipLanes : nextLanes;
       }
-      function checkIfRootIsPrerendering(root2, renderLanes2) {
-        return (root2.pendingLanes & ~(root2.suspendedLanes & ~root2.pingedLanes) & renderLanes2) === 0;
+      function checkIfRootIsPrerendering(root3, renderLanes2) {
+        return (root3.pendingLanes & ~(root3.suspendedLanes & ~root3.pingedLanes) & renderLanes2) === 0;
       }
-      function getEntangledLanes(root2, renderLanes2) {
+      function getEntangledLanes(root3, renderLanes2) {
         (renderLanes2 & 8) !== 0 && (renderLanes2 |= renderLanes2 & 32);
-        var allEntangledLanes = root2.entangledLanes;
+        var allEntangledLanes = root3.entangledLanes;
         if (allEntangledLanes !== 0)
-          for (root2 = root2.entanglements, allEntangledLanes &= renderLanes2; 0 < allEntangledLanes; ) {
+          for (root3 = root3.entanglements, allEntangledLanes &= renderLanes2; 0 < allEntangledLanes; ) {
             var index$4 = 31 - clz32(allEntangledLanes), lane = 1 << index$4;
-            renderLanes2 |= root2[index$4], allEntangledLanes &= ~lane;
+            renderLanes2 |= root3[index$4], allEntangledLanes &= ~lane;
           }
         return renderLanes2;
       }
@@ -1477,13 +1477,13 @@ Error generating stack: ` + x.message + `
         for (var laneMap = [], i = 0; 31 > i; i++) laneMap.push(initial);
         return laneMap;
       }
-      function markRootUpdated$1(root2, updateLane) {
-        root2.pendingLanes |= updateLane, updateLane !== 268435456 && (root2.suspendedLanes = 0, root2.pingedLanes = 0, root2.warmLanes = 0);
+      function markRootUpdated$1(root3, updateLane) {
+        root3.pendingLanes |= updateLane, updateLane !== 268435456 && (root3.suspendedLanes = 0, root3.pingedLanes = 0, root3.warmLanes = 0);
       }
-      function markRootFinished(root2, finishedLanes, remainingLanes, spawnedLane, updatedLanes, suspendedRetryLanes) {
-        var previouslyPendingLanes = root2.pendingLanes;
-        root2.pendingLanes = remainingLanes, root2.suspendedLanes = 0, root2.pingedLanes = 0, root2.warmLanes = 0, root2.expiredLanes &= remainingLanes, root2.entangledLanes &= remainingLanes, root2.errorRecoveryDisabledLanes &= remainingLanes, root2.shellSuspendCounter = 0;
-        var entanglements = root2.entanglements, expirationTimes = root2.expirationTimes, hiddenUpdates = root2.hiddenUpdates;
+      function markRootFinished(root3, finishedLanes, remainingLanes, spawnedLane, updatedLanes, suspendedRetryLanes) {
+        var previouslyPendingLanes = root3.pendingLanes;
+        root3.pendingLanes = remainingLanes, root3.suspendedLanes = 0, root3.pingedLanes = 0, root3.warmLanes = 0, root3.expiredLanes &= remainingLanes, root3.entangledLanes &= remainingLanes, root3.errorRecoveryDisabledLanes &= remainingLanes, root3.shellSuspendCounter = 0;
+        var entanglements = root3.entanglements, expirationTimes = root3.expirationTimes, hiddenUpdates = root3.hiddenUpdates;
         for (remainingLanes = previouslyPendingLanes & ~remainingLanes; 0 < remainingLanes; ) {
           var index$7 = 31 - clz32(remainingLanes), lane = 1 << index$7;
           entanglements[index$7] = 0, expirationTimes[index$7] = -1;
@@ -1495,23 +1495,23 @@ Error generating stack: ` + x.message + `
             }
           remainingLanes &= ~lane;
         }
-        spawnedLane !== 0 && markSpawnedDeferredLane(root2, spawnedLane, 0), suspendedRetryLanes !== 0 && updatedLanes === 0 && root2.tag !== 0 && (root2.suspendedLanes |= suspendedRetryLanes & ~(previouslyPendingLanes & ~finishedLanes));
+        spawnedLane !== 0 && markSpawnedDeferredLane(root3, spawnedLane, 0), suspendedRetryLanes !== 0 && updatedLanes === 0 && root3.tag !== 0 && (root3.suspendedLanes |= suspendedRetryLanes & ~(previouslyPendingLanes & ~finishedLanes));
       }
-      function markSpawnedDeferredLane(root2, spawnedLane, entangledLanes) {
-        root2.pendingLanes |= spawnedLane, root2.suspendedLanes &= ~spawnedLane;
+      function markSpawnedDeferredLane(root3, spawnedLane, entangledLanes) {
+        root3.pendingLanes |= spawnedLane, root3.suspendedLanes &= ~spawnedLane;
         var spawnedLaneIndex = 31 - clz32(spawnedLane);
-        root2.entangledLanes |= spawnedLane, root2.entanglements[spawnedLaneIndex] = root2.entanglements[spawnedLaneIndex] | 1073741824 | entangledLanes & 261930;
+        root3.entangledLanes |= spawnedLane, root3.entanglements[spawnedLaneIndex] = root3.entanglements[spawnedLaneIndex] | 1073741824 | entangledLanes & 261930;
       }
-      function markRootEntangled(root2, entangledLanes) {
-        var rootEntangledLanes = root2.entangledLanes |= entangledLanes;
-        for (root2 = root2.entanglements; rootEntangledLanes; ) {
+      function markRootEntangled(root3, entangledLanes) {
+        var rootEntangledLanes = root3.entangledLanes |= entangledLanes;
+        for (root3 = root3.entanglements; rootEntangledLanes; ) {
           var index$8 = 31 - clz32(rootEntangledLanes), lane = 1 << index$8;
-          lane & entangledLanes | root2[index$8] & entangledLanes && (root2[index$8] |= entangledLanes), rootEntangledLanes &= ~lane;
+          lane & entangledLanes | root3[index$8] & entangledLanes && (root3[index$8] |= entangledLanes), rootEntangledLanes &= ~lane;
         }
       }
-      function getBumpedLaneForHydration(root2, renderLanes2) {
+      function getBumpedLaneForHydration(root3, renderLanes2) {
         var renderLane = renderLanes2 & -renderLanes2;
-        return renderLane = (renderLane & 42) !== 0 ? 1 : getBumpedLaneForHydrationByLane(renderLane), (renderLane & (root2.suspendedLanes | renderLanes2)) !== 0 ? 0 : renderLane;
+        return renderLane = (renderLane & 42) !== 0 ? 1 : getBumpedLaneForHydrationByLane(renderLane), (renderLane & (root3.suspendedLanes | renderLanes2)) !== 0 ? 0 : renderLane;
       }
       function getBumpedLaneForHydrationByLane(lane) {
         switch (lane) {
@@ -1600,9 +1600,9 @@ Error generating stack: ` + x.message + `
         if (tag === 5 || tag === 26 || tag === 27 || tag === 6) return inst.stateNode;
         throw Error(formatProdErrorMessage(33));
       }
-      function getResourcesFromRoot(root2) {
-        var resources = root2[internalRootNodeResourcesKey];
-        return resources || (resources = root2[internalRootNodeResourcesKey] = { hoistableStyles: /* @__PURE__ */ new Map(), hoistableScripts: /* @__PURE__ */ new Map() }), resources;
+      function getResourcesFromRoot(root3) {
+        var resources = root3[internalRootNodeResourcesKey];
+        return resources || (resources = root3[internalRootNodeResourcesKey] = { hoistableStyles: /* @__PURE__ */ new Map(), hoistableScripts: /* @__PURE__ */ new Map() }), resources;
       }
       function markNodeAsHoistable(node) {
         node[internalHoistableMarker] = !0;
@@ -2047,10 +2047,10 @@ Error generating stack: ` + x.message + `
         } catch {
           passiveBrowserEventsSupported = !1;
         }
-      var options, root = null, startText = null, fallbackText = null;
+      var options, root2 = null, startText = null, fallbackText = null;
       function getData() {
         if (fallbackText) return fallbackText;
-        var start, startValue = startText, startLength = startValue.length, end, endValue = "value" in root ? root.value : root.textContent, endLength = endValue.length;
+        var start, startValue = startText, startLength = startValue.length, end, endValue = "value" in root2 ? root2.value : root2.textContent, endLength = endValue.length;
         for (start = 0; start < startLength && startValue[start] === endValue[start]; start++) ;
         var minEnd = startLength - start;
         for (end = 1; end <= minEnd && startValue[startLength - end] === endValue[endLength - end]; end++) ;
@@ -2289,7 +2289,7 @@ Error generating stack: ` + x.message + `
       }
       function getFallbackBeforeInputChars(domEventName, nativeEvent) {
         if (isComposing)
-          return domEventName === "compositionend" || !canUseCompositionEvent && isFallbackCompositionEnd(domEventName, nativeEvent) ? (domEventName = getData(), fallbackText = startText = root = null, isComposing = !1, domEventName) : null;
+          return domEventName === "compositionend" || !canUseCompositionEvent && isFallbackCompositionEnd(domEventName, nativeEvent) ? (domEventName = getData(), fallbackText = startText = root2 = null, isComposing = !1, domEventName) : null;
         switch (domEventName) {
           case "paste":
             return null;
@@ -2407,14 +2407,14 @@ Error generating stack: ` + x.message + `
         for (; node && node.firstChild; ) node = node.firstChild;
         return node;
       }
-      function getNodeForCharacterOffset(root2, offset) {
-        var node = getLeafNode(root2);
-        root2 = 0;
+      function getNodeForCharacterOffset(root3, offset) {
+        var node = getLeafNode(root3);
+        root3 = 0;
         for (var nodeEnd; node; ) {
           if (node.nodeType === 3) {
-            if (nodeEnd = root2 + node.textContent.length, root2 <= offset && nodeEnd >= offset)
-              return { node, offset: offset - root2 };
-            root2 = nodeEnd;
+            if (nodeEnd = root3 + node.textContent.length, root3 <= offset && nodeEnd >= offset)
+              return { node, offset: offset - root3 };
+            root3 = nodeEnd;
           }
           a: {
             for (; node; ) {
@@ -2975,19 +2975,19 @@ Error generating stack: ` + x.message + `
           cache2.controller.abort();
         });
       }
-      function queueTransitionTypes(root2, transitionTypes) {
-        if ((root2.pendingLanes & 4194048) !== 0) {
-          var queued = root2.transitionTypes;
-          for (queued === null && (queued = root2.transitionTypes = []), root2 = 0; root2 < transitionTypes.length; root2++) {
-            var transitionType = transitionTypes[root2];
+      function queueTransitionTypes(root3, transitionTypes) {
+        if ((root3.pendingLanes & 4194048) !== 0) {
+          var queued = root3.transitionTypes;
+          for (queued === null && (queued = root3.transitionTypes = []), root3 = 0; root3 < transitionTypes.length; root3++) {
+            var transitionType = transitionTypes[root3];
             queued.indexOf(transitionType) === -1 && queued.push(transitionType);
           }
         }
       }
       var entangledTransitionTypes = null;
-      function claimQueuedTransitionTypes(root2) {
-        var claimed = root2.transitionTypes;
-        return root2.transitionTypes = null, claimed;
+      function claimQueuedTransitionTypes(root3) {
+        var claimed = root3.transitionTypes;
+        return root3.transitionTypes = null, claimed;
       }
       var currentEntangledListeners = null, currentEntangledPendingCount = 0, currentEntangledLane = 0, currentEntangledActionThenable = null;
       function entangleAsyncAction(transition, thenable) {
@@ -3539,10 +3539,10 @@ Error generating stack: ` + x.message + `
         }
         return enqueueUpdate$1(fiber, updateQueue, update, lane), getRootForUpdatedFiber(fiber);
       }
-      function entangleTransitions(root2, fiber, lane) {
+      function entangleTransitions(root3, fiber, lane) {
         if (fiber = fiber.updateQueue, fiber !== null && (fiber = fiber.shared, (lane & 4194048) !== 0)) {
           var queueLanes = fiber.lanes;
-          queueLanes &= root2.pendingLanes, lane |= queueLanes, fiber.lanes = lane, markRootEntangled(root2, lane);
+          queueLanes &= root3.pendingLanes, lane |= queueLanes, fiber.lanes = lane, markRootEntangled(root3, lane);
         }
       }
       function enqueueCapturedUpdate(workInProgress2, capturedUpdate) {
@@ -3960,8 +3960,8 @@ Error generating stack: ` + x.message + `
         }
       }
       function forceStoreRerender(fiber) {
-        var root2 = enqueueConcurrentRenderForLane(fiber, 2);
-        root2 !== null && scheduleUpdateOnFiber(root2, fiber, 2);
+        var root3 = enqueueConcurrentRenderForLane(fiber, 2);
+        root3 !== null && scheduleUpdateOnFiber(root3, fiber, 2);
       }
       function mountStateImpl(initialState) {
         var hook = mountWorkInProgressHook();
@@ -4446,10 +4446,10 @@ Error generating stack: ` + x.message + `
         var pending = queue.pending;
         pending === null ? update.next = update : (update.next = pending.next, pending.next = update), queue.pending = update;
       }
-      function entangleTransitionUpdate(root2, queue, lane) {
+      function entangleTransitionUpdate(root3, queue, lane) {
         if ((lane & 4194048) !== 0) {
           var queueLanes = queue.lanes;
-          queueLanes &= root2.pendingLanes, lane |= queueLanes, queue.lanes = lane, markRootEntangled(root2, lane);
+          queueLanes &= root3.pendingLanes, lane |= queueLanes, queue.lanes = lane, markRootEntangled(root3, lane);
         }
       }
       var ContextOnlyDispatcher = {
@@ -4775,9 +4775,9 @@ Error generating stack: ` + x.message + `
       function defaultOnRecoverableError(error) {
         reportGlobalError(error);
       }
-      function logUncaughtError(root2, errorInfo) {
+      function logUncaughtError(root3, errorInfo) {
         try {
-          var onUncaughtError = root2.onUncaughtError;
+          var onUncaughtError = root3.onUncaughtError;
           onUncaughtError(errorInfo.value, { componentStack: errorInfo.stack });
         } catch (e$78) {
           setTimeout(function() {
@@ -4785,9 +4785,9 @@ Error generating stack: ` + x.message + `
           });
         }
       }
-      function logCaughtError(root2, boundary, errorInfo) {
+      function logCaughtError(root3, boundary, errorInfo) {
         try {
-          var onCaughtError = root2.onCaughtError;
+          var onCaughtError = root3.onCaughtError;
           onCaughtError(errorInfo.value, {
             componentStack: errorInfo.stack,
             errorBoundary: boundary.tag === 1 ? boundary.stateNode : null
@@ -4798,34 +4798,34 @@ Error generating stack: ` + x.message + `
           });
         }
       }
-      function createRootErrorUpdate(root2, errorInfo, lane) {
+      function createRootErrorUpdate(root3, errorInfo, lane) {
         return lane = createUpdate(lane), lane.tag = 3, lane.payload = { element: null }, lane.callback = function() {
-          logUncaughtError(root2, errorInfo);
+          logUncaughtError(root3, errorInfo);
         }, lane;
       }
       function createClassErrorUpdate(lane) {
         return lane = createUpdate(lane), lane.tag = 3, lane;
       }
-      function initializeClassErrorUpdate(update, root2, fiber, errorInfo) {
+      function initializeClassErrorUpdate(update, root3, fiber, errorInfo) {
         var getDerivedStateFromError = fiber.type.getDerivedStateFromError;
         if (typeof getDerivedStateFromError == "function") {
           var error = errorInfo.value;
           update.payload = function() {
             return getDerivedStateFromError(error);
           }, update.callback = function() {
-            logCaughtError(root2, fiber, errorInfo);
+            logCaughtError(root3, fiber, errorInfo);
           };
         }
         var inst = fiber.stateNode;
         inst !== null && typeof inst.componentDidCatch == "function" && (update.callback = function() {
-          logCaughtError(root2, fiber, errorInfo), typeof getDerivedStateFromError != "function" && (legacyErrorBoundariesThatAlreadyFailed === null ? legacyErrorBoundariesThatAlreadyFailed = /* @__PURE__ */ new Set([this]) : legacyErrorBoundariesThatAlreadyFailed.add(this));
+          logCaughtError(root3, fiber, errorInfo), typeof getDerivedStateFromError != "function" && (legacyErrorBoundariesThatAlreadyFailed === null ? legacyErrorBoundariesThatAlreadyFailed = /* @__PURE__ */ new Set([this]) : legacyErrorBoundariesThatAlreadyFailed.add(this));
           var stack = errorInfo.stack;
           this.componentDidCatch(errorInfo.value, {
             componentStack: stack !== null ? stack : ""
           });
         });
       }
-      function throwException(root2, returnFiber, sourceFiber, value, rootRenderLanes) {
+      function throwException(root3, returnFiber, sourceFiber, value, rootRenderLanes) {
         if (sourceFiber.flags |= 32768, value !== null && typeof value == "object" && typeof value.then == "function") {
           if (returnFiber = sourceFiber.alternate, returnFiber !== null && propagateParentContextChanges(
             returnFiber,
@@ -4837,40 +4837,40 @@ Error generating stack: ` + x.message + `
               case 31:
               case 13:
               case 19:
-                return shellBoundary === null ? renderDidSuspendDelayIfPossible() : sourceFiber.alternate === null && workInProgressRootExitStatus === 0 && (workInProgressRootExitStatus = 3), sourceFiber.flags &= -257, sourceFiber.flags |= 65536, sourceFiber.lanes = rootRenderLanes, value === noopSuspenseyCommitThenable ? sourceFiber.flags |= 16384 : (returnFiber = sourceFiber.updateQueue, returnFiber === null ? sourceFiber.updateQueue = /* @__PURE__ */ new Set([value]) : returnFiber.add(value), attachPingListener(root2, value, rootRenderLanes)), !1;
+                return shellBoundary === null ? renderDidSuspendDelayIfPossible() : sourceFiber.alternate === null && workInProgressRootExitStatus === 0 && (workInProgressRootExitStatus = 3), sourceFiber.flags &= -257, sourceFiber.flags |= 65536, sourceFiber.lanes = rootRenderLanes, value === noopSuspenseyCommitThenable ? sourceFiber.flags |= 16384 : (returnFiber = sourceFiber.updateQueue, returnFiber === null ? sourceFiber.updateQueue = /* @__PURE__ */ new Set([value]) : returnFiber.add(value), attachPingListener(root3, value, rootRenderLanes)), !1;
               case 22:
                 return sourceFiber.flags |= 65536, value === noopSuspenseyCommitThenable ? sourceFiber.flags |= 16384 : (returnFiber = sourceFiber.updateQueue, returnFiber === null ? (returnFiber = {
                   transitions: null,
                   markerInstances: null,
                   retryQueue: /* @__PURE__ */ new Set([value])
-                }, sourceFiber.updateQueue = returnFiber) : (sourceFiber = returnFiber.retryQueue, sourceFiber === null ? returnFiber.retryQueue = /* @__PURE__ */ new Set([value]) : sourceFiber.add(value)), attachPingListener(root2, value, rootRenderLanes)), !1;
+                }, sourceFiber.updateQueue = returnFiber) : (sourceFiber = returnFiber.retryQueue, sourceFiber === null ? returnFiber.retryQueue = /* @__PURE__ */ new Set([value]) : sourceFiber.add(value)), attachPingListener(root3, value, rootRenderLanes)), !1;
             }
             throw Error(formatProdErrorMessage(435, sourceFiber.tag));
           }
-          return attachPingListener(root2, value, rootRenderLanes), renderDidSuspendDelayIfPossible(), !1;
+          return attachPingListener(root3, value, rootRenderLanes), renderDidSuspendDelayIfPossible(), !1;
         }
         if (isHydrating)
-          return returnFiber = suspenseHandlerStackCursor.current, returnFiber !== null ? ((returnFiber.flags & 65536) === 0 && (returnFiber.flags |= 256), returnFiber.flags |= 65536, returnFiber.lanes = rootRenderLanes, value !== HydrationMismatchException && (root2 = Error(formatProdErrorMessage(422), { cause: value }), queueHydrationError(createCapturedValueAtFiber(root2, sourceFiber)))) : (value !== HydrationMismatchException && (returnFiber = Error(formatProdErrorMessage(423), {
+          return returnFiber = suspenseHandlerStackCursor.current, returnFiber !== null ? ((returnFiber.flags & 65536) === 0 && (returnFiber.flags |= 256), returnFiber.flags |= 65536, returnFiber.lanes = rootRenderLanes, value !== HydrationMismatchException && (root3 = Error(formatProdErrorMessage(422), { cause: value }), queueHydrationError(createCapturedValueAtFiber(root3, sourceFiber)))) : (value !== HydrationMismatchException && (returnFiber = Error(formatProdErrorMessage(423), {
             cause: value
           }), queueHydrationError(
             createCapturedValueAtFiber(returnFiber, sourceFiber)
-          )), root2 = root2.current.alternate, root2.flags |= 65536, rootRenderLanes &= -rootRenderLanes, root2.lanes |= rootRenderLanes, value = createCapturedValueAtFiber(value, sourceFiber), rootRenderLanes = createRootErrorUpdate(
-            root2.stateNode,
+          )), root3 = root3.current.alternate, root3.flags |= 65536, rootRenderLanes &= -rootRenderLanes, root3.lanes |= rootRenderLanes, value = createCapturedValueAtFiber(value, sourceFiber), rootRenderLanes = createRootErrorUpdate(
+            root3.stateNode,
             value,
             rootRenderLanes
-          ), enqueueCapturedUpdate(root2, rootRenderLanes), workInProgressRootExitStatus !== 4 && (workInProgressRootExitStatus = 2)), !1;
+          ), enqueueCapturedUpdate(root3, rootRenderLanes), workInProgressRootExitStatus !== 4 && (workInProgressRootExitStatus = 2)), !1;
         var wrapperError = Error(formatProdErrorMessage(520), { cause: value });
         if (wrapperError = createCapturedValueAtFiber(wrapperError, sourceFiber), workInProgressRootConcurrentErrors === null ? workInProgressRootConcurrentErrors = [wrapperError] : workInProgressRootConcurrentErrors.push(wrapperError), workInProgressRootExitStatus !== 4 && (workInProgressRootExitStatus = 2), returnFiber === null) return !0;
         value = createCapturedValueAtFiber(value, sourceFiber), sourceFiber = returnFiber;
         do {
           switch (sourceFiber.tag) {
             case 3:
-              return sourceFiber.flags |= 65536, root2 = rootRenderLanes & -rootRenderLanes, sourceFiber.lanes |= root2, root2 = createRootErrorUpdate(sourceFiber.stateNode, value, root2), enqueueCapturedUpdate(sourceFiber, root2), !1;
+              return sourceFiber.flags |= 65536, root3 = rootRenderLanes & -rootRenderLanes, sourceFiber.lanes |= root3, root3 = createRootErrorUpdate(sourceFiber.stateNode, value, root3), enqueueCapturedUpdate(sourceFiber, root3), !1;
             case 1:
               if (returnFiber = sourceFiber.type, wrapperError = sourceFiber.stateNode, (sourceFiber.flags & 128) === 0 && (typeof returnFiber.getDerivedStateFromError == "function" || wrapperError !== null && typeof wrapperError.componentDidCatch == "function" && (legacyErrorBoundariesThatAlreadyFailed === null || !legacyErrorBoundariesThatAlreadyFailed.has(wrapperError))))
                 return sourceFiber.flags |= 65536, rootRenderLanes &= -rootRenderLanes, sourceFiber.lanes |= rootRenderLanes, rootRenderLanes = createClassErrorUpdate(rootRenderLanes), initializeClassErrorUpdate(
                   rootRenderLanes,
-                  root2,
+                  root3,
                   sourceFiber,
                   value
                 ), enqueueCapturedUpdate(sourceFiber, rootRenderLanes), !1;
@@ -6663,16 +6663,16 @@ Error generating stack: ` + x.message + `
         }
       }
       var offscreenSubtreeIsHidden = !1, offscreenSubtreeWasHidden = !1, offscreenDirectParentIsHidden = !1, needsFormReset = !1, PossiblyWeakSet = typeof WeakSet == "function" ? WeakSet : Set, nextEffect = null, viewTransitionContextChanged = !1, inUpdateViewTransition = !1, rootViewTransitionAffected = !1, rootViewTransitionNameCanceled = !1;
-      function commitBeforeMutationEffects(root2, firstChild, committedLanes) {
-        if (root2 = root2.containerInfo, eventsEnabled = _enabled, root2 = getActiveElementDeep(root2), hasSelectionCapabilities(root2)) {
-          if ("selectionStart" in root2)
+      function commitBeforeMutationEffects(root3, firstChild, committedLanes) {
+        if (root3 = root3.containerInfo, eventsEnabled = _enabled, root3 = getActiveElementDeep(root3), hasSelectionCapabilities(root3)) {
+          if ("selectionStart" in root3)
             var JSCompiler_temp = {
-              start: root2.selectionStart,
-              end: root2.selectionEnd
+              start: root3.selectionStart,
+              end: root3.selectionEnd
             };
           else
             a: {
-              JSCompiler_temp = (JSCompiler_temp = root2.ownerDocument) && JSCompiler_temp.defaultView || window;
+              JSCompiler_temp = (JSCompiler_temp = root3.ownerDocument) && JSCompiler_temp.defaultView || window;
               var selection = JSCompiler_temp.getSelection && JSCompiler_temp.getSelection();
               if (selection && selection.rangeCount !== 0) {
                 JSCompiler_temp = selection.anchorNode;
@@ -6684,12 +6684,12 @@ Error generating stack: ` + x.message + `
                   JSCompiler_temp = null;
                   break a;
                 }
-                var length = 0, start = -1, end = -1, indexWithinAnchor = 0, indexWithinFocus = 0, node = root2, parentNode = null;
+                var length = 0, start = -1, end = -1, indexWithinAnchor = 0, indexWithinFocus = 0, node = root3, parentNode = null;
                 b: for (; ; ) {
                   for (var next; node !== JSCompiler_temp || anchorOffset !== 0 && node.nodeType !== 3 || (start = length + anchorOffset), node !== focusNode || selection !== 0 && node.nodeType !== 3 || (end = length + selection), node.nodeType === 3 && (length += node.nodeValue.length), (next = node.firstChild) !== null; )
                     parentNode = node, node = next;
                   for (; ; ) {
-                    if (node === root2) break b;
+                    if (node === root3) break b;
                     if (parentNode === JSCompiler_temp && ++indexWithinAnchor === anchorOffset && (start = length), parentNode === focusNode && ++indexWithinFocus === selection && (end = length), (next = node.nextSibling) !== null) break;
                     node = parentNode, parentNode = node.parentNode;
                   }
@@ -6700,23 +6700,23 @@ Error generating stack: ` + x.message + `
             }
           JSCompiler_temp = JSCompiler_temp || { start: 0, end: 0 };
         } else JSCompiler_temp = null;
-        for (selectionInformation = { focusedElem: root2, selectionRange: JSCompiler_temp }, _enabled = !1, committedLanes = (committedLanes & 335544064) === committedLanes, nextEffect = firstChild, firstChild = committedLanes ? 9270 : 1024; nextEffect !== null; ) {
-          if (root2 = nextEffect, committedLanes && (JSCompiler_temp = root2.deletions, JSCompiler_temp !== null))
+        for (selectionInformation = { focusedElem: root3, selectionRange: JSCompiler_temp }, _enabled = !1, committedLanes = (committedLanes & 335544064) === committedLanes, nextEffect = firstChild, firstChild = committedLanes ? 9270 : 1024; nextEffect !== null; ) {
+          if (root3 = nextEffect, committedLanes && (JSCompiler_temp = root3.deletions, JSCompiler_temp !== null))
             for (anchorOffset = 0; anchorOffset < JSCompiler_temp.length; anchorOffset++)
               committedLanes && commitExitViewTransitions(JSCompiler_temp[anchorOffset]);
-          if (root2.alternate === null && (root2.flags & 2) !== 0)
-            committedLanes && trackEnterViewTransitions(root2), commitBeforeMutationEffects_complete(committedLanes);
+          if (root3.alternate === null && (root3.flags & 2) !== 0)
+            committedLanes && trackEnterViewTransitions(root3), commitBeforeMutationEffects_complete(committedLanes);
           else {
-            if (root2.tag === 22) {
-              if (JSCompiler_temp = root2.alternate, root2.memoizedState !== null) {
+            if (root3.tag === 22) {
+              if (JSCompiler_temp = root3.alternate, root3.memoizedState !== null) {
                 JSCompiler_temp !== null && JSCompiler_temp.memoizedState === null && committedLanes && commitExitViewTransitions(JSCompiler_temp), commitBeforeMutationEffects_complete(committedLanes);
                 continue;
               } else if (JSCompiler_temp !== null && JSCompiler_temp.memoizedState !== null) {
-                committedLanes && trackEnterViewTransitions(root2), commitBeforeMutationEffects_complete(committedLanes);
+                committedLanes && trackEnterViewTransitions(root3), commitBeforeMutationEffects_complete(committedLanes);
                 continue;
               }
             }
-            JSCompiler_temp = root2.child, (root2.subtreeFlags & firstChild) !== 0 && JSCompiler_temp !== null ? (JSCompiler_temp.return = root2, nextEffect = JSCompiler_temp) : (committedLanes && commitNestedViewTransitions(root2), commitBeforeMutationEffects_complete(committedLanes));
+            JSCompiler_temp = root3.child, (root3.subtreeFlags & firstChild) !== 0 && JSCompiler_temp !== null ? (JSCompiler_temp.return = root3, nextEffect = JSCompiler_temp) : (committedLanes && commitNestedViewTransitions(root3), commitBeforeMutationEffects_complete(committedLanes));
           }
         }
         appearingViewTransitions = null;
@@ -7129,7 +7129,7 @@ Error generating stack: ` + x.message + `
         var deletions = parentFiber.deletions;
         if (deletions !== null)
           for (var i = 0; i < deletions.length; i++) {
-            var childToDelete = deletions[i], root2 = root$jscomp$0, returnFiber = parentFiber, parent = returnFiber;
+            var childToDelete = deletions[i], root3 = root$jscomp$0, returnFiber = parentFiber, parent = returnFiber;
             a: for (; parent !== null; ) {
               switch (parent.tag) {
                 case 27:
@@ -7149,14 +7149,14 @@ Error generating stack: ` + x.message + `
               parent = parent.return;
             }
             if (hostParent === null) throw Error(formatProdErrorMessage(160));
-            commitDeletionEffectsOnFiber(root2, returnFiber, childToDelete), hostParent = null, hostParentIsContainer = !1, root2 = childToDelete.alternate, root2 !== null && (root2.return = null), childToDelete.return = null;
+            commitDeletionEffectsOnFiber(root3, returnFiber, childToDelete), hostParent = null, hostParentIsContainer = !1, root3 = childToDelete.alternate, root3 !== null && (root3.return = null), childToDelete.return = null;
           }
         if (parentFiber.subtreeFlags & 13886)
           for (parentFiber = parentFiber.child; parentFiber !== null; )
             commitMutationEffectsOnFiber(parentFiber, root$jscomp$0, lanes), parentFiber = parentFiber.sibling;
       }
       var currentHoistableRoot = null;
-      function commitMutationEffectsOnFiber(finishedWork, root2, lanes) {
+      function commitMutationEffectsOnFiber(finishedWork, root3, lanes) {
         var current = finishedWork.alternate, flags = finishedWork.flags;
         switch (finishedWork.tag) {
           case 0:
@@ -7168,13 +7168,13 @@ Error generating stack: ` + x.message + `
                 var _eventPayloads$ii2 = current[ii];
                 _eventPayloads$ii2.ref.impl = _eventPayloads$ii2.nextImpl;
               }
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4 && (commitHookEffectListUnmount(3, finishedWork, finishedWork.return), commitHookEffectListMount(3, finishedWork), commitHookEffectListUnmount(5, finishedWork, finishedWork.return));
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4 && (commitHookEffectListUnmount(3, finishedWork, finishedWork.return), commitHookEffectListMount(3, finishedWork), commitHookEffectListUnmount(5, finishedWork, finishedWork.return));
             break;
           case 1:
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), flags & 64 && offscreenSubtreeIsHidden && (finishedWork = finishedWork.updateQueue, finishedWork !== null && (root2 = finishedWork.callbacks, root2 !== null && (lanes = finishedWork.shared.hiddenCallbacks, finishedWork.shared.hiddenCallbacks = lanes === null ? root2 : lanes.concat(root2))));
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), flags & 64 && offscreenSubtreeIsHidden && (finishedWork = finishedWork.updateQueue, finishedWork !== null && (root3 = finishedWork.callbacks, root3 !== null && (lanes = finishedWork.shared.hiddenCallbacks, finishedWork.shared.hiddenCallbacks = lanes === null ? root3 : lanes.concat(root3))));
             break;
           case 26:
-            if (ii = currentHoistableRoot, recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), flags & 4)
+            if (ii = currentHoistableRoot, recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), flags & 4)
               if (flags = current !== null ? current.memoizedState : null, lanes = finishedWork.memoizedState, current === null)
                 if (lanes === null)
                   if (finishedWork.stateNode === null)
@@ -7182,53 +7182,53 @@ Error generating stack: ` + x.message + `
                       finishedWork.stateNode = createHoistableInstance(
                         finishedWork.type,
                         finishedWork.memoizedProps,
-                        root2.containerInfo,
+                        root3.containerInfo,
                         finishedWork
                       );
                     else {
                       a: {
-                        root2 = finishedWork.type, lanes = finishedWork.memoizedProps, flags = ii.ownerDocument || ii;
-                        b: switch (root2) {
+                        root3 = finishedWork.type, lanes = finishedWork.memoizedProps, flags = ii.ownerDocument || ii;
+                        b: switch (root3) {
                           case "title":
-                            current = flags.getElementsByTagName("title")[0], (!current || current[internalHoistableMarker] || current[internalInstanceKey] || current.namespaceURI === "http://www.w3.org/2000/svg" || current.hasAttribute("itemprop")) && (current = flags.createElement(root2), flags.head.insertBefore(
+                            current = flags.getElementsByTagName("title")[0], (!current || current[internalHoistableMarker] || current[internalInstanceKey] || current.namespaceURI === "http://www.w3.org/2000/svg" || current.hasAttribute("itemprop")) && (current = flags.createElement(root3), flags.head.insertBefore(
                               current,
                               flags.querySelector("head > title")
-                            )), setInitialProperties(current, root2, lanes), current[internalInstanceKey] = finishedWork, markNodeAsHoistable(current), root2 = current;
+                            )), setInitialProperties(current, root3, lanes), current[internalInstanceKey] = finishedWork, markNodeAsHoistable(current), root3 = current;
                             break a;
                           case "link":
                             if (ii = getHydratableHoistableCache(
                               "link",
                               "href",
                               flags
-                            ).get(root2 + (lanes.href || ""))) {
+                            ).get(root3 + (lanes.href || ""))) {
                               for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii.length; _eventPayloads$ii2++)
                                 if (current = ii[_eventPayloads$ii2], current.getAttribute("href") === (lanes.href == null || lanes.href === "" ? null : lanes.href) && current.getAttribute("rel") === (lanes.rel == null ? null : lanes.rel) && current.getAttribute("title") === (lanes.title == null ? null : lanes.title) && current.getAttribute("crossorigin") === (lanes.crossOrigin == null ? null : lanes.crossOrigin)) {
                                   ii.splice(_eventPayloads$ii2, 1);
                                   break b;
                                 }
                             }
-                            current = flags.createElement(root2), setInitialProperties(current, root2, lanes), flags.head.appendChild(current);
+                            current = flags.createElement(root3), setInitialProperties(current, root3, lanes), flags.head.appendChild(current);
                             break;
                           case "meta":
                             if (ii = getHydratableHoistableCache(
                               "meta",
                               "content",
                               flags
-                            ).get(root2 + (lanes.content || ""))) {
+                            ).get(root3 + (lanes.content || ""))) {
                               for (_eventPayloads$ii2 = 0; _eventPayloads$ii2 < ii.length; _eventPayloads$ii2++)
                                 if (current = ii[_eventPayloads$ii2], current.getAttribute("content") === (lanes.content == null ? null : "" + lanes.content) && current.getAttribute("name") === (lanes.name == null ? null : lanes.name) && current.getAttribute("property") === (lanes.property == null ? null : lanes.property) && current.getAttribute("http-equiv") === (lanes.httpEquiv == null ? null : lanes.httpEquiv) && current.getAttribute("charset") === (lanes.charSet == null ? null : lanes.charSet)) {
                                   ii.splice(_eventPayloads$ii2, 1);
                                   break b;
                                 }
                             }
-                            current = flags.createElement(root2), setInitialProperties(current, root2, lanes), flags.head.appendChild(current);
+                            current = flags.createElement(root3), setInitialProperties(current, root3, lanes), flags.head.appendChild(current);
                             break;
                           default:
-                            throw Error(formatProdErrorMessage(468, root2));
+                            throw Error(formatProdErrorMessage(468, root3));
                         }
-                        current[internalInstanceKey] = finishedWork, markNodeAsHoistable(current), root2 = current;
+                        current[internalInstanceKey] = finishedWork, markNodeAsHoistable(current), root3 = current;
                       }
-                      finishedWork.stateNode = root2;
+                      finishedWork.stateNode = root3;
                     }
                   else
                     offscreenSubtreeIsHidden || mountHoistable(ii, finishedWork.type, finishedWork.stateNode);
@@ -7239,50 +7239,50 @@ Error generating stack: ` + x.message + `
                     finishedWork.memoizedProps
                   );
               else
-                flags !== lanes ? (flags === null ? (root2 = current.stateNode, root2 === null || offscreenSubtreeWasHidden || root2.parentNode.removeChild(root2)) : flags.count--, lanes === null ? offscreenSubtreeIsHidden || mountHoistable(ii, finishedWork.type, finishedWork.stateNode) : acquireResource(ii, lanes, finishedWork.memoizedProps)) : lanes === null && finishedWork.stateNode !== null && commitHostUpdate(
+                flags !== lanes ? (flags === null ? (root3 = current.stateNode, root3 === null || offscreenSubtreeWasHidden || root3.parentNode.removeChild(root3)) : flags.count--, lanes === null ? offscreenSubtreeIsHidden || mountHoistable(ii, finishedWork.type, finishedWork.stateNode) : acquireResource(ii, lanes, finishedWork.memoizedProps)) : lanes === null && finishedWork.stateNode !== null && commitHostUpdate(
                   finishedWork,
                   finishedWork.memoizedProps,
                   current.memoizedProps
                 );
             break;
           case 27:
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), current !== null && flags & 4 && commitHostUpdate(
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), current !== null && flags & 4 && commitHostUpdate(
               finishedWork,
               finishedWork.memoizedProps,
               current.memoizedProps
             );
             break;
           case 5:
-            if (ii = offscreenDirectParentIsHidden, offscreenDirectParentIsHidden = !1, recursivelyTraverseMutationEffects(root2, finishedWork, lanes), offscreenDirectParentIsHidden = ii, commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), finishedWork.flags & 32) {
-              root2 = finishedWork.stateNode;
+            if (ii = offscreenDirectParentIsHidden, offscreenDirectParentIsHidden = !1, recursivelyTraverseMutationEffects(root3, finishedWork, lanes), offscreenDirectParentIsHidden = ii, commitReconciliationEffects(finishedWork), flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), finishedWork.flags & 32) {
+              root3 = finishedWork.stateNode;
               try {
-                setTextContent(root2, ""), viewTransitionMutationContext = !0;
+                setTextContent(root3, ""), viewTransitionMutationContext = !0;
               } catch (error) {
                 captureCommitPhaseError(finishedWork, finishedWork.return, error);
               }
             }
-            flags & 4 && finishedWork.stateNode != null && (root2 = finishedWork.memoizedProps, commitHostUpdate(
+            flags & 4 && finishedWork.stateNode != null && (root3 = finishedWork.memoizedProps, commitHostUpdate(
               finishedWork,
-              root2,
-              current !== null ? current.memoizedProps : root2
+              root3,
+              current !== null ? current.memoizedProps : root3
             )), flags & 1024 && (needsFormReset = !0);
             break;
           case 6:
-            if (recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4) {
+            if (recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4) {
               if (finishedWork.stateNode === null)
                 throw Error(formatProdErrorMessage(162));
-              root2 = finishedWork.memoizedProps, lanes = finishedWork.stateNode;
+              root3 = finishedWork.memoizedProps, lanes = finishedWork.stateNode;
               try {
-                lanes.nodeValue = root2, viewTransitionMutationContext = !0;
+                lanes.nodeValue = root3, viewTransitionMutationContext = !0;
               } catch (error) {
                 captureCommitPhaseError(finishedWork, finishedWork.return, error);
               }
             }
             break;
           case 3:
-            if (viewTransitionMutationContext = !1, tagCaches = null, ii = currentHoistableRoot, currentHoistableRoot = getHoistableRoot(root2.containerInfo), recursivelyTraverseMutationEffects(root2, finishedWork, lanes), currentHoistableRoot = ii, commitReconciliationEffects(finishedWork), flags & 4 && current !== null && current.memoizedState.isDehydrated)
+            if (viewTransitionMutationContext = !1, tagCaches = null, ii = currentHoistableRoot, currentHoistableRoot = getHoistableRoot(root3.containerInfo), recursivelyTraverseMutationEffects(root3, finishedWork, lanes), currentHoistableRoot = ii, commitReconciliationEffects(finishedWork), flags & 4 && current !== null && current.memoizedState.isDehydrated)
               try {
-                retryIfBlockedOn(root2.containerInfo);
+                retryIfBlockedOn(root3.containerInfo);
               } catch (error) {
                 captureCommitPhaseError(finishedWork, finishedWork.return, error);
               }
@@ -7291,37 +7291,37 @@ Error generating stack: ` + x.message + `
           case 4:
             flags = offscreenDirectParentIsHidden, offscreenDirectParentIsHidden = offscreenSubtreeIsHidden, current = pushMutationContext(), ii = currentHoistableRoot, currentHoistableRoot = getHoistableRoot(
               finishedWork.stateNode.containerInfo
-            ), recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), currentHoistableRoot = ii, viewTransitionMutationContext && inUpdateViewTransition && (rootViewTransitionAffected = !0), viewTransitionMutationContext = current, offscreenDirectParentIsHidden = flags;
+            ), recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), currentHoistableRoot = ii, viewTransitionMutationContext && inUpdateViewTransition && (rootViewTransitionAffected = !0), viewTransitionMutationContext = current, offscreenDirectParentIsHidden = flags;
             break;
           case 12:
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork);
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork);
             break;
           case 31:
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4 && (root2 = finishedWork.updateQueue, root2 !== null && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root2)));
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4 && (root3 = finishedWork.updateQueue, root3 !== null && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root3)));
             break;
           case 13:
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), finishedWork.child.flags & 8192 && finishedWork.memoizedState !== null != (current !== null && current.memoizedState !== null) && (globalMostRecentFallbackTime = now()), flags & 4 && (root2 = finishedWork.updateQueue, root2 !== null && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root2)));
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), finishedWork.child.flags & 8192 && finishedWork.memoizedState !== null != (current !== null && current.memoizedState !== null) && (globalMostRecentFallbackTime = now()), flags & 4 && (root3 = finishedWork.updateQueue, root3 !== null && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root3)));
             break;
           case 22:
             ii = finishedWork.memoizedState !== null, _eventPayloads$ii2 = current !== null && current.memoizedState !== null;
             var prevOffscreenSubtreeIsHidden = offscreenSubtreeIsHidden, prevOffscreenSubtreeWasHidden = offscreenSubtreeWasHidden, prevOffscreenDirectParentIsHidden$166 = offscreenDirectParentIsHidden;
-            offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden || ii, offscreenDirectParentIsHidden = prevOffscreenDirectParentIsHidden$166 || ii, offscreenSubtreeWasHidden = prevOffscreenSubtreeWasHidden || _eventPayloads$ii2, recursivelyTraverseMutationEffects(root2, finishedWork, lanes), offscreenSubtreeWasHidden = prevOffscreenSubtreeWasHidden, offscreenDirectParentIsHidden = prevOffscreenDirectParentIsHidden$166, offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden, commitReconciliationEffects(finishedWork), flags & 8192 && (root2 = finishedWork.stateNode, root2._visibility = ii ? root2._visibility & -2 : root2._visibility | 1, !ii || current === null || _eventPayloads$ii2 || offscreenSubtreeIsHidden || offscreenSubtreeWasHidden || (root2 = _eventPayloads$ii2 || offscreenSubtreeWasHidden, lanes = offscreenSubtreeIsHidden, current = offscreenSubtreeWasHidden, offscreenSubtreeIsHidden = ii || offscreenSubtreeIsHidden, offscreenSubtreeWasHidden = root2, recursivelyTraverseDisappearLayoutEffects(finishedWork, 2), offscreenSubtreeIsHidden = lanes, offscreenSubtreeWasHidden = current), !ii && offscreenDirectParentIsHidden || hideOrUnhideAllChildren(finishedWork, ii)), flags & 4 && (root2 = finishedWork.updateQueue, root2 !== null && (lanes = root2.retryQueue, lanes !== null && (root2.retryQueue = null, attachSuspenseRetryListeners(finishedWork, lanes))));
+            offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden || ii, offscreenDirectParentIsHidden = prevOffscreenDirectParentIsHidden$166 || ii, offscreenSubtreeWasHidden = prevOffscreenSubtreeWasHidden || _eventPayloads$ii2, recursivelyTraverseMutationEffects(root3, finishedWork, lanes), offscreenSubtreeWasHidden = prevOffscreenSubtreeWasHidden, offscreenDirectParentIsHidden = prevOffscreenDirectParentIsHidden$166, offscreenSubtreeIsHidden = prevOffscreenSubtreeIsHidden, commitReconciliationEffects(finishedWork), flags & 8192 && (root3 = finishedWork.stateNode, root3._visibility = ii ? root3._visibility & -2 : root3._visibility | 1, !ii || current === null || _eventPayloads$ii2 || offscreenSubtreeIsHidden || offscreenSubtreeWasHidden || (root3 = _eventPayloads$ii2 || offscreenSubtreeWasHidden, lanes = offscreenSubtreeIsHidden, current = offscreenSubtreeWasHidden, offscreenSubtreeIsHidden = ii || offscreenSubtreeIsHidden, offscreenSubtreeWasHidden = root3, recursivelyTraverseDisappearLayoutEffects(finishedWork, 2), offscreenSubtreeIsHidden = lanes, offscreenSubtreeWasHidden = current), !ii && offscreenDirectParentIsHidden || hideOrUnhideAllChildren(finishedWork, ii)), flags & 4 && (root3 = finishedWork.updateQueue, root3 !== null && (lanes = root3.retryQueue, lanes !== null && (root3.retryQueue = null, attachSuspenseRetryListeners(finishedWork, lanes))));
             break;
           case 19:
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4 && (root2 = finishedWork.updateQueue, root2 !== null && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root2)));
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), flags & 4 && (root3 = finishedWork.updateQueue, root3 !== null && (finishedWork.updateQueue = null, attachSuspenseRetryListeners(finishedWork, root3)));
             break;
           case 30:
             flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), flags = pushMutationContext(), ii = inUpdateViewTransition, _eventPayloads$ii2 = (lanes & 335544064) === lanes, prevOffscreenSubtreeIsHidden = finishedWork.memoizedProps, inUpdateViewTransition = _eventPayloads$ii2 && getViewTransitionClassName(
               prevOffscreenSubtreeIsHidden.default,
               prevOffscreenSubtreeIsHidden.update
-            ) !== "none", recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork), _eventPayloads$ii2 && current !== null && viewTransitionMutationContext && (finishedWork.flags |= 4), inUpdateViewTransition = ii, viewTransitionMutationContext = flags;
+            ) !== "none", recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork), _eventPayloads$ii2 && current !== null && viewTransitionMutationContext && (finishedWork.flags |= 4), inUpdateViewTransition = ii, viewTransitionMutationContext = flags;
             break;
           case 21:
             break;
           case 7:
             flags & 512 && (offscreenSubtreeWasHidden || current === null || safelyDetachRef(current, current.return)), current && current.stateNode !== null && (current.stateNode._fragmentFiber = finishedWork);
           default:
-            recursivelyTraverseMutationEffects(root2, finishedWork, lanes), commitReconciliationEffects(finishedWork);
+            recursivelyTraverseMutationEffects(root3, finishedWork, lanes), commitReconciliationEffects(finishedWork);
         }
       }
       function commitReconciliationEffects(finishedWork) {
@@ -7394,19 +7394,19 @@ Error generating stack: ` + x.message + `
             recursivelyResetForms(fiber), fiber.tag === 5 && fiber.flags & 1024 && (fiber = fiber.stateNode, _enabled = !0, fiber.reset(), _enabled = !1), parentFiber = parentFiber.sibling;
           }
       }
-      function recursivelyTraverseAfterMutationEffects(root2, parentFiber) {
+      function recursivelyTraverseAfterMutationEffects(root3, parentFiber) {
         if (parentFiber.subtreeFlags & 9270)
           for (parentFiber = parentFiber.child; parentFiber !== null; )
-            commitAfterMutationEffectsOnFiber(parentFiber, root2), parentFiber = parentFiber.sibling;
+            commitAfterMutationEffectsOnFiber(parentFiber, root3), parentFiber = parentFiber.sibling;
         else measureNestedViewTransitions(parentFiber, !1);
       }
-      function commitAfterMutationEffectsOnFiber(finishedWork, root2) {
+      function commitAfterMutationEffectsOnFiber(finishedWork, root3) {
         var current = finishedWork.alternate;
         if (current === null) commitEnterViewTransitions(finishedWork, !1);
         else
           switch (finishedWork.tag) {
             case 3:
-              if (rootViewTransitionNameCanceled = viewTransitionContextChanged = !1, pushViewTransitionCancelableScope(), recursivelyTraverseAfterMutationEffects(root2, finishedWork), !viewTransitionContextChanged && !rootViewTransitionAffected) {
+              if (rootViewTransitionNameCanceled = viewTransitionContextChanged = !1, pushViewTransitionCancelableScope(), recursivelyTraverseAfterMutationEffects(root3, finishedWork), !viewTransitionContextChanged && !rootViewTransitionAffected) {
                 if (finishedWork = viewTransitionCancelableChildren, finishedWork !== null)
                   for (var i = 0; i < finishedWork.length; i += 3) {
                     current = finishedWork[i];
@@ -7420,7 +7420,7 @@ Error generating stack: ` + x.message + `
                       }
                     );
                   }
-                finishedWork = root2.containerInfo, finishedWork = finishedWork.nodeType === 9 ? finishedWork.documentElement : finishedWork.ownerDocument.documentElement, finishedWork !== null && finishedWork.style.viewTransitionName === "" && (finishedWork.style.viewTransitionName = "none", finishedWork.animate(
+                finishedWork = root3.containerInfo, finishedWork = finishedWork.nodeType === 9 ? finishedWork.documentElement : finishedWork.ownerDocument.documentElement, finishedWork !== null && finishedWork.style.viewTransitionName === "" && (finishedWork.style.viewTransitionName = "none", finishedWork.animate(
                   { opacity: [0, 0], pointerEvents: ["none", "none"] },
                   {
                     duration: 0,
@@ -7439,40 +7439,40 @@ Error generating stack: ` + x.message + `
               viewTransitionCancelableChildren = null;
               break;
             case 5:
-              recursivelyTraverseAfterMutationEffects(root2, finishedWork);
+              recursivelyTraverseAfterMutationEffects(root3, finishedWork);
               break;
             case 4:
-              i = viewTransitionContextChanged, viewTransitionContextChanged = !1, recursivelyTraverseAfterMutationEffects(root2, finishedWork), viewTransitionContextChanged && (rootViewTransitionAffected = !0), viewTransitionContextChanged = i;
+              i = viewTransitionContextChanged, viewTransitionContextChanged = !1, recursivelyTraverseAfterMutationEffects(root3, finishedWork), viewTransitionContextChanged && (rootViewTransitionAffected = !0), viewTransitionContextChanged = i;
               break;
             case 22:
-              finishedWork.memoizedState === null && (current.memoizedState !== null ? commitEnterViewTransitions(finishedWork, !1) : recursivelyTraverseAfterMutationEffects(root2, finishedWork));
+              finishedWork.memoizedState === null && (current.memoizedState !== null ? commitEnterViewTransitions(finishedWork, !1) : recursivelyTraverseAfterMutationEffects(root3, finishedWork));
               break;
             case 30:
-              i = viewTransitionContextChanged, oldName = pushViewTransitionCancelableScope(), viewTransitionContextChanged = !1, recursivelyTraverseAfterMutationEffects(root2, finishedWork), viewTransitionContextChanged && (finishedWork.flags |= 4);
+              i = viewTransitionContextChanged, oldName = pushViewTransitionCancelableScope(), viewTransitionContextChanged = !1, recursivelyTraverseAfterMutationEffects(root3, finishedWork), viewTransitionContextChanged && (finishedWork.flags |= 4);
               var props = finishedWork.memoizedProps, state = finishedWork.stateNode;
-              root2 = getViewTransitionName(props, state), state = getViewTransitionName(current.memoizedProps, state);
+              root3 = getViewTransitionName(props, state), state = getViewTransitionName(current.memoizedProps, state);
               var className = getViewTransitionClassName(props.default, props.update);
-              className === "none" ? root2 = !1 : (props = current.memoizedState, current.memoizedState = null, current = finishedWork.child, viewTransitionHostInstanceIdx = 0, root2 = measureViewTransitionHostInstancesRecursive(
+              className === "none" ? root3 = !1 : (props = current.memoizedState, current.memoizedState = null, current = finishedWork.child, viewTransitionHostInstanceIdx = 0, root3 = measureViewTransitionHostInstancesRecursive(
                 finishedWork,
                 current,
-                root2,
+                root3,
                 state,
                 className,
                 props,
                 !0
-              ), viewTransitionHostInstanceIdx !== (props === null ? 0 : props.length) && (finishedWork.flags |= 32)), (finishedWork.flags & 4) !== 0 && root2 ? (scheduleViewTransitionEvent(
+              ), viewTransitionHostInstanceIdx !== (props === null ? 0 : props.length) && (finishedWork.flags |= 32)), (finishedWork.flags & 4) !== 0 && root3 ? (scheduleViewTransitionEvent(
                 finishedWork,
                 finishedWork.memoizedProps.onUpdate
               ), viewTransitionCancelableChildren = oldName) : oldName !== null && (oldName.push.apply(oldName, viewTransitionCancelableChildren), viewTransitionCancelableChildren = oldName), viewTransitionContextChanged = (finishedWork.flags & 32) !== 0 ? !0 : i;
               break;
             default:
-              recursivelyTraverseAfterMutationEffects(root2, finishedWork);
+              recursivelyTraverseAfterMutationEffects(root3, finishedWork);
           }
       }
-      function recursivelyTraverseLayoutEffects(root2, parentFiber) {
+      function recursivelyTraverseLayoutEffects(root3, parentFiber) {
         if (parentFiber.subtreeFlags & 8772)
           for (parentFiber = parentFiber.child; parentFiber !== null; )
-            commitLayoutEffectOnFiber(root2, parentFiber.alternate, parentFiber), parentFiber = parentFiber.sibling;
+            commitLayoutEffectOnFiber(root3, parentFiber.alternate, parentFiber), parentFiber = parentFiber.sibling;
       }
       function recursivelyTraverseDisappearLayoutEffects(parentFiber, layoutEffectTraversalFlags$jscomp$0) {
         for (parentFiber = parentFiber.child; parentFiber !== null; ) {
@@ -7657,12 +7657,12 @@ Error generating stack: ` + x.message + `
       function commitCachePassiveMountEffect(current, finishedWork) {
         current = null, finishedWork.alternate !== null && (current = finishedWork.alternate.memoizedState.cache), finishedWork = finishedWork.memoizedState.cache, finishedWork !== current && (finishedWork.refCount++, current != null && releaseCache(current));
       }
-      function recursivelyTraversePassiveMountEffects(root2, parentFiber, committedLanes, committedTransitions) {
+      function recursivelyTraversePassiveMountEffects(root3, parentFiber, committedLanes, committedTransitions) {
         var isViewTransitionEligible = (committedLanes & 335544064) === committedLanes;
         if (parentFiber.subtreeFlags & (isViewTransitionEligible ? 10262 : 10256))
           for (parentFiber = parentFiber.child; parentFiber !== null; )
             commitPassiveMountOnFiber(
-              root2,
+              root3,
               parentFiber,
               committedLanes,
               committedTransitions
@@ -8082,18 +8082,18 @@ Error generating stack: ` + x.message + `
           )), pendingViewTransitionEvents === null && (pendingViewTransitionEvents = []), pendingViewTransitionEvents.push(callback.bind(null, instance));
         }
       }
-      function scheduleUpdateOnFiber(root2, fiber, lane) {
-        (root2 === workInProgressRoot && (workInProgressSuspendedReason === 2 || workInProgressSuspendedReason === 9) || root2.cancelPendingCommit !== null) && (prepareFreshStack(root2, 0), markRootSuspended(
-          root2,
+      function scheduleUpdateOnFiber(root3, fiber, lane) {
+        (root3 === workInProgressRoot && (workInProgressSuspendedReason === 2 || workInProgressSuspendedReason === 9) || root3.cancelPendingCommit !== null) && (prepareFreshStack(root3, 0), markRootSuspended(
+          root3,
           workInProgressRootRenderLanes,
           workInProgressDeferredLane,
           !1
-        )), markRootUpdated$1(root2, lane), ((executionContext & 2) === 0 || root2 !== workInProgressRoot) && (root2 === workInProgressRoot && ((executionContext & 2) === 0 && (workInProgressRootInterleavedUpdatedLanes |= lane), workInProgressRootExitStatus === 4 && markRootSuspended(
-          root2,
+        )), markRootUpdated$1(root3, lane), ((executionContext & 2) === 0 || root3 !== workInProgressRoot) && (root3 === workInProgressRoot && ((executionContext & 2) === 0 && (workInProgressRootInterleavedUpdatedLanes |= lane), workInProgressRootExitStatus === 4 && markRootSuspended(
+          root3,
           workInProgressRootRenderLanes,
           workInProgressDeferredLane,
           !1
-        )), ensureRootIsScheduled(root2));
+        )), ensureRootIsScheduled(root3));
       }
       function performWorkOnRoot(root$jscomp$0, lanes, forceSync) {
         if ((executionContext & 6) !== 0) throw Error(formatProdErrorMessage(327));
@@ -8115,16 +8115,16 @@ Error generating stack: ` + x.message + `
               if (JSCompiler_inline_result !== 0) {
                 lanes = JSCompiler_inline_result;
                 a: {
-                  var root2 = root$jscomp$0;
+                  var root3 = root$jscomp$0;
                   exitStatus = workInProgressRootConcurrentErrors;
-                  var wasRootDehydrated = root2.current.memoizedState.isDehydrated;
-                  if (wasRootDehydrated && (prepareFreshStack(root2, JSCompiler_inline_result).flags |= 256), JSCompiler_inline_result = renderRootSync(
-                    root2,
+                  var wasRootDehydrated = root3.current.memoizedState.isDehydrated;
+                  if (wasRootDehydrated && (prepareFreshStack(root3, JSCompiler_inline_result).flags |= 256), JSCompiler_inline_result = renderRootSync(
+                    root3,
                     JSCompiler_inline_result,
                     !1
                   ), JSCompiler_inline_result !== 2 && JSCompiler_inline_result !== 6) {
                     if (workInProgressRootDidAttachPingListener && !wasRootDehydrated) {
-                      root2.errorRecoveryDisabledLanes |= renderWasConcurrent, workInProgressRootInterleavedUpdatedLanes |= renderWasConcurrent, exitStatus = 4;
+                      root3.errorRecoveryDisabledLanes |= renderWasConcurrent, workInProgressRootInterleavedUpdatedLanes |= renderWasConcurrent, exitStatus = 4;
                       break a;
                     }
                     renderWasConcurrent = workInProgressRootRecoverableErrors, workInProgressRootRecoverableErrors = exitStatus, renderWasConcurrent !== null && (workInProgressRootRecoverableErrors === null ? workInProgressRootRecoverableErrors = renderWasConcurrent : workInProgressRootRecoverableErrors.push.apply(
@@ -8217,8 +8217,8 @@ Error generating stack: ` + x.message + `
         } while (!0);
         ensureRootIsScheduled(root$jscomp$0);
       }
-      function completeRootWhenReady(root2, finishedWork, recoverableErrors, transitions, didIncludeRenderPhaseUpdate, lanes, spawnedLane, updatedLanes, suspendedRetryLanes, didSkipSuspendedSiblings, exitStatus, suspendedCommitReason, completedRenderStartTime, completedRenderEndTime) {
-        root2.timeoutHandle = -1;
+      function completeRootWhenReady(root3, finishedWork, recoverableErrors, transitions, didIncludeRenderPhaseUpdate, lanes, spawnedLane, updatedLanes, suspendedRetryLanes, didSkipSuspendedSiblings, exitStatus, suspendedCommitReason, completedRenderStartTime, completedRenderEndTime) {
+        root3.timeoutHandle = -1;
         var subtreeFlags = finishedWork.subtreeFlags, isViewTransitionEligible = (lanes & 335544064) === lanes;
         if (suspendedCommitReason = null, (isViewTransitionEligible || subtreeFlags & 8192 || (subtreeFlags & 16785408) === 16785408) && (suspendedCommitReason = {
           stylesheets: null,
@@ -8233,14 +8233,14 @@ Error generating stack: ` + x.message + `
           finishedWork,
           lanes,
           suspendedCommitReason
-        ), isViewTransitionEligible && (subtreeFlags = suspendedCommitReason, isViewTransitionEligible = root2.containerInfo, isViewTransitionEligible = (isViewTransitionEligible.nodeType === 9 ? isViewTransitionEligible : isViewTransitionEligible.ownerDocument).__reactViewTransition, isViewTransitionEligible != null && (subtreeFlags.count++, subtreeFlags.waitingForViewTransition = !0, subtreeFlags = onUnsuspend.bind(subtreeFlags), isViewTransitionEligible.finished.then(subtreeFlags, subtreeFlags))), subtreeFlags = (lanes & 62914560) === lanes ? globalMostRecentFallbackTime - now() : (lanes & 4194048) === lanes ? globalMostRecentTransitionTime - now() : 0, subtreeFlags = waitForCommitToBeReady(
+        ), isViewTransitionEligible && (subtreeFlags = suspendedCommitReason, isViewTransitionEligible = root3.containerInfo, isViewTransitionEligible = (isViewTransitionEligible.nodeType === 9 ? isViewTransitionEligible : isViewTransitionEligible.ownerDocument).__reactViewTransition, isViewTransitionEligible != null && (subtreeFlags.count++, subtreeFlags.waitingForViewTransition = !0, subtreeFlags = onUnsuspend.bind(subtreeFlags), isViewTransitionEligible.finished.then(subtreeFlags, subtreeFlags))), subtreeFlags = (lanes & 62914560) === lanes ? globalMostRecentFallbackTime - now() : (lanes & 4194048) === lanes ? globalMostRecentTransitionTime - now() : 0, subtreeFlags = waitForCommitToBeReady(
           suspendedCommitReason,
           subtreeFlags
         ), subtreeFlags !== null)) {
-          pendingEffectsLanes = lanes, root2.cancelPendingCommit = subtreeFlags(
+          pendingEffectsLanes = lanes, root3.cancelPendingCommit = subtreeFlags(
             completeRoot.bind(
               null,
-              root2,
+              root3,
               finishedWork,
               lanes,
               recoverableErrors,
@@ -8256,11 +8256,11 @@ Error generating stack: ` + x.message + `
               completedRenderStartTime,
               completedRenderEndTime
             )
-          ), markRootSuspended(root2, lanes, spawnedLane, !didSkipSuspendedSiblings);
+          ), markRootSuspended(root3, lanes, spawnedLane, !didSkipSuspendedSiblings);
           return;
         }
         completeRoot(
-          root2,
+          root3,
           finishedWork,
           lanes,
           recoverableErrors,
@@ -8300,13 +8300,13 @@ Error generating stack: ` + x.message + `
         }
         return !0;
       }
-      function markRootSuspended(root2, suspendedLanes, spawnedLane, didAttemptEntireTree) {
-        suspendedLanes = getEntangledLanes(root2, suspendedLanes), suspendedLanes &= ~workInProgressRootPingedLanes, suspendedLanes &= ~workInProgressRootInterleavedUpdatedLanes, root2.suspendedLanes |= suspendedLanes, root2.pingedLanes &= ~suspendedLanes, didAttemptEntireTree && (root2.warmLanes |= suspendedLanes), didAttemptEntireTree = root2.expirationTimes;
+      function markRootSuspended(root3, suspendedLanes, spawnedLane, didAttemptEntireTree) {
+        suspendedLanes = getEntangledLanes(root3, suspendedLanes), suspendedLanes &= ~workInProgressRootPingedLanes, suspendedLanes &= ~workInProgressRootInterleavedUpdatedLanes, root3.suspendedLanes |= suspendedLanes, root3.pingedLanes &= ~suspendedLanes, didAttemptEntireTree && (root3.warmLanes |= suspendedLanes), didAttemptEntireTree = root3.expirationTimes;
         for (var lanes = suspendedLanes; 0 < lanes; ) {
           var index$6 = 31 - clz32(lanes), lane = 1 << index$6;
           didAttemptEntireTree[index$6] = -1, lanes &= ~lane;
         }
-        spawnedLane !== 0 && markSpawnedDeferredLane(root2, spawnedLane, suspendedLanes);
+        spawnedLane !== 0 && markSpawnedDeferredLane(root3, spawnedLane, suspendedLanes);
       }
       function flushSyncWork$1() {
         return (executionContext & 6) === 0 ? (flushSyncWorkAcrossRoots_impl(0, !1), !1) : !0;
@@ -8322,14 +8322,14 @@ Error generating stack: ` + x.message + `
           workInProgress = null;
         }
       }
-      function prepareFreshStack(root2, lanes) {
-        var timeoutHandle = root2.timeoutHandle;
-        return timeoutHandle !== -1 && (root2.timeoutHandle = -1, cancelTimeout(timeoutHandle)), timeoutHandle = root2.cancelPendingCommit, timeoutHandle !== null && (root2.cancelPendingCommit = null, timeoutHandle()), pendingEffectsLanes = 0, resetWorkInProgressStack(), workInProgressRoot = root2, workInProgress = timeoutHandle = createWorkInProgress(root2.current, null), workInProgressRootRenderLanes = lanes, workInProgressSuspendedReason = 0, workInProgressThrownValue = null, workInProgressRootDidSkipSuspendedSiblings = !1, workInProgressRootIsPrerendering = checkIfRootIsPrerendering(root2, lanes), workInProgressRootDidAttachPingListener = !1, workInProgressSuspendedRetryLanes = workInProgressDeferredLane = workInProgressRootPingedLanes = workInProgressRootInterleavedUpdatedLanes = workInProgressRootSkippedLanes = workInProgressRootExitStatus = 0, workInProgressRootRecoverableErrors = workInProgressRootConcurrentErrors = null, workInProgressRootDidIncludeRecursiveRenderUpdate = !1, entangledRenderLanes = getEntangledLanes(root2, lanes), finishQueueingConcurrentUpdates(), timeoutHandle;
+      function prepareFreshStack(root3, lanes) {
+        var timeoutHandle = root3.timeoutHandle;
+        return timeoutHandle !== -1 && (root3.timeoutHandle = -1, cancelTimeout(timeoutHandle)), timeoutHandle = root3.cancelPendingCommit, timeoutHandle !== null && (root3.cancelPendingCommit = null, timeoutHandle()), pendingEffectsLanes = 0, resetWorkInProgressStack(), workInProgressRoot = root3, workInProgress = timeoutHandle = createWorkInProgress(root3.current, null), workInProgressRootRenderLanes = lanes, workInProgressSuspendedReason = 0, workInProgressThrownValue = null, workInProgressRootDidSkipSuspendedSiblings = !1, workInProgressRootIsPrerendering = checkIfRootIsPrerendering(root3, lanes), workInProgressRootDidAttachPingListener = !1, workInProgressSuspendedRetryLanes = workInProgressDeferredLane = workInProgressRootPingedLanes = workInProgressRootInterleavedUpdatedLanes = workInProgressRootSkippedLanes = workInProgressRootExitStatus = 0, workInProgressRootRecoverableErrors = workInProgressRootConcurrentErrors = null, workInProgressRootDidIncludeRecursiveRenderUpdate = !1, entangledRenderLanes = getEntangledLanes(root3, lanes), finishQueueingConcurrentUpdates(), timeoutHandle;
       }
-      function handleThrow(root2, thrownValue) {
+      function handleThrow(root3, thrownValue) {
         currentlyRenderingFiber = null, ReactSharedInternals.H = ContextOnlyDispatcher, thrownValue === SuspenseException || thrownValue === SuspenseActionException ? (thrownValue = getSuspendedThenable(), workInProgressSuspendedReason = 3) : thrownValue === SuspenseyCommitException ? (thrownValue = getSuspendedThenable(), workInProgressSuspendedReason = 4) : workInProgressSuspendedReason = thrownValue === SelectiveHydrationException ? 8 : thrownValue !== null && typeof thrownValue == "object" && typeof thrownValue.then == "function" ? 6 : 1, workInProgressThrownValue = thrownValue, workInProgress === null && (workInProgressRootExitStatus = 1, logUncaughtError(
-          root2,
-          createCapturedValueAtFiber(thrownValue, root2.current)
+          root3,
+          createCapturedValueAtFiber(thrownValue, root3.current)
         ));
       }
       function shouldRemainOnPreviousScreen() {
@@ -8352,11 +8352,11 @@ Error generating stack: ` + x.message + `
           !1
         );
       }
-      function renderRootSync(root2, lanes, shouldYieldForPrerendering) {
+      function renderRootSync(root3, lanes, shouldYieldForPrerendering) {
         var prevExecutionContext = executionContext;
         executionContext |= 2;
         var prevDispatcher = pushDispatcher(), prevAsyncDispatcher = pushAsyncDispatcher();
-        (workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes) && (workInProgressTransitions = null, prepareFreshStack(root2, lanes)), lanes = !1;
+        (workInProgressRoot !== root3 || workInProgressRootRenderLanes !== lanes) && (workInProgressTransitions = null, prepareFreshStack(root3, lanes)), lanes = !1;
         var exitStatus = workInProgressRootExitStatus;
         a: do
           try {
@@ -8372,32 +8372,32 @@ Error generating stack: ` + x.message + `
                 case 6:
                   suspenseHandlerStackCursor.current === null && (lanes = !0);
                   var reason = workInProgressSuspendedReason;
-                  if (workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root2, unitOfWork, thrownValue, reason), shouldYieldForPrerendering && workInProgressRootIsPrerendering) {
+                  if (workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root3, unitOfWork, thrownValue, reason), shouldYieldForPrerendering && workInProgressRootIsPrerendering) {
                     exitStatus = 0;
                     break a;
                   }
                   break;
                 default:
-                  reason = workInProgressSuspendedReason, workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root2, unitOfWork, thrownValue, reason);
+                  reason = workInProgressSuspendedReason, workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root3, unitOfWork, thrownValue, reason);
               }
             }
             workLoopSync(), exitStatus = workInProgressRootExitStatus;
             break;
           } catch (thrownValue$184) {
-            handleThrow(root2, thrownValue$184);
+            handleThrow(root3, thrownValue$184);
           }
         while (!0);
-        return lanes && root2.shellSuspendCounter++, lastContextDependency = currentlyRenderingFiber$1 = null, executionContext = prevExecutionContext, ReactSharedInternals.H = prevDispatcher, ReactSharedInternals.A = prevAsyncDispatcher, workInProgress === null && (workInProgressRoot = null, workInProgressRootRenderLanes = 0, finishQueueingConcurrentUpdates()), exitStatus;
+        return lanes && root3.shellSuspendCounter++, lastContextDependency = currentlyRenderingFiber$1 = null, executionContext = prevExecutionContext, ReactSharedInternals.H = prevDispatcher, ReactSharedInternals.A = prevAsyncDispatcher, workInProgress === null && (workInProgressRoot = null, workInProgressRootRenderLanes = 0, finishQueueingConcurrentUpdates()), exitStatus;
       }
       function workLoopSync() {
         for (; workInProgress !== null; ) performUnitOfWork(workInProgress);
       }
-      function renderRootConcurrent(root2, lanes) {
+      function renderRootConcurrent(root3, lanes) {
         var prevExecutionContext = executionContext;
         executionContext |= 2;
         var prevDispatcher = pushDispatcher(), prevAsyncDispatcher = pushAsyncDispatcher();
-        workInProgressRoot !== root2 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now() + 500, prepareFreshStack(root2, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
-          root2,
+        workInProgressRoot !== root3 || workInProgressRootRenderLanes !== lanes ? (workInProgressTransitions = null, workInProgressRootRenderTargetTime = now() + 500, prepareFreshStack(root3, lanes)) : workInProgressRootIsPrerendering = checkIfRootIsPrerendering(
+          root3,
           lanes
         );
         a: do
@@ -8407,7 +8407,7 @@ Error generating stack: ` + x.message + `
               var thrownValue = workInProgressThrownValue;
               b: switch (workInProgressSuspendedReason) {
                 case 1:
-                  workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root2, lanes, thrownValue, 1);
+                  workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root3, lanes, thrownValue, 1);
                   break;
                 case 2:
                 case 9:
@@ -8416,7 +8416,7 @@ Error generating stack: ` + x.message + `
                     break;
                   }
                   lanes = function() {
-                    workInProgressSuspendedReason !== 2 && workInProgressSuspendedReason !== 9 || workInProgressRoot !== root2 || (workInProgressSuspendedReason = 7), ensureRootIsScheduled(root2);
+                    workInProgressSuspendedReason !== 2 && workInProgressSuspendedReason !== 9 || workInProgressRoot !== root3 || (workInProgressSuspendedReason = 7), ensureRootIsScheduled(root3);
                   }, thrownValue.then(lanes, lanes);
                   break a;
                 case 3:
@@ -8426,7 +8426,7 @@ Error generating stack: ` + x.message + `
                   workInProgressSuspendedReason = 5;
                   break a;
                 case 7:
-                  isThenableResolved(thrownValue) ? (workInProgressSuspendedReason = 0, workInProgressThrownValue = null, replaySuspendedUnitOfWork(lanes)) : (workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root2, lanes, thrownValue, 7));
+                  isThenableResolved(thrownValue) ? (workInProgressSuspendedReason = 0, workInProgressThrownValue = null, replaySuspendedUnitOfWork(lanes)) : (workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root3, lanes, thrownValue, 7));
                   break;
                 case 5:
                   var resource = null;
@@ -8447,10 +8447,10 @@ Error generating stack: ` + x.message + `
                         break b;
                       }
                   }
-                  workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root2, lanes, thrownValue, 5);
+                  workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root3, lanes, thrownValue, 5);
                   break;
                 case 6:
-                  workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root2, lanes, thrownValue, 6);
+                  workInProgressSuspendedReason = 0, workInProgressThrownValue = null, throwAndUnwindWorkLoop(root3, lanes, thrownValue, 6);
                   break;
                 case 8:
                   resetWorkInProgressStack(), workInProgressRootExitStatus = 6;
@@ -8462,7 +8462,7 @@ Error generating stack: ` + x.message + `
             workLoopConcurrentByScheduler();
             break;
           } catch (thrownValue$186) {
-            handleThrow(root2, thrownValue$186);
+            handleThrow(root3, thrownValue$186);
           }
         while (!0);
         return lastContextDependency = currentlyRenderingFiber$1 = null, ReactSharedInternals.H = prevDispatcher, ReactSharedInternals.A = prevAsyncDispatcher, executionContext = prevExecutionContext, workInProgress !== null ? 0 : (workInProgressRoot = null, workInProgressRootRenderLanes = 0, finishQueueingConcurrentUpdates(), workInProgressRootExitStatus);
@@ -8508,32 +8508,32 @@ Error generating stack: ` + x.message + `
         }
         unitOfWork.memoizedProps = unitOfWork.pendingProps, next === null ? completeUnitOfWork(unitOfWork) : workInProgress = next;
       }
-      function throwAndUnwindWorkLoop(root2, unitOfWork, thrownValue, suspendedReason) {
+      function throwAndUnwindWorkLoop(root3, unitOfWork, thrownValue, suspendedReason) {
         lastContextDependency = currentlyRenderingFiber$1 = null, resetHooksOnUnwind(unitOfWork), thenableState$1 = null, thenableIndexCounter$1 = 0;
         var returnFiber = unitOfWork.return;
         try {
           if (throwException(
-            root2,
+            root3,
             returnFiber,
             unitOfWork,
             thrownValue,
             workInProgressRootRenderLanes
           )) {
             workInProgressRootExitStatus = 1, logUncaughtError(
-              root2,
-              createCapturedValueAtFiber(thrownValue, root2.current)
+              root3,
+              createCapturedValueAtFiber(thrownValue, root3.current)
             ), workInProgress = null;
             return;
           }
         } catch (error) {
           if (returnFiber !== null) throw workInProgress = returnFiber, error;
           workInProgressRootExitStatus = 1, logUncaughtError(
-            root2,
-            createCapturedValueAtFiber(thrownValue, root2.current)
+            root3,
+            createCapturedValueAtFiber(thrownValue, root3.current)
           ), workInProgress = null;
           return;
         }
-        unitOfWork.flags & 32768 ? (isHydrating || suspendedReason === 1 ? root2 = !0 : workInProgressRootIsPrerendering || (workInProgressRootRenderLanes & 536870912) !== 0 ? root2 = !1 : (workInProgressRootDidSkipSuspendedSiblings = root2 = !0, (suspendedReason === 2 || suspendedReason === 9 || suspendedReason === 3 || suspendedReason === 6) && (suspendedReason = suspenseHandlerStackCursor.current, suspendedReason !== null && suspendedReason.tag === 13 && (suspendedReason.flags |= 16384))), unwindUnitOfWork(unitOfWork, root2)) : completeUnitOfWork(unitOfWork);
+        unitOfWork.flags & 32768 ? (isHydrating || suspendedReason === 1 ? root3 = !0 : workInProgressRootIsPrerendering || (workInProgressRootRenderLanes & 536870912) !== 0 ? root3 = !1 : (workInProgressRootDidSkipSuspendedSiblings = root3 = !0, (suspendedReason === 2 || suspendedReason === 9 || suspendedReason === 3 || suspendedReason === 6) && (suspendedReason = suspenseHandlerStackCursor.current, suspendedReason !== null && suspendedReason.tag === 13 && (suspendedReason.flags |= 16384))), unwindUnitOfWork(unitOfWork, root3)) : completeUnitOfWork(unitOfWork);
       }
       function completeUnitOfWork(unitOfWork) {
         var completedWork = unitOfWork;
@@ -8578,16 +8578,16 @@ Error generating stack: ` + x.message + `
         } while (unitOfWork !== null);
         workInProgressRootExitStatus = 6, workInProgress = null;
       }
-      function completeRoot(root2, finishedWork, lanes, recoverableErrors, transitions, didIncludeRenderPhaseUpdate, spawnedLane, updatedLanes, suspendedRetryLanes, didSkipSuspendedSiblings, exitStatus, suspendedState) {
-        root2.cancelPendingCommit = null;
+      function completeRoot(root3, finishedWork, lanes, recoverableErrors, transitions, didIncludeRenderPhaseUpdate, spawnedLane, updatedLanes, suspendedRetryLanes, didSkipSuspendedSiblings, exitStatus, suspendedState) {
+        root3.cancelPendingCommit = null;
         do
           flushPendingEffects();
         while (pendingEffectsStatus !== 0);
         if ((executionContext & 6) !== 0) throw Error(formatProdErrorMessage(327));
         if (finishedWork !== null) {
-          if (finishedWork === root2.current) throw Error(formatProdErrorMessage(177));
-          root2 === workInProgressRoot && (workInProgress = workInProgressRoot = null, workInProgressRootRenderLanes = 0), pendingFinishedWork = finishedWork, pendingEffectsRoot = root2, pendingEffectsLanes = lanes, pendingPassiveTransitions = transitions, pendingRecoverableErrors = recoverableErrors, commitRoot(
-            root2,
+          if (finishedWork === root3.current) throw Error(formatProdErrorMessage(177));
+          root3 === workInProgressRoot && (workInProgress = workInProgressRoot = null, workInProgressRootRenderLanes = 0), pendingFinishedWork = finishedWork, pendingEffectsRoot = root3, pendingEffectsLanes = lanes, pendingPassiveTransitions = transitions, pendingRecoverableErrors = recoverableErrors, commitRoot(
+            root3,
             finishedWork,
             lanes,
             spawnedLane,
@@ -8597,28 +8597,28 @@ Error generating stack: ` + x.message + `
           );
         }
       }
-      function commitRoot(root2, finishedWork, lanes, spawnedLane, updatedLanes, suspendedRetryLanes, suspendedState) {
+      function commitRoot(root3, finishedWork, lanes, spawnedLane, updatedLanes, suspendedRetryLanes, suspendedState) {
         var remainingLanes = finishedWork.lanes | finishedWork.childLanes;
         if (pendingEffectsRemainingLanes = remainingLanes, remainingLanes |= concurrentlyUpdatedLanes, markRootFinished(
-          root2,
+          root3,
           lanes,
           remainingLanes,
           spawnedLane,
           updatedLanes,
           suspendedRetryLanes
-        ), pendingViewTransitionEvents = null, (lanes & 335544064) === lanes ? (pendingTransitionTypes = claimQueuedTransitionTypes(root2), spawnedLane = 10262) : (pendingTransitionTypes = null, spawnedLane = 10256), (finishedWork.subtreeFlags & spawnedLane) !== 0 || (finishedWork.flags & spawnedLane) !== 0 ? (root2.callbackNode = null, root2.callbackPriority = 0, scheduleCallback$1(NormalPriority$1, function() {
+        ), pendingViewTransitionEvents = null, (lanes & 335544064) === lanes ? (pendingTransitionTypes = claimQueuedTransitionTypes(root3), spawnedLane = 10262) : (pendingTransitionTypes = null, spawnedLane = 10256), (finishedWork.subtreeFlags & spawnedLane) !== 0 || (finishedWork.flags & spawnedLane) !== 0 ? (root3.callbackNode = null, root3.callbackPriority = 0, scheduleCallback$1(NormalPriority$1, function() {
           return flushPassiveEffects(), null;
-        })) : (root2.callbackNode = null, root2.callbackPriority = 0), shouldStartViewTransition = !1, spawnedLane = (finishedWork.flags & 13878) !== 0, (finishedWork.subtreeFlags & 13878) !== 0 || spawnedLane) {
+        })) : (root3.callbackNode = null, root3.callbackPriority = 0), shouldStartViewTransition = !1, spawnedLane = (finishedWork.flags & 13878) !== 0, (finishedWork.subtreeFlags & 13878) !== 0 || spawnedLane) {
           spawnedLane = ReactSharedInternals.T, ReactSharedInternals.T = null, updatedLanes = ReactDOMSharedInternals.p, ReactDOMSharedInternals.p = 2, suspendedRetryLanes = executionContext, executionContext |= 4;
           try {
-            commitBeforeMutationEffects(root2, finishedWork, lanes);
+            commitBeforeMutationEffects(root3, finishedWork, lanes);
           } finally {
             executionContext = suspendedRetryLanes, ReactDOMSharedInternals.p = updatedLanes, ReactSharedInternals.T = spawnedLane;
           }
         }
         pendingEffectsStatus = 1, shouldStartViewTransition ? pendingViewTransition = startViewTransition(
           suspendedState,
-          root2.containerInfo,
+          root3.containerInfo,
           pendingTransitionTypes,
           flushMutationEffects,
           flushLayoutEffects,
@@ -8642,7 +8642,7 @@ Error generating stack: ` + x.message + `
       function flushMutationEffects() {
         if (pendingEffectsStatus === 1) {
           pendingEffectsStatus = 0;
-          var root2 = pendingEffectsRoot, finishedWork = pendingFinishedWork, lanes = pendingEffectsLanes, rootMutationHasEffect = (finishedWork.flags & 13878) !== 0;
+          var root3 = pendingEffectsRoot, finishedWork = pendingFinishedWork, lanes = pendingEffectsLanes, rootMutationHasEffect = (finishedWork.flags & 13878) !== 0;
           if ((finishedWork.subtreeFlags & 13878) !== 0 || rootMutationHasEffect) {
             rootMutationHasEffect = ReactSharedInternals.T, ReactSharedInternals.T = null;
             var previousPriority = ReactDOMSharedInternals.p;
@@ -8650,8 +8650,8 @@ Error generating stack: ` + x.message + `
             var prevExecutionContext = executionContext;
             executionContext |= 4;
             try {
-              inUpdateViewTransition = rootViewTransitionAffected = !1, commitMutationEffectsOnFiber(finishedWork, root2, lanes), lanes = selectionInformation;
-              var curFocusedElem = getActiveElementDeep(root2.containerInfo), priorFocusedElem = lanes.focusedElem, priorSelectionRange = lanes.selectionRange;
+              inUpdateViewTransition = rootViewTransitionAffected = !1, commitMutationEffectsOnFiber(finishedWork, root3, lanes), lanes = selectionInformation;
+              var curFocusedElem = getActiveElementDeep(root3.containerInfo), priorFocusedElem = lanes.focusedElem, priorSelectionRange = lanes.selectionRange;
               if (curFocusedElem !== priorFocusedElem && priorFocusedElem && priorFocusedElem.ownerDocument && containsNode(
                 priorFocusedElem.ownerDocument.documentElement,
                 priorFocusedElem
@@ -8698,13 +8698,13 @@ Error generating stack: ` + x.message + `
               executionContext = prevExecutionContext, ReactDOMSharedInternals.p = previousPriority, ReactSharedInternals.T = rootMutationHasEffect;
             }
           }
-          root2.current = finishedWork, pendingEffectsStatus = 2;
+          root3.current = finishedWork, pendingEffectsStatus = 2;
         }
       }
       function flushLayoutEffects() {
         if (pendingEffectsStatus === 2) {
           pendingEffectsStatus = 0;
-          var root2 = pendingEffectsRoot, finishedWork = pendingFinishedWork, rootHasLayoutEffect = (finishedWork.flags & 8772) !== 0;
+          var root3 = pendingEffectsRoot, finishedWork = pendingFinishedWork, rootHasLayoutEffect = (finishedWork.flags & 8772) !== 0;
           if ((finishedWork.subtreeFlags & 8772) !== 0 || rootHasLayoutEffect) {
             rootHasLayoutEffect = ReactSharedInternals.T, ReactSharedInternals.T = null;
             var previousPriority = ReactDOMSharedInternals.p;
@@ -8712,7 +8712,7 @@ Error generating stack: ` + x.message + `
             var prevExecutionContext = executionContext;
             executionContext |= 4;
             try {
-              commitLayoutEffectOnFiber(root2, finishedWork.alternate, finishedWork);
+              commitLayoutEffectOnFiber(root3, finishedWork.alternate, finishedWork);
             } finally {
               executionContext = prevExecutionContext, ReactDOMSharedInternals.p = previousPriority, ReactSharedInternals.T = rootHasLayoutEffect;
             }
@@ -8725,8 +8725,8 @@ Error generating stack: ` + x.message + `
           pendingEffectsStatus = 0;
           var committedViewTransition = pendingViewTransition;
           pendingViewTransition = null, requestPaint();
-          var root2 = pendingEffectsRoot, finishedWork = pendingFinishedWork, lanes = pendingEffectsLanes, recoverableErrors = pendingRecoverableErrors, passiveSubtreeMask = (lanes & 335544064) === lanes ? 10262 : 10256;
-          if ((finishedWork.subtreeFlags & passiveSubtreeMask) !== 0 || (finishedWork.flags & passiveSubtreeMask) !== 0 ? pendingEffectsStatus = 5 : (pendingEffectsStatus = 0, pendingFinishedWork = pendingEffectsRoot = null, releaseRootPooledCache(root2, root2.pendingLanes)), passiveSubtreeMask = root2.pendingLanes, passiveSubtreeMask === 0 && (legacyErrorBoundariesThatAlreadyFailed = null), lanesToEventPriority(lanes), finishedWork = finishedWork.stateNode, injectedHook && typeof injectedHook.onCommitFiberRoot == "function")
+          var root3 = pendingEffectsRoot, finishedWork = pendingFinishedWork, lanes = pendingEffectsLanes, recoverableErrors = pendingRecoverableErrors, passiveSubtreeMask = (lanes & 335544064) === lanes ? 10262 : 10256;
+          if ((finishedWork.subtreeFlags & passiveSubtreeMask) !== 0 || (finishedWork.flags & passiveSubtreeMask) !== 0 ? pendingEffectsStatus = 5 : (pendingEffectsStatus = 0, pendingFinishedWork = pendingEffectsRoot = null, releaseRootPooledCache(root3, root3.pendingLanes)), passiveSubtreeMask = root3.pendingLanes, passiveSubtreeMask === 0 && (legacyErrorBoundariesThatAlreadyFailed = null), lanesToEventPriority(lanes), finishedWork = finishedWork.stateNode, injectedHook && typeof injectedHook.onCommitFiberRoot == "function")
             try {
               injectedHook.onCommitFiberRoot(
                 rendererID,
@@ -8739,7 +8739,7 @@ Error generating stack: ` + x.message + `
           if (recoverableErrors !== null) {
             finishedWork = ReactSharedInternals.T, passiveSubtreeMask = ReactDOMSharedInternals.p, ReactDOMSharedInternals.p = 2, ReactSharedInternals.T = null;
             try {
-              for (var onRecoverableError = root2.onRecoverableError, i = 0; i < recoverableErrors.length; i++) {
+              for (var onRecoverableError = root3.onRecoverableError, i = 0; i < recoverableErrors.length; i++) {
                 var recoverableError = recoverableErrors[i];
                 onRecoverableError(recoverableError.value, {
                   componentStack: recoverableError.stack
@@ -8754,18 +8754,18 @@ Error generating stack: ` + x.message + `
               finishedWork = (0, recoverableErrors[recoverableError])(
                 onRecoverableError
               ), finishedWork !== void 0 && committedViewTransition.finished.finally(finishedWork);
-          (pendingEffectsLanes & 3) !== 0 && flushPendingEffects(), ensureRootIsScheduled(root2), passiveSubtreeMask = root2.pendingLanes, (lanes & 261930) !== 0 && (passiveSubtreeMask & 42) !== 0 ? root2 === rootWithNestedUpdates ? nestedUpdateCount++ : (nestedUpdateCount = 0, rootWithNestedUpdates = root2) : (nestedUpdateCount = 0, rootWithNestedUpdates = null), flushSyncWorkAcrossRoots_impl(0, !1);
+          (pendingEffectsLanes & 3) !== 0 && flushPendingEffects(), ensureRootIsScheduled(root3), passiveSubtreeMask = root3.pendingLanes, (lanes & 261930) !== 0 && (passiveSubtreeMask & 42) !== 0 ? root3 === rootWithNestedUpdates ? nestedUpdateCount++ : (nestedUpdateCount = 0, rootWithNestedUpdates = root3) : (nestedUpdateCount = 0, rootWithNestedUpdates = null), flushSyncWorkAcrossRoots_impl(0, !1);
         }
       }
-      function releaseRootPooledCache(root2, remainingLanes) {
-        (root2.pooledCacheLanes &= remainingLanes) === 0 && (remainingLanes = root2.pooledCache, remainingLanes != null && (root2.pooledCache = null, releaseCache(remainingLanes)));
+      function releaseRootPooledCache(root3, remainingLanes) {
+        (root3.pooledCacheLanes &= remainingLanes) === 0 && (remainingLanes = root3.pooledCache, remainingLanes != null && (root3.pooledCache = null, releaseCache(remainingLanes)));
       }
       function flushPendingEffects() {
         return pendingViewTransition !== null && (pendingViewTransition.skipTransition(), pendingViewTransition = null), flushMutationEffects(), flushLayoutEffects(), flushSpawnedWork(), flushPassiveEffects();
       }
       function flushPassiveEffects() {
         if (pendingEffectsStatus !== 5) return !1;
-        var root2 = pendingEffectsRoot, remainingLanes = pendingEffectsRemainingLanes;
+        var root3 = pendingEffectsRoot, remainingLanes = pendingEffectsRemainingLanes;
         pendingEffectsRemainingLanes = 0;
         var renderPriority = lanesToEventPriority(pendingEffectsLanes), prevTransition = ReactSharedInternals.T, previousPriority = ReactDOMSharedInternals.p;
         try {
@@ -8785,7 +8785,7 @@ Error generating stack: ` + x.message + `
             }
           return !0;
         } finally {
-          ReactDOMSharedInternals.p = previousPriority, ReactSharedInternals.T = prevTransition, releaseRootPooledCache(root2, remainingLanes);
+          ReactDOMSharedInternals.p = previousPriority, ReactSharedInternals.T = prevTransition, releaseRootPooledCache(root3, remainingLanes);
         }
       }
       function captureCommitPhaseErrorOnRoot(rootFiber, sourceFiber, error) {
@@ -8818,19 +8818,19 @@ Error generating stack: ` + x.message + `
             nearestMountedAncestor = nearestMountedAncestor.return;
           }
       }
-      function attachPingListener(root2, wakeable, lanes) {
-        var pingCache = root2.pingCache;
+      function attachPingListener(root3, wakeable, lanes) {
+        var pingCache = root3.pingCache;
         if (pingCache === null) {
-          pingCache = root2.pingCache = new PossiblyWeakMap();
+          pingCache = root3.pingCache = new PossiblyWeakMap();
           var threadIDs = /* @__PURE__ */ new Set();
           pingCache.set(wakeable, threadIDs);
         } else
           threadIDs = pingCache.get(wakeable), threadIDs === void 0 && (threadIDs = /* @__PURE__ */ new Set(), pingCache.set(wakeable, threadIDs));
-        threadIDs.has(lanes) || (workInProgressRootDidAttachPingListener = !0, threadIDs.add(lanes), root2 = pingSuspendedRoot.bind(null, root2, wakeable, lanes), wakeable.then(root2, root2));
+        threadIDs.has(lanes) || (workInProgressRootDidAttachPingListener = !0, threadIDs.add(lanes), root3 = pingSuspendedRoot.bind(null, root3, wakeable, lanes), wakeable.then(root3, root3));
       }
-      function pingSuspendedRoot(root2, wakeable, pingedLanes) {
-        var pingCache = root2.pingCache;
-        pingCache !== null && pingCache.delete(wakeable), root2.pingedLanes |= root2.suspendedLanes & pingedLanes, root2.warmLanes &= ~pingedLanes, workInProgressRoot === root2 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && ((workInProgressRootExitStatus === 4 || workInProgressRootExitStatus === 3 && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now() - globalMostRecentFallbackTime) && (executionContext & 2) === 0 ? prepareFreshStack(root2, 0) : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0)), ensureRootIsScheduled(root2);
+      function pingSuspendedRoot(root3, wakeable, pingedLanes) {
+        var pingCache = root3.pingCache;
+        pingCache !== null && pingCache.delete(wakeable), root3.pingedLanes |= root3.suspendedLanes & pingedLanes, root3.warmLanes &= ~pingedLanes, workInProgressRoot === root3 && (workInProgressRootRenderLanes & pingedLanes) === pingedLanes && ((workInProgressRootExitStatus === 4 || workInProgressRootExitStatus === 3 && (workInProgressRootRenderLanes & 62914560) === workInProgressRootRenderLanes && 300 > now() - globalMostRecentFallbackTime) && (executionContext & 2) === 0 ? prepareFreshStack(root3, 0) : workInProgressRootPingedLanes |= pingedLanes, workInProgressSuspendedRetryLanes === workInProgressRootRenderLanes && (workInProgressSuspendedRetryLanes = 0)), ensureRootIsScheduled(root3);
       }
       function retryTimedOutBoundary(boundaryFiber, retryLane) {
         retryLane === 0 && (retryLane = claimNextRetryLane()), boundaryFiber = enqueueConcurrentRenderForLane(boundaryFiber, retryLane), boundaryFiber !== null && (markRootUpdated$1(boundaryFiber, retryLane), ensureRootIsScheduled(boundaryFiber));
@@ -8862,8 +8862,8 @@ Error generating stack: ` + x.message + `
         return scheduleCallback$3(priorityLevel, callback);
       }
       var firstScheduledRoot = null, lastScheduledRoot = null, didScheduleMicrotask = !1, mightHavePendingSyncWork = !1, isFlushingWork = !1, currentEventTransitionLane = 0;
-      function ensureRootIsScheduled(root2) {
-        root2 !== lastScheduledRoot && root2.next === null && (lastScheduledRoot === null ? firstScheduledRoot = lastScheduledRoot = root2 : lastScheduledRoot = lastScheduledRoot.next = root2), mightHavePendingSyncWork = !0, didScheduleMicrotask || (didScheduleMicrotask = !0, scheduleImmediateRootScheduleTask());
+      function ensureRootIsScheduled(root3) {
+        root3 !== lastScheduledRoot && root3.next === null && (lastScheduledRoot === null ? firstScheduledRoot = lastScheduledRoot = root3 : lastScheduledRoot = lastScheduledRoot.next = root3), mightHavePendingSyncWork = !0, didScheduleMicrotask || (didScheduleMicrotask = !0, scheduleImmediateRootScheduleTask());
       }
       function flushSyncWorkAcrossRoots_impl(syncTransitionLanes, onlyLegacy) {
         if (!isFlushingWork && mightHavePendingSyncWork) {
@@ -8898,25 +8898,25 @@ Error generating stack: ` + x.message + `
         mightHavePendingSyncWork = didScheduleMicrotask = !1;
         var syncTransitionLanes = 0;
         currentEventTransitionLane !== 0 && shouldAttemptEagerTransition() && (syncTransitionLanes = currentEventTransitionLane);
-        for (var currentTime = now(), prev = null, root2 = firstScheduledRoot; root2 !== null; ) {
-          var next = root2.next, nextLanes = scheduleTaskForRootDuringMicrotask(root2, currentTime);
-          nextLanes === 0 ? (root2.next = null, prev === null ? firstScheduledRoot = next : prev.next = next, next === null && (lastScheduledRoot = prev)) : (prev = root2, (syncTransitionLanes !== 0 || (nextLanes & 3) !== 0) && (mightHavePendingSyncWork = !0)), root2 = next;
+        for (var currentTime = now(), prev = null, root3 = firstScheduledRoot; root3 !== null; ) {
+          var next = root3.next, nextLanes = scheduleTaskForRootDuringMicrotask(root3, currentTime);
+          nextLanes === 0 ? (root3.next = null, prev === null ? firstScheduledRoot = next : prev.next = next, next === null && (lastScheduledRoot = prev)) : (prev = root3, (syncTransitionLanes !== 0 || (nextLanes & 3) !== 0) && (mightHavePendingSyncWork = !0)), root3 = next;
         }
         pendingEffectsStatus !== 0 && pendingEffectsStatus !== 5 || flushSyncWorkAcrossRoots_impl(syncTransitionLanes, !1), currentEventTransitionLane !== 0 && (currentEventTransitionLane = 0);
       }
-      function scheduleTaskForRootDuringMicrotask(root2, currentTime) {
-        for (var suspendedLanes = root2.suspendedLanes, pingedLanes = root2.pingedLanes, expirationTimes = root2.expirationTimes, lanes = root2.pendingLanes & -62914561; 0 < lanes; ) {
+      function scheduleTaskForRootDuringMicrotask(root3, currentTime) {
+        for (var suspendedLanes = root3.suspendedLanes, pingedLanes = root3.pingedLanes, expirationTimes = root3.expirationTimes, lanes = root3.pendingLanes & -62914561; 0 < lanes; ) {
           var index$5 = 31 - clz32(lanes), lane = 1 << index$5, expirationTime = expirationTimes[index$5];
-          expirationTime === -1 ? ((lane & suspendedLanes) === 0 || (lane & pingedLanes) !== 0) && (expirationTimes[index$5] = computeExpirationTime(lane, currentTime)) : expirationTime <= currentTime && (root2.expiredLanes |= lane), lanes &= ~lane;
+          expirationTime === -1 ? ((lane & suspendedLanes) === 0 || (lane & pingedLanes) !== 0) && (expirationTimes[index$5] = computeExpirationTime(lane, currentTime)) : expirationTime <= currentTime && (root3.expiredLanes |= lane), lanes &= ~lane;
         }
         if (currentTime = workInProgressRoot, suspendedLanes = workInProgressRootRenderLanes, suspendedLanes = getNextLanes(
-          root2,
-          root2 === currentTime ? suspendedLanes : 0,
-          root2.cancelPendingCommit !== null || root2.timeoutHandle !== -1
-        ), pingedLanes = root2.callbackNode, suspendedLanes === 0 || root2 === currentTime && (workInProgressSuspendedReason === 2 || workInProgressSuspendedReason === 9) || root2.cancelPendingCommit !== null)
-          return pingedLanes !== null && pingedLanes !== null && cancelCallback$1(pingedLanes), root2.callbackNode = null, root2.callbackPriority = 0;
-        if ((suspendedLanes & 3) === 0 || checkIfRootIsPrerendering(root2, suspendedLanes)) {
-          if (currentTime = suspendedLanes & -suspendedLanes, currentTime === root2.callbackPriority) return currentTime;
+          root3,
+          root3 === currentTime ? suspendedLanes : 0,
+          root3.cancelPendingCommit !== null || root3.timeoutHandle !== -1
+        ), pingedLanes = root3.callbackNode, suspendedLanes === 0 || root3 === currentTime && (workInProgressSuspendedReason === 2 || workInProgressSuspendedReason === 9) || root3.cancelPendingCommit !== null)
+          return pingedLanes !== null && pingedLanes !== null && cancelCallback$1(pingedLanes), root3.callbackNode = null, root3.callbackPriority = 0;
+        if ((suspendedLanes & 3) === 0 || checkIfRootIsPrerendering(root3, suspendedLanes)) {
+          if (currentTime = suspendedLanes & -suspendedLanes, currentTime === root3.callbackPriority) return currentTime;
           switch (pingedLanes !== null && cancelCallback$1(pingedLanes), lanesToEventPriority(suspendedLanes)) {
             case 2:
             case 8:
@@ -8931,26 +8931,26 @@ Error generating stack: ` + x.message + `
             default:
               suspendedLanes = NormalPriority$1;
           }
-          return pingedLanes = performWorkOnRootViaSchedulerTask.bind(null, root2), suspendedLanes = scheduleCallback$3(suspendedLanes, pingedLanes), root2.callbackPriority = currentTime, root2.callbackNode = suspendedLanes, currentTime;
+          return pingedLanes = performWorkOnRootViaSchedulerTask.bind(null, root3), suspendedLanes = scheduleCallback$3(suspendedLanes, pingedLanes), root3.callbackPriority = currentTime, root3.callbackNode = suspendedLanes, currentTime;
         }
-        return pingedLanes !== null && pingedLanes !== null && cancelCallback$1(pingedLanes), root2.callbackPriority = 2, root2.callbackNode = null, 2;
+        return pingedLanes !== null && pingedLanes !== null && cancelCallback$1(pingedLanes), root3.callbackPriority = 2, root3.callbackNode = null, 2;
       }
-      function performWorkOnRootViaSchedulerTask(root2, didTimeout) {
+      function performWorkOnRootViaSchedulerTask(root3, didTimeout) {
         if (pendingEffectsStatus !== 0 && pendingEffectsStatus !== 5)
-          return root2.callbackNode = null, root2.callbackPriority = 0, null;
-        var originalCallbackNode = root2.callbackNode;
-        if (flushPendingEffects() && root2.callbackNode !== originalCallbackNode)
+          return root3.callbackNode = null, root3.callbackPriority = 0, null;
+        var originalCallbackNode = root3.callbackNode;
+        if (flushPendingEffects() && root3.callbackNode !== originalCallbackNode)
           return null;
         var workInProgressRootRenderLanes$jscomp$0 = workInProgressRootRenderLanes;
         return workInProgressRootRenderLanes$jscomp$0 = getNextLanes(
-          root2,
-          root2 === workInProgressRoot ? workInProgressRootRenderLanes$jscomp$0 : 0,
-          root2.cancelPendingCommit !== null || root2.timeoutHandle !== -1
-        ), workInProgressRootRenderLanes$jscomp$0 === 0 ? null : (performWorkOnRoot(root2, workInProgressRootRenderLanes$jscomp$0, didTimeout), scheduleTaskForRootDuringMicrotask(root2, now()), root2.callbackNode != null && root2.callbackNode === originalCallbackNode ? performWorkOnRootViaSchedulerTask.bind(null, root2) : null);
+          root3,
+          root3 === workInProgressRoot ? workInProgressRootRenderLanes$jscomp$0 : 0,
+          root3.cancelPendingCommit !== null || root3.timeoutHandle !== -1
+        ), workInProgressRootRenderLanes$jscomp$0 === 0 ? null : (performWorkOnRoot(root3, workInProgressRootRenderLanes$jscomp$0, didTimeout), scheduleTaskForRootDuringMicrotask(root3, now()), root3.callbackNode != null && root3.callbackNode === originalCallbackNode ? performWorkOnRootViaSchedulerTask.bind(null, root3) : null);
       }
-      function performSyncWorkOnRoot(root2, lanes) {
+      function performSyncWorkOnRoot(root3, lanes) {
         if (flushPendingEffects()) return null;
-        performWorkOnRoot(root2, lanes, !0);
+        performWorkOnRoot(root3, lanes, !0);
       }
       function scheduleImmediateRootScheduleTask() {
         scheduleMicrotask(function() {
@@ -9388,7 +9388,7 @@ Error generating stack: ` + x.message + `
               }
             else
               isComposing ? isFallbackCompositionEnd(domEventName, nativeEvent) && (eventType = "onCompositionEnd") : domEventName === "keydown" && nativeEvent.keyCode === 229 && (eventType = "onCompositionStart");
-            eventType && (useFallbackCompositionData && nativeEvent.locale !== "ko" && (isComposing || eventType !== "onCompositionStart" ? eventType === "onCompositionEnd" && isComposing && (fallbackData = getData()) : (root = nativeEventTarget, startText = "value" in root ? root.value : root.textContent, isComposing = !0)), handleEventFunc = accumulateTwoPhaseListeners(targetInst, eventType), 0 < handleEventFunc.length && (eventType = new SyntheticCompositionEvent(
+            eventType && (useFallbackCompositionData && nativeEvent.locale !== "ko" && (isComposing || eventType !== "onCompositionStart" ? eventType === "onCompositionEnd" && isComposing && (fallbackData = getData()) : (root2 = nativeEventTarget, startText = "value" in root2 ? root2.value : root2.textContent, isComposing = !0)), handleEventFunc = accumulateTwoPhaseListeners(targetInst, eventType), 0 < handleEventFunc.length && (eventType = new SyntheticCompositionEvent(
               eventType,
               domEventName,
               null,
@@ -11384,15 +11384,15 @@ Error generating stack: ` + x.message + `
           resource.type === "stylesheet" && (resource.state.loading & 4) === 0 && (instance = resource.instance, resource.state.loading |= 4, insertStylesheet(instance, props.precedence, hoistableRoot));
         return resource.instance;
       }
-      function insertStylesheet(instance, precedence, root2) {
-        for (var nodes = root2.querySelectorAll(
+      function insertStylesheet(instance, precedence, root3) {
+        for (var nodes = root3.querySelectorAll(
           'link[rel="stylesheet"][data-precedence],style[data-precedence]'
         ), last = nodes.length ? nodes[nodes.length - 1] : null, prior = last, i = 0; i < nodes.length; i++) {
           var node = nodes[i];
           if (node.dataset.precedence === precedence) prior = node;
           else if (prior !== last) break;
         }
-        prior ? prior.parentNode.insertBefore(instance, prior.nextSibling) : (precedence = root2.nodeType === 9 ? root2.head : root2, precedence.insertBefore(instance, precedence.firstChild));
+        prior ? prior.parentNode.insertBefore(instance, prior.nextSibling) : (precedence = root3.nodeType === 9 ? root3.head : root3, precedence.insertBefore(instance, precedence.firstChild));
       }
       function adoptPreloadPropsForStylesheet(stylesheetProps, preloadProps) {
         stylesheetProps.crossOrigin == null && (stylesheetProps.crossOrigin = preloadProps.crossOrigin), stylesheetProps.referrerPolicy == null && (stylesheetProps.referrerPolicy = preloadProps.referrerPolicy), stylesheetProps.title == null && (stylesheetProps.title = preloadProps.title);
@@ -11519,13 +11519,13 @@ Error generating stack: ` + x.message + `
       function insertSuspendedStylesheets(state, resources) {
         state.stylesheets = null, state.unsuspend !== null && (state.count++, precedencesByRoot = /* @__PURE__ */ new Map(), resources.forEach(insertStylesheetIntoRoot, state), precedencesByRoot = null, onUnsuspend.call(state));
       }
-      function insertStylesheetIntoRoot(root2, resource) {
+      function insertStylesheetIntoRoot(root3, resource) {
         if (!(resource.state.loading & 4)) {
-          var precedences = precedencesByRoot.get(root2);
+          var precedences = precedencesByRoot.get(root3);
           if (precedences) var last = precedences.get(null);
           else {
-            precedences = /* @__PURE__ */ new Map(), precedencesByRoot.set(root2, precedences);
-            for (var nodes = root2.querySelectorAll(
+            precedences = /* @__PURE__ */ new Map(), precedencesByRoot.set(root3, precedences);
+            for (var nodes = root3.querySelectorAll(
               "link[data-precedence],style[data-precedence]"
             ), i = 0; i < nodes.length; i++) {
               var node = nodes[i];
@@ -11533,7 +11533,7 @@ Error generating stack: ` + x.message + `
             }
             last && precedences.set(null, last);
           }
-          nodes = resource.instance, node = nodes.getAttribute("data-precedence"), i = precedences.get(node) || last, i === last && precedences.set(null, nodes), precedences.set(node, nodes), this.count++, last = onUnsuspend.bind(this), nodes.addEventListener("load", last), nodes.addEventListener("error", last), i ? i.parentNode.insertBefore(nodes, i.nextSibling) : (root2 = root2.nodeType === 9 ? root2.head : root2, root2.insertBefore(nodes, root2.firstChild)), resource.state.loading |= 4;
+          nodes = resource.instance, node = nodes.getAttribute("data-precedence"), i = precedences.get(node) || last, i === last && precedences.set(null, nodes), precedences.set(node, nodes), this.count++, last = onUnsuspend.bind(this), nodes.addEventListener("load", last), nodes.addEventListener("error", last), i ? i.parentNode.insertBefore(nodes, i.nextSibling) : (root3 = root3.nodeType === 9 ? root3.head : root3, root3.insertBefore(nodes, root3.firstChild)), resource.state.loading |= 4;
         }
       }
       var HostTransitionContext = {
@@ -11581,16 +11581,16 @@ Error generating stack: ` + x.message + `
       }
       function attemptContinuousHydration(fiber) {
         if (fiber.tag === 13 || fiber.tag === 31) {
-          var root2 = enqueueConcurrentRenderForLane(fiber, 67108864);
-          root2 !== null && scheduleUpdateOnFiber(root2, fiber, 67108864), markRetryLaneIfNotHydrated(fiber, 67108864);
+          var root3 = enqueueConcurrentRenderForLane(fiber, 67108864);
+          root3 !== null && scheduleUpdateOnFiber(root3, fiber, 67108864), markRetryLaneIfNotHydrated(fiber, 67108864);
         }
       }
       function attemptHydrationAtCurrentPriority(fiber) {
         if (fiber.tag === 13 || fiber.tag === 31) {
           var lane = requestUpdateLane();
           lane = getBumpedLaneForHydrationByLane(lane);
-          var root2 = enqueueConcurrentRenderForLane(fiber, lane);
-          root2 !== null && scheduleUpdateOnFiber(root2, fiber, lane), markRetryLaneIfNotHydrated(fiber, lane);
+          var root3 = enqueueConcurrentRenderForLane(fiber, lane);
+          root3 !== null && scheduleUpdateOnFiber(root3, fiber, lane), markRetryLaneIfNotHydrated(fiber, lane);
         }
       }
       var _enabled = !0;
@@ -11642,10 +11642,10 @@ Error generating stack: ` + x.message + `
                     if (fiber = fiber.stateNode, fiber.current.memoizedState.isDehydrated) {
                       var lanes = getHighestPriorityLanes(fiber.pendingLanes);
                       if (lanes !== 0) {
-                        var root2 = fiber;
-                        for (root2.pendingLanes |= 2, root2.entangledLanes |= 2; lanes; ) {
+                        var root3 = fiber;
+                        for (root3.pendingLanes |= 2, root3.entangledLanes |= 2; lanes; ) {
                           var lane = 1 << 31 - clz32(lanes);
-                          root2.entanglements[1] |= lane, lanes &= ~lane;
+                          root3.entanglements[1] |= lane, lanes &= ~lane;
                         }
                         ensureRootIsScheduled(fiber), (executionContext & 6) === 0 && (workInProgressRootRenderTargetTime = now() + 500, flushSyncWorkAcrossRoots_impl(0, !1));
                       }
@@ -11653,7 +11653,7 @@ Error generating stack: ` + x.message + `
                     break;
                   case 31:
                   case 13:
-                    root2 = enqueueConcurrentRenderForLane(fiber, 2), root2 !== null && scheduleUpdateOnFiber(root2, fiber, 2), flushSyncWork$1(), markRetryLaneIfNotHydrated(fiber, 2);
+                    root3 = enqueueConcurrentRenderForLane(fiber, 2), root3 !== null && scheduleUpdateOnFiber(root3, fiber, 2), flushSyncWork$1(), markRetryLaneIfNotHydrated(fiber, 2);
                 }
               if (fiber = findInstanceBlockingEvent(nativeEvent), fiber === null && dispatchEventForPluginEventSystem(
                 domEventName,
@@ -12034,17 +12034,17 @@ Error generating stack: ` + x.message + `
         this._internalRoot = internalRoot;
       }
       ReactDOMHydrationRoot.prototype.render = ReactDOMRoot.prototype.render = function(children) {
-        var root2 = this._internalRoot;
-        if (root2 === null) throw Error(formatProdErrorMessage(409));
-        var current = root2.current, lane = requestUpdateLane();
-        updateContainerImpl(current, lane, children, root2, null, null);
+        var root3 = this._internalRoot;
+        if (root3 === null) throw Error(formatProdErrorMessage(409));
+        var current = root3.current, lane = requestUpdateLane();
+        updateContainerImpl(current, lane, children, root3, null, null);
       };
       ReactDOMHydrationRoot.prototype.unmount = ReactDOMRoot.prototype.unmount = function() {
-        var root2 = this._internalRoot;
-        if (root2 !== null) {
+        var root3 = this._internalRoot;
+        if (root3 !== null) {
           this._internalRoot = null;
-          var container = root2.containerInfo;
-          updateContainerImpl(root2.current, 2, null, root2, null, null), flushSyncWork$1(), container[internalContainerInstanceKey] = null;
+          var container = root3.containerInfo;
+          updateContainerImpl(root3.current, 2, null, root3, null, null), flushSyncWork$1(), container[internalContainerInstanceKey] = null;
         }
       };
       function ReactDOMHydrationRoot(internalRoot) {
@@ -12179,7 +12179,7 @@ Error generating stack: ` + x.message + `
   });
 
   // src/app.tsx
-  var import_react20 = __toESM(require_react(), 1), import_client = __toESM(require_client(), 1);
+  var import_react22 = __toESM(require_react(), 1), import_client = __toESM(require_client(), 1);
 
   // node_modules/clsx/dist/clsx.mjs
   function r(e) {
@@ -16433,51 +16433,51 @@ Error generating stack: ` + x.message + `
         thumb && (thumb.style.opacity = target ? "" : "0", target && (placedRef.current || (Object.assign(thumb.style, { top: "0px", left: "0px", bottom: "auto", translate: "none" }), placedRef.current = !0), instant || prefersReducedMotion() ? (springs.x.jump(target.offsetLeft), springs.y.jump(target.offsetTop), springs.w.jump(target.offsetWidth), springs.h.jump(target.offsetHeight), springs.scale.jump(1)) : (springs.x.set(target.offsetLeft, velocity !== void 0 ? { velocity } : void 0), springs.y.set(target.offsetTop), springs.w.set(target.offsetWidth), springs.h.set(target.offsetHeight), springs.scale.set(1))));
       },
       [springs]
-    ), findSelectedElement = (0, import_react4.useCallback)((root, val) => val ? root.querySelector(`${PILL_ITEM_SELECTOR}[data-value="${CSS.escape(val)}"]`) : null, []), updateOverflowAttributes = (0, import_react4.useCallback)((root) => {
-      let items = Array.from(root.querySelectorAll("[data-segment-slot]")), last = items[items.length - 1], padRight = Number.parseFloat(getComputedStyle(root).paddingRight) || 0, lastRight = last ? last.offsetLeft + last.offsetWidth : null, state = computeContentOverflow(lastRight, padRight, root.clientWidth, root.scrollLeft, root.scrollWidth);
-      root.toggleAttribute("data-overflowing", state.overflowing), root.toggleAttribute("data-at-start", state.atStart), root.toggleAttribute("data-at-end", state.atEnd);
+    ), findSelectedElement = (0, import_react4.useCallback)((root2, val) => val ? root2.querySelector(`${PILL_ITEM_SELECTOR}[data-value="${CSS.escape(val)}"]`) : null, []), updateOverflowAttributes = (0, import_react4.useCallback)((root2) => {
+      let items = Array.from(root2.querySelectorAll("[data-segment-slot]")), last = items[items.length - 1], padRight = Number.parseFloat(getComputedStyle(root2).paddingRight) || 0, lastRight = last ? last.offsetLeft + last.offsetWidth : null, state = computeContentOverflow(lastRight, padRight, root2.clientWidth, root2.scrollLeft, root2.scrollWidth);
+      root2.toggleAttribute("data-overflowing", state.overflowing), root2.toggleAttribute("data-at-start", state.atStart), root2.toggleAttribute("data-at-end", state.atEnd);
       let startFade = state.overflowing && !state.atStart, endFade = state.overflowing && !state.atEnd, mask = !startFade && !endFade ? "" : `linear-gradient(to right, ${startFade ? "transparent, #000 20px" : "#000"}, ${endFade ? "#000 calc(100% - 20px), transparent" : "#000"})`;
-      root.style.maskImage = mask, root.style.webkitMaskImage = mask;
+      root2.style.maskImage = mask, root2.style.webkitMaskImage = mask;
     }, []);
     (0, import_react4.useLayoutEffect)(() => {
-      let root = rootRef.current;
-      if (!root || isDraggingRef.current) return;
+      let root2 = rootRef.current;
+      if (!root2 || isDraggingRef.current) return;
       let velocity = pendingVelocityRef.current;
       pendingVelocityRef.current = void 0;
-      let target = findSelectedElement(root, current);
+      let target = findSelectedElement(root2, current);
       moveThumb(target, !placedRef.current, velocity);
     }, [current, options, overflow, findSelectedElement, moveThumb]), (0, import_react4.useEffect)(() => {
-      let root = rootRef.current;
-      if (!root) return;
+      let root2 = rootRef.current;
+      if (!root2) return;
       let handleResize = () => {
-        updateOverflowAttributes(root), isDraggingRef.current || moveThumb(findSelectedElement(root, latestRef.current.current), !0);
+        updateOverflowAttributes(root2), isDraggingRef.current || moveThumb(findSelectedElement(root2, latestRef.current.current), !0);
       }, ro = typeof ResizeObserver < "u" ? new ResizeObserver(handleResize) : null, observeAll = () => {
         if (ro) {
-          ro.disconnect(), ro.observe(root);
-          for (let item of root.querySelectorAll(PILL_ITEM_SELECTOR)) ro.observe(item);
+          ro.disconnect(), ro.observe(root2);
+          for (let item of root2.querySelectorAll(PILL_ITEM_SELECTOR)) ro.observe(item);
         }
-        updateOverflowAttributes(root);
+        updateOverflowAttributes(root2);
       };
       observeAll();
       let mo = typeof MutationObserver < "u" ? new MutationObserver(() => {
-        observeAll(), isDraggingRef.current || moveThumb(findSelectedElement(root, latestRef.current.current), !1);
+        observeAll(), isDraggingRef.current || moveThumb(findSelectedElement(root2, latestRef.current.current), !1);
       }) : null;
-      mo?.observe(root, { childList: !0, attributes: !0, subtree: !0, attributeFilter: ["data-pill-item"] });
-      let onScroll = () => updateOverflowAttributes(root);
-      return root.addEventListener("scroll", onScroll, { passive: !0 }), () => {
-        ro?.disconnect(), mo?.disconnect(), root.removeEventListener("scroll", onScroll);
+      mo?.observe(root2, { childList: !0, attributes: !0, subtree: !0, attributeFilter: ["data-pill-item"] });
+      let onScroll = () => updateOverflowAttributes(root2);
+      return root2.addEventListener("scroll", onScroll, { passive: !0 }), () => {
+        ro?.disconnect(), mo?.disconnect(), root2.removeEventListener("scroll", onScroll);
       };
     }, [findSelectedElement, moveThumb, updateOverflowAttributes]), (0, import_react4.useEffect)(() => {
-      let root = rootRef.current;
-      if (!root) return;
-      let target = findSelectedElement(root, current);
+      let root2 = rootRef.current;
+      if (!root2) return;
+      let target = findSelectedElement(root2, current);
       if (!target) return;
-      let start = target.offsetLeft - SCROLL_INSET_PX, end = target.offsetLeft + target.offsetWidth + SCROLL_INSET_PX - root.clientWidth, left = root.scrollLeft > start ? start : root.scrollLeft < end ? end : null, smooth = hasScrolledRef.current && !prefersReducedMotion();
-      hasScrolledRef.current = !0, left !== null && typeof root.scrollTo == "function" && root.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "instant" });
+      let start = target.offsetLeft - SCROLL_INSET_PX, end = target.offsetLeft + target.offsetWidth + SCROLL_INSET_PX - root2.clientWidth, left = root2.scrollLeft > start ? start : root2.scrollLeft < end ? end : null, smooth = hasScrolledRef.current && !prefersReducedMotion();
+      hasScrolledRef.current = !0, left !== null && typeof root2.scrollTo == "function" && root2.scrollTo({ left: Math.max(0, left), behavior: smooth ? "smooth" : "instant" });
     }, [current, findSelectedElement]), (0, import_react4.useEffect)(() => {
-      let root = rootRef.current, thumb = thumbRef.current;
-      if (!root || !thumb || !draggable || disabled) return;
-      let drag = null, active = !1, tracker = createVelocityTracker(), toContentX = (event) => event.clientX - root.getBoundingClientRect().left + root.scrollLeft, getItems = () => Array.from(root.querySelectorAll(PILL_ITEM_SELECTOR)), onPointerDown = (event) => {
+      let root2 = rootRef.current, thumb = thumbRef.current;
+      if (!root2 || !thumb || !draggable || disabled) return;
+      let drag = null, active = !1, tracker = createVelocityTracker(), toContentX = (event) => event.clientX - root2.getBoundingClientRect().left + root2.scrollLeft, getItems = () => Array.from(root2.querySelectorAll(PILL_ITEM_SELECTOR)), onPointerDown = (event) => {
         if (event.button !== 0 || !event.isPrimary || latestRef.current.disabled || !latestRef.current.draggable) return;
         let item = event.target?.closest(PILL_ITEM_SELECTOR);
         !item || item.dataset.value !== latestRef.current.current || (drag = { pointerId: event.pointerId, startX: event.clientX, target: item }, tracker.reset(), tracker.push(toContentX(event)));
@@ -16488,7 +16488,7 @@ Error generating stack: ` + x.message + `
           if (Math.abs(event.clientX - drag.startX) < DRAG_THRESHOLD_PX) return;
           active = !0, isDraggingRef.current = !0;
           try {
-            root.setPointerCapture(event.pointerId);
+            root2.setPointerCapture(event.pointerId);
           } catch {
           }
           thumb.toggleAttribute("data-dragging", !0), prefersReducedMotion() || springs.scale.set(DRAG_SCALE);
@@ -16509,17 +16509,17 @@ Error generating stack: ` + x.message + `
         if (drag = null, !active) return;
         active = !1, isDraggingRef.current = !1, thumb.removeAttribute("data-dragging");
         try {
-          root.hasPointerCapture(event.pointerId) && root.releasePointerCapture(event.pointerId);
+          root2.hasPointerCapture(event.pointerId) && root2.releasePointerCapture(event.pointerId);
         } catch {
         }
         let velocity = cancelled ? 0 : tracker.velocity(), items = getItems(), projected = projectCoastCenter(springs.x.value, springs.w.value, velocity), nearestIdx = cancelled ? -1 : nearestPillIndex(
           items.map((el) => ({ left: el.offsetLeft, width: el.offsetWidth })),
           projected
         ), nextVal = (nearestIdx >= 0 ? items[nearestIdx] ?? null : null)?.dataset.value;
-        nextVal && nextVal !== latestRef.current.current ? (pendingVelocityRef.current = velocity, latestRef.current.set(nextVal)) : moveThumb(findSelectedElement(root, latestRef.current.current), !1, velocity);
+        nextVal && nextVal !== latestRef.current.current ? (pendingVelocityRef.current = velocity, latestRef.current.set(nextVal)) : moveThumb(findSelectedElement(root2, latestRef.current.current), !1, velocity);
       };
-      return root.addEventListener("pointerdown", onPointerDown), root.addEventListener("pointermove", onPointerMove), root.addEventListener("pointerup", onPointerEnd), root.addEventListener("pointercancel", onPointerEnd), () => {
-        root.removeEventListener("pointerdown", onPointerDown), root.removeEventListener("pointermove", onPointerMove), root.removeEventListener("pointerup", onPointerEnd), root.removeEventListener("pointercancel", onPointerEnd);
+      return root2.addEventListener("pointerdown", onPointerDown), root2.addEventListener("pointermove", onPointerMove), root2.addEventListener("pointerup", onPointerEnd), root2.addEventListener("pointercancel", onPointerEnd), () => {
+        root2.removeEventListener("pointerdown", onPointerDown), root2.removeEventListener("pointermove", onPointerMove), root2.removeEventListener("pointerup", onPointerEnd), root2.removeEventListener("pointercancel", onPointerEnd);
       };
     }, [draggable, disabled, findSelectedElement, moveThumb, springs]);
     let thumbStyle = {
@@ -17256,11 +17256,11 @@ Error generating stack: ` + x.message + `
       };
       a.onfinish = settle, a.finished?.catch(() => {
       });
-      let mq = typeof window < "u" && typeof window.matchMedia == "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null, onReduce = () => {
-        mq?.matches && (a.onfinish = null, a.cancel(), settle());
+      let mq2 = typeof window < "u" && typeof window.matchMedia == "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null, onReduce = () => {
+        mq2?.matches && (a.onfinish = null, a.cancel(), settle());
       };
-      return typeof mq?.addEventListener == "function" && mq.addEventListener("change", onReduce), () => {
-        alive = !1, a.onfinish = null, a.cancel(), typeof mq?.removeEventListener == "function" && mq.removeEventListener("change", onReduce);
+      return typeof mq2?.addEventListener == "function" && mq2.addEventListener("change", onReduce), () => {
+        alive = !1, a.onfinish = null, a.cancel(), typeof mq2?.removeEventListener == "function" && mq2.removeEventListener("change", onReduce);
       };
     }, [rolling, turn2]), /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "relative inline-block h-[1.15em] shrink-0 overflow-hidden align-bottom leading-[1.15] tabular-nums", children: [
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: rolling ? "invisible" : void 0, children: slot.char }),
@@ -18960,7 +18960,7 @@ Error generating stack: ` + x.message + `
     return submitted && reveal ? gradeQuestion(q, value).correct ? "correct" : "wrong" : submitted || isAnswered(q, value) ? "answered" : "idle";
   }
   function QuestionCard({ question: q, value, defaultValue, onValueChange, submitted, defaultSubmitted, onSubmit, reveal = !0, number, showKeys = !0, submitLabel = "Check answer", autoFocus, actions, disabled, className }) {
-    let uid = (0, import_react15.useId)(), root = (0, import_react15.useRef)(null), [innerValue, setInnerValue] = (0, import_react15.useState)(defaultValue ?? []), [innerDone, setInnerDone] = (0, import_react15.useState)(defaultSubmitted ?? !1), val = value ?? innerValue, done2 = submitted ?? innerDone, choices = choicesOf(q), multi = q.kind === "multi", isShort = q.kind === "short", grade = gradeQuestion(q, val), state = questionState(q, val, done2, reveal), locked = done2 || disabled, canSubmit = !locked && isAnswered(q, val), shown = done2 && reveal, set = (0, import_react15.useCallback)(
+    let uid = (0, import_react15.useId)(), root2 = (0, import_react15.useRef)(null), [innerValue, setInnerValue] = (0, import_react15.useState)(defaultValue ?? []), [innerDone, setInnerDone] = (0, import_react15.useState)(defaultSubmitted ?? !1), val = value ?? innerValue, done2 = submitted ?? innerDone, choices = choicesOf(q), multi = q.kind === "multi", isShort = q.kind === "short", grade = gradeQuestion(q, val), state = questionState(q, val, done2, reveal), locked = done2 || disabled, canSubmit = !locked && isAnswered(q, val), shown = done2 && reveal, set = (0, import_react15.useCallback)(
       (next) => {
         value === void 0 && setInnerValue(next), onValueChange?.(next);
       },
@@ -18981,12 +18981,12 @@ Error generating stack: ` + x.message + `
       let index = /^[1-9]$/.test(e.key) ? Number(e.key) - 1 : -1;
       q.kind === "truefalse" && index < 0 && (index = e.key.toLowerCase() === "t" ? 0 : e.key.toLowerCase() === "f" ? 1 : -1);
       let c = choices[index];
-      c && (e.preventDefault(), pick2(c.id), root.current?.querySelector(`input[data-choice="${CSS.escape(c.id)}"]`)?.focus());
+      c && (e.preventDefault(), pick2(c.id), root2.current?.querySelector(`input[data-choice="${CSS.escape(c.id)}"]`)?.focus());
     }, rightText = q.answer.map((a) => labelOf(q, a)).join(", "), verdict = shown ? grade.correct ? "Chính xác" : grade.fraction > 0 ? `Partly right, ${plural(grade.hits.length, "choice")} of ${q.answer.length}` : "Chưa đúng" : "", announce = shown ? `${verdict}.${grade.correct ? "" : ` ${isShort ? "An accepted answer is" : q.answer.length > 1 ? "The right answers are" : "Đáp án đúng là"} ${rightText}.`}` : done2 ? "Answer locked in." : "";
     return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
       "section",
       {
-        ref: root,
+        ref: root2,
         "data-slot": "question-card",
         "data-state": state,
         "data-kind": q.kind,
@@ -19600,7 +19600,19 @@ Error generating stack: ` + x.message + `
   }
   var useSaves = () => (0, import_react17.useSyncExternalStore)((f) => (watch.add(f), () => {
     watch.delete(f);
-  }), () => ver);
+  }), () => ver), Logo = () => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", { viewBox: "0 0 64 64", className: "logo", "aria-hidden": "true", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "32.00,17.08 56.94,31.48 32.00,45.87 7.06,31.48", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "7.06,31.48 32.00,45.87 32.00,60.27 7.06,45.87", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "32.00,45.87 56.94,31.48 56.94,45.87 32.00,60.27", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "9.56,35.80 29.51,47.31 29.51,55.95 9.56,44.43", fill: "#cdbdff", stroke: "#cdbdff", strokeWidth: "2.88", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "34.49,47.31 54.44,35.80 54.44,44.43 34.49,55.95", fill: "#b9efd2", stroke: "#b9efd2", strokeWidth: "2.88", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "41.34,3.73 55.12,22.47 22.66,30.43 8.88,11.68", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "8.88,11.68 22.66,30.43 22.66,44.83 8.88,26.08", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "22.66,30.43 55.12,22.47 55.12,36.87 22.66,44.83", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "39.47,6.40 50.50,21.39 24.53,27.76 13.50,12.76", fill: "#ffffff", stroke: "#ffffff", strokeWidth: "2.88", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "10.05,15.72 21.49,31.28 21.49,40.78 10.05,25.23", fill: "#ffc4d8", stroke: "#ffc4d8", strokeWidth: "2.88", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "25.42,32.20 52.36,25.60 52.36,35.10 25.42,41.70", fill: "#fbe58f", stroke: "#fbe58f", strokeWidth: "2.88", strokeLinejoin: "round" })
+  ] });
 
   // src/chapters.tsx
   var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1), quiz = (id, prompt, choices, right, explanation) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(QuestionCard, { question: { id, kind: "single", prompt, explanation, choices: choices.map((label, i) => ({ id: String(i), label })), answer: [String(right)] }, submitLabel: "Kiểm tra" }, id), H = ({ t, children }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("header", { className: "lead", children: [
@@ -20533,8 +20545,107 @@ Error generating stack: ` + x.message + `
     ] });
   }
 
+  // src/theme.ts
+  var import_react21 = __toESM(require_react(), 1), import_react_dom4 = __toESM(require_react_dom(), 1);
+
+  // vendor/knowns-ui/registry/knowns/ui/knowns/theme-toggle.tsx
+  var import_react20 = __toESM(require_react()), import_react_dom3 = __toESM(require_react_dom());
+  var import_jsx_runtime20 = __toESM(require_jsx_runtime());
+  function revealRadius(x, y, w, h) {
+    return Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+  }
+  function originFromEvent(e) {
+    return e.detail !== 0 && (e.clientX !== 0 || e.clientY !== 0) ? { x: e.clientX, y: e.clientY } : originFromElement(e.currentTarget);
+  }
+  function originFromElement(el) {
+    if (!el) return { x: 0, y: 0 };
+    let r2 = el.getBoundingClientRect();
+    return { x: r2.left + r2.width / 2, y: r2.top + r2.height / 2 };
+  }
+  function revealKeyframes(variant, o, w, h) {
+    let x = Math.round(o.x), y = Math.round(o.y);
+    if (variant === "fade") return [{ opacity: 0 }, { opacity: 1 }];
+    if (variant === "wipe")
+      return [{ clipPath: x <= w / 2 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0)" }];
+    let r2 = Math.ceil(revealRadius(x, y, w, h));
+    return [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r2}px at ${x}px ${y}px)` }];
+  }
+  var STYLE_ID = "kn-theme-vt", CSS3 = "html[data-kn-theme-vt]::view-transition-old(root),html[data-kn-theme-vt]::view-transition-new(root){animation:none;mix-blend-mode:normal}html[data-kn-theme-vt]::view-transition-new(root){z-index:2}", prefersReduced = (doc) => {
+    let mm = doc.defaultView?.matchMedia;
+    return typeof mm == "function" && mm.call(doc.defaultView, "(prefers-reduced-motion: reduce)").matches;
+  };
+  async function transitionTheme(apply3, o = {}) {
+    let doc = o.doc ?? (typeof document < "u" ? document : void 0);
+    if (!doc) return "instant";
+    if (typeof doc.startViewTransition != "function" || prefersReduced(doc))
+      return apply3(), "instant";
+    if (!doc.getElementById(STYLE_ID)) {
+      let s = doc.createElement("style");
+      s.id = STYLE_ID, s.textContent = CSS3, doc.head.append(s);
+    }
+    let root2 = doc.documentElement, variant = o.variant ?? "circle";
+    root2.dataset.knThemeVt = variant;
+    let t = doc.startViewTransition.call(doc, apply3);
+    try {
+      await t.ready;
+      let win = doc.defaultView, w = win.innerWidth, h = win.innerHeight;
+      root2.animate(revealKeyframes(variant, o.origin ?? { x: w / 2, y: h / 2 }, w, h), {
+        duration: o.duration ?? MOTION.slow,
+        easing: o.easing ?? EASE.out,
+        pseudoElement: "::view-transition-new(root)"
+      }), await t.finished;
+    } catch {
+    } finally {
+      delete root2.dataset.knThemeVt;
+    }
+    return "animated";
+  }
+  function SunMoonIcon({ dark, className }) {
+    let id = `kn-sm-${(0, import_react20.useId)().replace(/[^a-zA-Z0-9_-]/g, "")}`, ease = "transition-transform duration-(--kn-dur-slow) ease-(--kn-ease-out) motion-reduce:transition-none";
+    return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("svg", { viewBox: "0 0 24 24", className, "aria-hidden": "true", "data-dark": dark || void 0, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("mask", { id, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("rect", { width: "24", height: "24", fill: "#fff" }),
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("circle", { cx: "17", cy: "7", r: "5.5", fill: "#000", className: ease, style: { transform: dark ? "translate(0,0)" : "translate(9px,-9px)" } })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("circle", { cx: "12", cy: "12", r: "4.5", fill: "currentColor", mask: `url(#${id})`, className: ease, style: { transformBox: "fill-box", transformOrigin: "center", transform: dark ? "scale(2.3)" : "scale(1)" } }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+        "g",
+        {
+          stroke: "currentColor",
+          strokeWidth: "2",
+          strokeLinecap: "round",
+          className: cn("transition-[transform,opacity] duration-(--kn-dur-slow) ease-(--kn-ease-out) motion-reduce:transition-none", dark && "opacity-0"),
+          style: { transformBox: "view-box", transformOrigin: "12px 12px", transform: dark ? "rotate(-60deg) scale(.9)" : "none" },
+          children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("path", { d: "M12 2.5v1.5M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1 1M17.7 17.7l1 1M5.3 18.7l1-1M17.7 6.3l1-1" })
+        }
+      )
+    ] });
+  }
+
+  // src/theme.ts
+  var root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)"), subs2 = /* @__PURE__ */ new Set(), wanted = () => {
+    let t = store("theme", null) ?? root.dataset.theme;
+    return t === "dark" || t === "light" ? t === "dark" : mq.matches;
+  }, isDark = () => root.classList.contains("dark");
+  function apply2() {
+    let d = wanted();
+    root.classList.toggle("dark", d), document.querySelector('meta[name="theme-color"]')?.setAttribute("content", d ? "#262626" : "#f1f1f1"), subs2.forEach((f) => f());
+  }
+  function startTheme() {
+    apply2(), mq.addEventListener("change", apply2), new MutationObserver(apply2).observe(root, { attributes: !0, attributeFilter: ["data-theme"] });
+  }
+  function flipTheme(origin) {
+    let next = isDark() ? "light" : "dark";
+    transitionTheme(() => (0, import_react_dom4.flushSync)(() => {
+      save("theme", next), apply2();
+    }), { origin });
+  }
+  var useDark = () => (0, import_react21.useSyncExternalStore)((f) => (subs2.add(f), () => {
+    subs2.delete(f);
+  }), isDark);
+
   // src/app.tsx
-  var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1), OLD = { "co-che": ["c3", "hieu"], "ky-hieu": ["c3", "ky-hieu"], "co-ban": ["c3", "co-ban"], "trung-cap": ["c3", "trung-cap"], "nang-cao": ["c3", "nang-cao"], "luyen-tap": ["c3", "luyen-tap"] };
+  var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1), OLD = { "co-che": ["c3", "hieu"], "ky-hieu": ["c3", "ky-hieu"], "co-ban": ["c3", "co-ban"], "trung-cap": ["c3", "trung-cap"], "nang-cao": ["c3", "nang-cao"], "luyen-tap": ["c3", "luyen-tap"] };
   function read() {
     let h = location.hash.slice(1), last = store("last", ["c3", "hieu"]);
     if (h === "tu-duy") return { v: "tu-duy", p: last[0], s: last[1] };
@@ -20554,65 +20665,73 @@ Error generating stack: ` + x.message + `
     }
     r2.s === "trung-cap" && stage.load(mk("oll27", "OLL 27, Sune", "R U R' U R U2 R'", { note: "2-look OLL, lượt 2", focus: (s) => f2l(s) || s.c === "Y" })), r2.s === "nang-cao" && stage.load(mk("f2l0", "F2L ca 1", F2L[0][1], { note: "F2L", focus: (s) => f2l(s) }));
   }
+  function ThemeButton() {
+    let dark = useDark(), t = dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối";
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", className: "theme", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SunMoonIcon, { dark }), "aria-label": t, title: t, onClick: (e) => flipTheme(originFromEvent(e)) });
+  }
   var useBoth = (other) => {
     let a = useStage(), b = usePStage();
     return other ? b : a;
   };
   function StageView({ other }) {
-    let s = useBoth(other), st = other ? pstage : stage, cv = (0, import_react20.useRef)(null), strip = (0, import_react20.useRef)(null), root = (0, import_react20.useRef)(null);
-    (0, import_react20.useEffect)(() => {
+    let s = useBoth(other), st = other ? pstage : stage, cv = (0, import_react22.useRef)(null), strip = (0, import_react22.useRef)(null), root2 = (0, import_react22.useRef)(null);
+    (0, import_react22.useEffect)(() => {
       let sc = other ? new PScene(cv.current) : new Scene(cv.current), paint = () => {
-        sc.ground = getComputedStyle(root.current).getPropertyValue("--ground").trim(), sc.mark();
+        sc.ground = getComputedStyle(root2.current).getPropertyValue("--ground").trim(), sc.mark();
       };
       paint(), st.attach(sc);
       let mo = new MutationObserver(paint);
       return mo.observe(document.documentElement, { attributes: !0, attributeFilter: ["class"] }), document.fonts?.ready.then(() => sc.mark()), () => {
         mo.disconnect(), st.detach();
       };
-    }, []), (0, import_react20.useEffect)(() => {
+    }, []), (0, import_react22.useEffect)(() => {
       let el = strip.current, b = el?.children[Math.max(0, s.pos - 1)];
       el && b && el.scrollTo({ left: b.offsetLeft - el.clientWidth / 2 + 20, behavior: prefersReducedMotion() ? "instant" : "smooth" });
     }, [s.pos, s.item]);
     let n = s.item.moves.length, free = s.free.length;
-    return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("aside", { className: "stage", ref: root, "aria-label": "Khối Rubik mô phỏng", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("header", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "ttl", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("h1", { children: "Học Rubik" }),
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(SwapText, { value: s.item.id + s.item.hidden, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: s.item.hidden ? "Ca này là gì?" : s.item.title }),
-            s.item.note && !s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { children: s.item.note })
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("aside", { className: "stage", ref: root2, "aria-label": "Khối Rubik mô phỏng", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("header", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "ttl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { href: "#lo-trinh", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Logo, {}),
+            "Học Rubik"
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(SwapText, { value: s.item.id + s.item.hidden, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: s.item.hidden ? "Ca này là gì?" : s.item.title }),
+            s.item.note && !s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: s.item.note })
           ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "acts", children: [
-          free > 0 && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon, { d: I.undo }), onClick: () => st.undo(), children: "Hoàn tác" }),
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon, { d: I.reset }), onClick: () => st.reset(), children: "Đặt lại" })
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "acts", children: [
+          free > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.undo }), onClick: () => st.undo(), children: "Hoàn tác" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.reset }), onClick: () => st.reset(), children: "Đặt lại" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ThemeButton, {})
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("canvas", { ref: cv, role: "img", "aria-label": `${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}` }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("footer", { children: n > 0 && !s.item.hidden ? /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "strip", ref: strip, children: s.item.moves.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("button", { type: "button", "data-s": free ? void 0 : i === s.pos - 1 ? "now" : i < s.pos ? "done" : void 0, onClick: () => st.seek(i + 1), "aria-label": `Đến lượt ${i + 1}: ${m.id}`, children: m.id }, i)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "scrub", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TimelineScrubber, { min: 0, max: n, step: 1, tickEvery: Math.max(1, Math.ceil(n / 8)), value: s.pos, onValueChange: (v) => st.seek(v), label: "Vị trí trong công thức", formatValue: (v) => `Lượt ${v} trên ${n}` }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "ctl", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon, { d: I.prev }), "aria-label": "Lùi một lượt", onClick: () => st.step(-1) }),
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Button, { size: "lg", icon: s.playing ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Play, {}), onClick: () => st.play(), children: s.playing ? "Dừng" : "Chạy" }),
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon, { d: I.next }), "aria-label": "Tiến một lượt", onClick: () => st.step(1) }),
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(SegmentedControl, { "aria-label": "Tốc độ", value: String(s.speed), onValueChange: (v) => st.speed(+v), options: [{ value: "0.5", label: "Chậm" }, { value: "1", label: "Vừa" }, { value: "2", label: "Nhanh" }] })
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("canvas", { ref: cv, role: "img", "aria-label": `${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("footer", { children: n > 0 && !s.item.hidden ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "strip", ref: strip, children: s.item.moves.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", "data-s": free ? void 0 : i === s.pos - 1 ? "now" : i < s.pos ? "done" : void 0, onClick: () => st.seek(i + 1), "aria-label": `Đến lượt ${i + 1}: ${m.id}`, children: m.id }, i)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "scrub", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TimelineScrubber, { min: 0, max: n, step: 1, tickEvery: Math.max(1, Math.ceil(n / 8)), value: s.pos, onValueChange: (v) => st.seek(v), label: "Vị trí trong công thức", formatValue: (v) => `Lượt ${v} trên ${n}` }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "ctl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.prev }), "aria-label": "Lùi một lượt", onClick: () => st.step(-1) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", icon: s.playing ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Play, {}), onClick: () => st.play(), children: s.playing ? "Dừng" : "Chạy" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.next }), "aria-label": "Tiến một lượt", onClick: () => st.step(1) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SegmentedControl, { "aria-label": "Tốc độ", value: String(s.speed), onValueChange: (v) => st.speed(+v), options: [{ value: "0.5", label: "Chậm" }, { value: "1", label: "Vừa" }, { value: "2", label: "Nhanh" }] })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { className: "count1", children: s.item.hidden ? "Nhớ lại trước, rồi mở đáp án" : free ? /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "count1", children: s.item.hidden ? "Nhớ lại trước, rồi mở đáp án" : free ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
         "Đã xoay ",
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(AnimatedNumber, { value: free }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AnimatedNumber, { value: free }) }),
         " lượt"
       ] }) : "Kéo ô màu để xoay một lớp" }) })
     ] });
   }
   function App() {
-    let other = useActive() === "other", [r2, setR] = (0, import_react20.useState)(read), panel = (0, import_react20.useRef)(null), first = (0, import_react20.useRef)(!0), id = r2.v === "hoc" ? `${r2.p}-${r2.s}` : r2.v;
-    (0, import_react20.useEffect)(() => {
+    let other = useActive() === "other", [r2, setR] = (0, import_react22.useState)(read), panel = (0, import_react22.useRef)(null), first = (0, import_react22.useRef)(!0), id = r2.v === "hoc" ? `${r2.p}-${r2.s}` : r2.v;
+    (0, import_react22.useEffect)(() => {
       let f = () => setR(read());
       return addEventListener("hashchange", f), () => removeEventListener("hashchange", f);
-    }, []), (0, import_react20.useLayoutEffect)(() => {
+    }, []), (0, import_react22.useLayoutEffect)(() => {
       opening(r2);
-    }, [id]), (0, import_react20.useEffect)(() => {
+    }, [id]), (0, import_react22.useEffect)(() => {
       if (r2.v === "hoc" && save("last", [r2.p, r2.s]), first.current) {
         first.current = !1;
         return;
@@ -20623,7 +20742,7 @@ Error generating stack: ` + x.message + `
     let to = (n) => {
       setR(n), location.hash = n.v === "hoc" ? `${n.p}-${n.s}` : n.v;
     }, go = (p, s) => to({ v: "hoc", p, s });
-    (0, import_react20.useEffect)(() => {
+    (0, import_react22.useEffect)(() => {
       let k = (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,textarea,[role=menu]") || document.querySelector('.pad[data-st="run"]')) return;
         let c = e.key.toUpperCase();
@@ -20637,48 +20756,42 @@ Error generating stack: ` + x.message + `
       return addEventListener("keydown", k), () => removeEventListener("keydown", k);
     }, []);
     let tint = r2.v === "hoc" ? TINT[r2.p] : r2.v === "tu-duy" ? "#fbe58f" : "#cdbdff";
-    return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "shell", style: { "--tint": tint }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(MotionStyle, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(StageView, { other }, other ? "o" : "c"),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("main", { ref: panel, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("nav", { "aria-label": "Điều hướng", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(SegmentedControl, { "aria-label": "Khu vực", value: r2.v, onValueChange: (v) => to({ ...r2, v }), options: [{ value: "lo-trinh", label: "Lộ trình" }, { value: "hoc", label: "Học" }, { value: "tu-duy", label: "Tư duy" }] }),
-          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "shell", style: { "--tint": tint }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(MotionStyle, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(StageView, { other }, other ? "o" : "c"),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("main", { ref: panel, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("nav", { "aria-label": "Điều hướng", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SegmentedControl, { "aria-label": "Khu vực", value: r2.v, onValueChange: (v) => to({ ...r2, v }), options: [{ value: "lo-trinh", label: "Lộ trình" }, { value: "hoc", label: "Học" }, { value: "tu-duy", label: "Tư duy" }] }),
+          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
             Menu,
             {
               "aria-label": "Chọn khối",
               align: "end",
               width: 270,
-              trigger: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { type: "button", className: "which", "aria-label": `Đang học ${nameOf(r2.p)}. Đổi khối`, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Thumb, { id: r2.p }),
-                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: nameOf(r2.p) }),
-                /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Icon, { d: "M4.5 6.5 8 10l3.5-3.5" })
+              trigger: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "which", "aria-label": `Đang học ${nameOf(r2.p)}. Đổi khối`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thumb, { id: r2.p }),
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: nameOf(r2.p) }),
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: "M4.5 6.5 8 10l3.5-3.5" })
               ] }),
-              items: GROUPS.map((g) => ({ id: g.t, label: g.t, items: g.ids.map((p) => ({ id: p, label: nameOf(p), description: tagOf(p), icon: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Thumb, { id: p }), kind: "radio", checked: p === r2.p })) })),
+              items: GROUPS.map((g) => ({ id: g.t, label: g.t, items: g.ids.map((p) => ({ id: p, label: nameOf(p), description: tagOf(p), icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thumb, { id: p }), kind: "radio", checked: p === r2.p })) })),
               onSelect: (it) => go(it.id, r2.s)
             }
           ),
-          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Tabs, { value: r2.s, onValueChange: (s) => go(r2.p, s), children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TabsList, { "aria-label": "Sáu chặng", flush: !0, children: STAGES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TabsTrigger, { value: s.id, children: s.t }, s.id)) }) })
+          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Tabs, { value: r2.s, onValueChange: (s) => go(r2.p, s), children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabsList, { "aria-label": "Sáu chặng", flush: !0, children: STAGES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabsTrigger, { value: s.id, children: s.t }, s.id)) }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TabPanelTransition, { value: r2.v === "hoc" ? r2.s : r2.v, order: ["lo-trinh", ...STAGES.map((s) => s.id), "tu-duy"], children: /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "body", children: [
-          r2.v === "lo-trinh" ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Roadmap, { go }) : r2.v === "tu-duy" ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Thinking, {}) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(StagePage, { p: r2.p, s: r2.s, go, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(StageBody, { p: r2.p, s: r2.s }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("p", { className: "credit", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabPanelTransition, { value: r2.v === "hoc" ? r2.s : r2.v, order: ["lo-trinh", ...STAGES.map((s) => s.id), "tu-duy"], children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "body", children: [
+          r2.v === "lo-trinh" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Roadmap, { go }) : r2.v === "tu-duy" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thinking, {}) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(StagePage, { p: r2.p, s: r2.s, go, children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(StageBody, { p: r2.p, s: r2.s }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "credit", children: [
             "Component và chuyển động từ ",
-            /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("a", { href: "https://knowns-ui.com/", children: "Knowns UI" }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("a", { href: "https://knowns-ui.com/", children: "Knowns UI" }),
             ", bản miễn phí, giấy phép MIT, © 2026 Knowns Lab. Mỗi công thức trên trang đã được chạy thử trên bộ mô phỏng."
           ] })
         ] }, id) })
       ] })
     ] });
   }
-  var dark = () => {
-    let t = document.documentElement.dataset.theme;
-    document.documentElement.classList.toggle("dark", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
-  };
-  dark();
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dark);
-  new MutationObserver(dark).observe(document.documentElement, { attributes: !0, attributeFilter: ["data-theme"] });
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime20.jsx)(App, {}));
+  startTheme();
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(App, {}));
 })();
 /*! Bundled license information:
 
