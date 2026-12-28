@@ -20761,8 +20761,8 @@ Error generating stack: ` + x.message + `
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("header", { className: "lead home", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { lang: "en", children: "Plot twist: you solve it." }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Lộ trình học Rubik cho chín loại khối, mỗi khối sáu chặng. Học xong một chặng thì tự kiểm rồi mới đi tiếp." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { lang: "en", children: "Plot twist: You solve it" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { lang: "en", children: "From beginner to professional" }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "row", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", onClick: () => go(last[0], last[1]), children: seen2 ? `Học tiếp: ${nameOf(last[0])}, ${lt.t.toLowerCase()}` : "Bắt đầu với 3×3" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "tot", children: [
             /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AnimatedNumber, { value: got }) }),

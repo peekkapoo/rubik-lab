@@ -2,7 +2,8 @@
 
 # Rubic Lab
 
-*Plot twist: you solve it.*
+*Plot twist: You solve it*  
+From beginner to professional
 
 Trang học giải Rubik bằng tiếng Việt cho chín loại khối: 3×3, 2×2, 4×4, 5×5, 6×6, 7×7, Pyraminx, Skewb và Megaminx. Một khối 3D luôn hiện cạnh bài học: kéo để xoay, hoặc bấm một công thức để xem nó chạy từng lượt.
 

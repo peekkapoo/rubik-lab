@@ -3468,6 +3468,9 @@ label {
   .view {
     margin-inline: -16px;
   }
+  .view canvas {
+    mask-image: linear-gradient(#0000,#000 6px,#000 calc(100% - 6px),#0000);
+  }
   .zoom {
     right: 12px;
   }
