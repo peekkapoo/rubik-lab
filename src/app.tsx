@@ -17,7 +17,8 @@ import { loadPuzzle, Roadmap, StageBody, StagePage, Thumb } from "./course";
 import { Menu } from "@/registry/knowns/ui/knowns/menu";
 import { f2l, STEPS } from "./steps";
 import { F2L } from "./f2l";
-import { I, Icon, Logo, Pause, Play, save, store } from "./ui";
+import { I, Icon, Pause, Play, save, store } from "./ui";
+import { cheer, Mascot } from "./mascot";
 import { flipTheme, startTheme, useDark } from "./theme";
 import { originFromEvent, SunMoonIcon } from "@/registry/knowns/ui/knowns/theme-toggle";
 import { START, Thinking } from "./chapters";
@@ -63,10 +64,11 @@ function StageView({ other }: { other: boolean }) {
     const el = strip.current, b = el?.children[Math.max(0, s.pos - 1)] as HTMLElement | undefined;
     if (el && b) el.scrollTo({ left: b.offsetLeft - el.clientWidth / 2 + 20, behavior: prefersReducedMotion() ? "instant" : "smooth" });
   }, [s.pos, s.item]);
+  useEffect(() => { if (s.won) cheer(); }, [s.won]);
   const n = s.item.moves.length, free = s.free.length;
   return (
     <aside className="stage" ref={root} aria-label="Khối Rubik mô phỏng">
-      <header><div className="ttl"><h1><a href="#lo-trinh"><Logo />Học Rubik</a></h1><p><SwapText value={s.item.id + s.item.hidden}><b>{s.item.hidden ? "Ca này là gì?" : s.item.title}</b>{s.item.note && !s.item.hidden && <span>{s.item.note}</span>}</SwapText></p></div>
+      <header><div className="ttl"><h1><a href="#lo-trinh"><Mascot size={44} />Học Rubik</a></h1><p><SwapText value={s.item.id + s.item.hidden}><b>{s.item.hidden ? "Ca này là gì?" : s.item.title}</b>{s.item.note && !s.item.hidden && <span>{s.item.note}</span>}</SwapText></p></div>
         <div className="acts">{free > 0 && <Button size="lg" variant="ghost" icon={<Icon d={I.undo} />} onClick={() => st.undo()}>Hoàn tác</Button>}<Button size="lg" variant="ghost" icon={<Icon d={I.reset} />} onClick={() => st.reset()}>Đặt lại</Button><ThemeButton /></div></header>
       <canvas ref={cv} role="img" aria-label={`${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}`} />
       <footer>

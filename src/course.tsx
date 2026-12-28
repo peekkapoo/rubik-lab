@@ -11,6 +11,7 @@ import { cam, paintOf } from "./pscene";
 import { caseItem, freeP, pstage, recolorOf, usePStage } from "./pstage";
 import { libOf, marks, parts, passed, progress, toggleIn } from "./progress";
 import { back, fresh, kinds, pieceOf, play as run, seq, type P3 } from "./twisty";
+import { cheer, Mascot, MascotHero } from "./mascot";
 import { Alg, I, Icon, Play, save, store, useSaves } from "./ui";
 export type Go = (p: string, s: StageId) => void;
 
@@ -44,9 +45,9 @@ export function StagePage({ p, s, go, children }: { p: string; s: StageId; go: G
       </header>
       {children}
       <section className="gate" data-ok={ok || undefined}>
-        <h3>{ok ? "Bạn đã đạt chặng này" : "Tự kiểm trước khi đi tiếp"}</h3>
+        <div className="gate-h">{ok && <Mascot size={64} mood="happy" />}<h3>{ok ? "Bạn đã đạt chặng này" : "Tự kiểm trước khi đi tiếp"}</h3></div>
         <ul>{check.map((c) => <li key={c}><Icon d={I.check} />{c}</li>)}</ul>
-        <div className="row"><Button size="lg" variant={ok ? "ghost" : "primary"} onClick={() => toggleIn("passed", id)}>{ok ? "Bỏ đánh dấu" : "Tôi làm được cả"}</Button>
+        <div className="row"><Button size="lg" variant={ok ? "ghost" : "primary"} onClick={() => { toggleIn("passed", id); if (!ok) cheer(); }}>{ok ? "Bỏ đánh dấu" : "Tôi làm được cả"}</Button>
           {next ? <Button size="lg" variant={ok ? "primary" : "secondary"} iconRight={<Icon d={I.next} />} onClick={() => go(p, next.id)}>Chặng sau: {next.t}</Button> : (() => { const q = ORDER[ORDER.indexOf(p) + 1]; return q ? <Button size="lg" variant={ok ? "primary" : "secondary"} iconRight={<Icon d={I.next} />} onClick={() => go(q, "hieu")}>Khối tiếp theo: {nameOf(q)}</Button> : null; })()}</div>
       </section>
     </>
@@ -178,9 +179,9 @@ export function Roadmap({ go }: { go: Go }) {
   const total = ORDER.length * STAGES.length, got = ok.length;
   return (
     <>
-      <header className="lead"><h2>Lộ trình học Rubik</h2><p>Chín khối, mỗi khối sáu chặng giống nhau. Học xong một chặng thì tự kiểm rồi mới đi tiếp.</p>
+      <header className="lead home"><div><h2>Lộ trình học Rubik</h2><p>Chín khối, mỗi khối sáu chặng giống nhau. Học xong một chặng thì tự kiểm rồi mới đi tiếp.</p>
         <div className="row"><Button size="lg" onClick={() => go(last[0], last[1])}>{seen ? `Học tiếp: ${nameOf(last[0])}, ${lt.t.toLowerCase()}` : "Bắt đầu với 3×3"}</Button></div>
-        <p className="tot"><b><AnimatedNumber value={got} /></b> trên {total} chặng đã đạt</p></header>
+        <p className="tot"><b><AnimatedNumber value={got} /></b> trên {total} chặng đã đạt</p></div><MascotHero /></header>
       <section><h3>Bạn đang ở đâu?</h3>
         <ul className="where">{([["Chưa từng giải được khối nào", "c3", "hieu"], ["Giải được 3×3 nhưng còn chậm", "c3", "trung-cap"], ["Đã quen 3×3, muốn thử khối mới", "c2", "hieu"], ["Muốn học khối nhiều lớp", "c4", "hieu"]] as [string, string, StageId][]).map(([t, p, s]) => <li key={t}><button type="button" onClick={() => go(p, s)}><b>{t}</b><span>Bắt đầu ở {nameOf(p)}, {STAGES.find((x) => x.id === s)!.t.toLowerCase()}</span></button></li>)}</ul></section>
       {GROUPS.map((g) => <section key={g.t}><h3>{g.t}</h3><p>{g.d}</p>

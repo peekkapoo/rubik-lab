@@ -1,4 +1,4 @@
-<img src="src/favicon.svg" width="72" alt="Logo Học Rubik: khối có lớp trên đang xoay">
+<img src="src/favicon.svg" width="72" alt="Logo Học Rubik: khối có lớp trên là cái đầu đang mỉm cười">
 
 # Học Rubik
 

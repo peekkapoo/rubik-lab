@@ -12179,7 +12179,7 @@ Error generating stack: ` + x.message + `
   });
 
   // src/app.tsx
-  var import_react22 = __toESM(require_react(), 1), import_client = __toESM(require_client(), 1);
+  var import_react23 = __toESM(require_react(), 1), import_client = __toESM(require_client(), 1);
 
   // node_modules/clsx/dist/clsx.mjs
   function r(e) {
@@ -15680,8 +15680,8 @@ Error generating stack: ` + x.message + `
     if (len <= 0) return;
     let center = vertical ? trigger.x + trigger.width / 2 - placed.x : trigger.y + trigger.height / 2 - placed.y;
     if (Math.abs(center - len / 2) <= 1) return;
-    let inset2 = Math.min(pad, len / 2);
-    return Math.round(clamp(center, inset2, len - inset2));
+    let inset3 = Math.min(pad, len / 2);
+    return Math.round(clamp(center, inset3, len - inset3));
   }
   function portalHostFor(el) {
     return el?.closest("dialog[open]") ?? document.body;
@@ -15932,17 +15932,17 @@ Error generating stack: ` + x.message + `
     );
   }
   var HOVER_OPEN_MS = 100, GRACE_MS = 450;
-  function startIndex(flat, initial) {
+  function startIndex(flat2, initial) {
     if (initial === "none") return -1;
-    if (initial === "last") return nextIndex(flat, -1, -1);
+    if (initial === "last") return nextIndex(flat2, -1, -1);
     if (initial === "checked") {
-      let checked = flat.findIndex((it) => it.checked && !it.disabled);
+      let checked = flat2.findIndex((it) => it.checked && !it.disabled);
       if (checked >= 0) return checked;
     }
-    return nextIndex(flat, -1, 1);
+    return nextIndex(flat2, -1, 1);
   }
   function MenuPanel(p) {
-    let { tree, items, depth } = p, role = depth > 0 ? "menu" : tree.role, baseId = (0, import_react3.useId)(), rowId = (i) => `${baseId}-row-${i}`, subListId = (i) => `${baseId}-sub-${i}`, grouped = isSections(items), sections = grouped ? items : [{ id: "all", items }], flat = sections.flatMap((s) => s.items), multi = role === "listbox" && flat.some((it) => it.kind === "checkbox" || it.kind === "switch"), canNest = role === "menu", [active, setActive2] = (0, import_react3.useState)(() => startIndex(flat, p.initial)), activeRef = (0, import_react3.useRef)(active);
+    let { tree, items, depth } = p, role = depth > 0 ? "menu" : tree.role, baseId = (0, import_react3.useId)(), rowId = (i) => `${baseId}-row-${i}`, subListId = (i) => `${baseId}-sub-${i}`, grouped = isSections(items), sections = grouped ? items : [{ id: "all", items }], flat2 = sections.flatMap((s) => s.items), multi = role === "listbox" && flat2.some((it) => it.kind === "checkbox" || it.kind === "switch"), canNest = role === "menu", [active, setActive2] = (0, import_react3.useState)(() => startIndex(flat2, p.initial)), activeRef = (0, import_react3.useRef)(active);
     (0, import_react3.useLayoutEffect)(() => {
       activeRef.current = active;
     });
@@ -15956,7 +15956,7 @@ Error generating stack: ` + x.message + `
       anchor: p.anchor
     });
     (0, import_react3.useEffect)(() => () => clearTimeout(hoverTimer.current), []), (0, import_react3.useEffect)(() => {
-      !ready || !p.focusRequest || (list.current?.focus({ preventScroll: !0 }), activeRef.current < 0 && p.initial !== "none" && setActive2(startIndex(flat, p.initial)));
+      !ready || !p.focusRequest || (list.current?.focus({ preventScroll: !0 }), activeRef.current < 0 && p.initial !== "none" && setActive2(startIndex(flat2, p.initial)));
     }, [ready, p.focusRequest]);
     let hi = useGlide(list, ready && active >= 0 ? rowId(active) : null, items), subPanel = () => sub ? document.getElementById(`${subListId(sub.index)}-panel`) : null, closeSub = (refocus) => {
       if (clearTimeout(hoverTimer.current), grace.current = null, !sub) return;
@@ -15965,17 +15965,17 @@ Error generating stack: ` + x.message + `
     }, openSub = (i, focus, initial) => {
       clearTimeout(hoverTimer.current), setActive2(i), setSub((s) => s && s.index === i ? focus ? { ...s, focus: s.focus + 1, initial } : s : { index: i, focus: focus ? 1 : 0, initial });
     }, pick2 = (i, event) => {
-      let item = flat[i];
+      let item = flat2[i];
       if (!(!item || item.disabled)) {
         if (canNest && hasSubmenu(item)) return openSub(i, !0, "none");
         tree.select(item, event);
       }
     }, activate = (i) => {
-      let item = flat[i];
+      let item = flat2[i];
       !item || item.disabled || (item.href ? document.getElementById(rowId(i))?.click() : pick2(i));
     }, onListKey = (e) => {
       if (!list.current || !list.current.contains(e.target)) return;
-      let row = flat[active], t = typed.current, modified = e.metaKey || e.ctrlKey || e.altKey, action = menuKeyAction(e.key, { depth, hasSub: canNest && !!row && !row.disabled && hasSubmenu(row), typing: !!t.text });
+      let row = flat2[active], t = typed.current, modified = e.metaKey || e.ctrlKey || e.altKey, action = menuKeyAction(e.key, { depth, hasSub: canNest && !!row && !row.disabled && hasSubmenu(row), typing: !!t.text });
       if (!action || modified && action === "type") return;
       let move = (i) => {
         e.preventDefault(), i >= 0 && (sub && sub.index !== i && closeSub(), setActive2(i));
@@ -15988,19 +15988,19 @@ Error generating stack: ` + x.message + `
         case "tab":
           return tree.tab();
         case "next":
-          return move(nextIndex(flat, active, 1));
+          return move(nextIndex(flat2, active, 1));
         case "prev":
-          return move(nextIndex(flat, active, -1));
+          return move(nextIndex(flat2, active, -1));
         case "first":
-          return move(nextIndex(flat, -1, 1));
+          return move(nextIndex(flat2, -1, 1));
         case "last":
-          return move(nextIndex(flat, -1, -1));
+          return move(nextIndex(flat2, -1, -1));
         case "open-sub":
           return e.preventDefault(), openSub(active, !0, "first");
         case "activate":
           return e.preventDefault(), activate(active);
         case "type":
-          return clearTimeout(t.timer), t.text += e.key, t.timer = setTimeout(() => t.text = "", 500), move(matchIndex(flat, active, t.text));
+          return clearTimeout(t.timer), t.text += e.key, t.timer = setTimeout(() => t.text = "", 500), move(matchIndex(flat2, active, t.text));
       }
     }, onRowPointerMove = (e, i) => {
       let g = grace.current;
@@ -16010,7 +16010,7 @@ Error generating stack: ` + x.message + `
       }
       let focused = document.activeElement;
       focused !== list.current && focused?.closest(`[data-kn-menu="${tree.id}"]`) && !subPanel()?.contains(focused) && list.current?.focus({ preventScroll: !0 });
-      let item = flat[i];
+      let item = flat2[i];
       if (item) {
         if (item.disabled) {
           sub && closeSub();
@@ -16026,7 +16026,7 @@ Error generating stack: ` + x.message + `
       if (sub?.index !== i) return;
       let panel = subPanel();
       panel && (grace.current = { poly: graceArea({ x: e.clientX, y: e.clientY }, panel.getBoundingClientRect()), until: e.timeStamp + GRACE_MS });
-    }, activeItem = flat[active], index = 0;
+    }, activeItem = flat2[active], index = 0;
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
       portalHost && (0, import_react_dom.createPortal)(
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
@@ -16142,11 +16142,11 @@ Error generating stack: ` + x.message + `
         ),
         portalHost
       ),
-      sub && flat[sub.index]?.items && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+      sub && flat2[sub.index]?.items && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
         MenuPanel,
         {
           tree,
-          items: flat[sub.index]?.items ?? [],
+          items: flat2[sub.index]?.items ?? [],
           depth: depth + 1,
           anchor: () => document.getElementById(rowId(sub.index)),
           side: "right",
@@ -16678,10 +16678,10 @@ Error generating stack: ` + x.message + `
   function indicatorRect(variant, orientation, tab, flush) {
     if (variant !== "underline") return tab;
     if (orientation === "vertical") {
-      let inset3 = Math.min(6, tab.h / 4);
-      return { x: 0, y: tab.y + inset3, w: 2, h: tab.h - 2 * inset3 };
+      let inset4 = Math.min(6, tab.h / 4);
+      return { x: 0, y: tab.y + inset4, w: 2, h: tab.h - 2 * inset4 };
     }
-    let inset2 = Math.min(8, tab.w / 4), left = flush === "start" ? 0 : inset2, right = flush === "end" ? 0 : inset2;
+    let inset3 = Math.min(8, tab.w / 4), left = flush === "start" ? 0 : inset3, right = flush === "end" ? 0 : inset3;
     return { x: tab.x + left, y: tab.y + tab.h - 2, w: tab.w - left - right, h: 2 };
   }
   function fadeMask({ start, end }, size = 24) {
@@ -17359,11 +17359,11 @@ Error generating stack: ` + x.message + `
     return c.every((s) => (f[key(s.n)] ??= s.c) === s.c);
   }
   var same = (a, b) => a.every((s, i) => key(s.p) === key(b[i].p) && key(s.n) === key(b[i].n)), parity = (perm) => {
-    let seen = /* @__PURE__ */ new Set(), odd = 0;
+    let seen2 = /* @__PURE__ */ new Set(), odd = 0;
     return perm.forEach((_, i) => {
       let len = 0;
-      for (let j = i; !seen.has(j); j = perm[j])
-        seen.add(j), len++;
+      for (let j = i; !seen2.has(j); j = perm[j])
+        seen2.add(j), len++;
       len && len % 2 === 0 && (odd ^= 1);
     }), odd;
   }, CORNERS = [], EDGES = [];
@@ -17743,7 +17743,7 @@ Error generating stack: ` + x.message + `
   }
   function solidOf(planes) {
     return planes.map(({ n, d }) => {
-      let u = norm(cross(Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], n)), w = cross(n, u), R = 20, q = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => [0, 1, 2].map((i) => n[i] * d + R * (a * u[i] + b * w[i])));
+      let u = norm(cross(Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], n)), w = cross(n, u), R2 = 20, q = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => [0, 1, 2].map((i) => n[i] * d + R2 * (a * u[i] + b * w[i])));
       for (let o of planes) o.n !== n && (q = half(q, o.n, o.d, -1));
       return q;
     });
@@ -17973,16 +17973,16 @@ Error generating stack: ` + x.message + `
         lo > -50 && add(-99, lo, 0), add(lo, hi, th), hi < 50 && add(hi, 99, 0), slabs.sort((p, q) => q.key - p.key);
       } else slabs.push({ lo: -99, hi: 99, th: 0, key: 0 });
       this.hits = [];
-      let R = (p, t) => t && v ? around(p, v, t) : p;
+      let R2 = (p, t) => t && v ? around(p, v, t) : p;
       for (let s of slabs) {
         let face = (n, p) => {
-          let nn = R(n, s.th), q = R(p, s.th);
+          let nn = R2(n, s.th), q = R2(p, s.th);
           return (eye[0] - q[0]) * nn[0] + (eye[1] - q[1]) * nn[1] + (eye[2] - q[2]) * nn[2] > 0 ? nn : null;
         };
         if (v) {
           for (let [d, sg] of [[s.lo, -1], [s.hi, 1]]) if (Math.abs(d) < 50) {
             let n = v.map((k) => k * sg), q = section(puz.solid, v, d);
-            q.length && face(n, q[0]) && this.path(q.map((p) => this.proj(R(p, s.th))), "#26262a", !1);
+            q.length && face(n, q[0]) && this.path(q.map((p) => this.proj(R2(p, s.th))), "#26262a", !1);
           }
         }
         puz.cells.forEach((cell, i) => {
@@ -17992,10 +17992,10 @@ Error generating stack: ` + x.message + `
           }
           let n = face(cell.n, cell.c);
           if (!n) return;
-          let cn2 = cam(n, b, a), lit = Math.max(0, dot2(cn2, L)), sh = 0.21 * (1 - lit), out = cell.poly.map((p) => this.proj(R(p, s.th)));
+          let cn2 = cam(n, b, a), lit = Math.max(0, dot2(cn2, L)), sh = 0.21 * (1 - lit), out = cell.poly.map((p) => this.proj(R2(p, s.th)));
           this.path(out, "#161618", !1);
           let home = this.st[i], col = !this.focus || this.focus(home) ? paintOf(puz.colors[this.recolor ? this.recolor[puz.cells[home].face] : puz.cells[home].face]) : PAINT.x;
-          this.path(cell.st.map((p) => this.proj(R(p, s.th))), dim(col, sh), !0), this.hits.push({ i, q: out });
+          this.path(cell.st.map((p) => this.proj(R2(p, s.th))), dim(col, sh), !0), this.hits.push({ i, q: out });
         });
       }
     }
@@ -18460,7 +18460,7 @@ Error generating stack: ` + x.message + `
   }, lvKey = (s) => s === "co-ban" ? "cb" : s === "trung-cap" ? "tc" : s === "nang-cao" ? "nc" : null;
 
   // src/course.tsx
-  var import_react19 = __toESM(require_react(), 1);
+  var import_react22 = __toESM(require_react(), 1);
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/accordion.tsx
   var import_react11 = __toESM(require_react());
@@ -19600,19 +19600,7 @@ Error generating stack: ` + x.message + `
   }
   var useSaves = () => (0, import_react17.useSyncExternalStore)((f) => (watch.add(f), () => {
     watch.delete(f);
-  }), () => ver), Logo = () => /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("svg", { viewBox: "0 0 64 64", className: "logo", "aria-hidden": "true", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "32.00,17.08 56.94,31.48 32.00,45.87 7.06,31.48", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "7.06,31.48 32.00,45.87 32.00,60.27 7.06,45.87", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "32.00,45.87 56.94,31.48 56.94,45.87 32.00,60.27", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "9.56,35.80 29.51,47.31 29.51,55.95 9.56,44.43", fill: "#cdbdff", stroke: "#cdbdff", strokeWidth: "2.88", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "34.49,47.31 54.44,35.80 54.44,44.43 34.49,55.95", fill: "#b9efd2", stroke: "#b9efd2", strokeWidth: "2.88", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "41.34,3.73 55.12,22.47 22.66,30.43 8.88,11.68", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "8.88,11.68 22.66,30.43 22.66,44.83 8.88,26.08", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "22.66,30.43 55.12,22.47 55.12,36.87 22.66,44.83", fill: "#111111", stroke: "#111111", strokeWidth: "3.46", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "39.47,6.40 50.50,21.39 24.53,27.76 13.50,12.76", fill: "#ffffff", stroke: "#ffffff", strokeWidth: "2.88", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "10.05,15.72 21.49,31.28 21.49,40.78 10.05,25.23", fill: "#ffc4d8", stroke: "#ffc4d8", strokeWidth: "2.88", strokeLinejoin: "round" }),
-    /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("polygon", { points: "25.42,32.20 52.36,25.60 52.36,35.10 25.42,41.70", fill: "#fbe58f", stroke: "#fbe58f", strokeWidth: "2.88", strokeLinejoin: "round" })
-  ] });
+  }), () => ver);
 
   // src/chapters.tsx
   var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1), quiz = (id, prompt, choices, right, explanation) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(QuestionCard, { question: { id, kind: "single", prompt, explanation, choices: choices.map((label, i) => ({ id: String(i), label })), answer: [String(right)] }, submitLabel: "Kiểm tra" }, id), H = ({ t, children }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("header", { className: "lead", children: [
@@ -19791,7 +19779,7 @@ Error generating stack: ` + x.message + `
     ] });
   }
   function Basics() {
-    let [done2, setDone] = (0, import_react18.useState)(() => store("steps", [])), [open, setOpen] = (0, import_react18.useState)("b1"), [seen, setSeen] = (0, import_react18.useState)([]), toggle = (id) => {
+    let [done2, setDone] = (0, import_react18.useState)(() => store("steps", [])), [open, setOpen] = (0, import_react18.useState)("b1"), [seen2, setSeen] = (0, import_react18.useState)([]), toggle = (id) => {
       let n = done2.includes(id) ? done2.filter((x) => x !== id) : [...done2, id];
       if (setDone(n), save("steps", n), !done2.includes(id)) {
         let i = STEPS.findIndex((s) => s.id === id);
@@ -19814,9 +19802,9 @@ Error generating stack: ` + x.message + `
           /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "think", children: [
             /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("b", { children: "Nghĩ trước khi xem" }),
             /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { children: s.think }),
-            !seen.includes(s.id) && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Button, { size: "lg", variant: "secondary", onClick: () => setSeen([...seen, s.id]), children: "Tôi đã nghĩ, xem cách làm" })
+            !seen2.includes(s.id) && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Button, { size: "lg", variant: "secondary", onClick: () => setSeen([...seen2, s.id]), children: "Tôi đã nghĩ, xem cách làm" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(Fold, { open: seen.includes(s.id), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(Fold, { open: seen2.includes(s.id), children: [
             /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("ol", { className: "how", children: s.how.map((h) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("li", { children: h }, h)) }),
             s.cases.map((c, k) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(AlgRow, { name: c.name, when: c.when, a: c.alg, item: () => mk(s.id + k, c.name, c.alg, { note: `Bước ${i + 1}: ${s.title}`, focus: s.focus }) }, c.name)),
             /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("dl", { children: [
@@ -20184,373 +20172,51 @@ Error generating stack: ` + x.message + `
     return a.length ? { n: a.filter((x) => m.has(x)).length, of: a.length, done: done2 } : { n: done2 ? 1 : 0, of: 1, done: done2 };
   }
 
-  // src/course.tsx
-  var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
-  function Thumb({ id, a, cols }) {
-    let v = (0, import_react19.useMemo)(() => {
-      let p = puzzleOf(id), { yaw, pitch, fit } = p.view, tilt = a ? Math.max(pitch, 0.62) : pitch, k = 100 / fit, P = (q) => {
-        let c = cam(q, yaw, tilt);
-        return [50 + c[0] * k, (id === "pyra" ? 58 : 50) - c[1] * k].map((t) => t.toFixed(1)).join();
-      }, st = a ? play(p, fresh(p), back(seq(p, a))) : fresh(p), r2 = recolorOf(p, st, cols);
-      return p.cells.map((c, i) => cam(c.n, yaw, tilt)[2] > 0.02 ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("polygon", { points: c.st.map(P).join(" "), fill: paintOf(p.colors[r2 ? r2[p.cells[st[i]].face] : p.cells[st[i]].face]), stroke: "var(--edge)", strokeWidth: id === "c7" || id === "c6" ? 1 : 1.6, strokeLinejoin: "round" }, i) : null);
-    }, [id, a, cols]);
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", children: v });
-  }
-  var loadPuzzle = (id) => pstage.load(freeP(id, nameOf(id), "Kéo ô màu để xoay, kéo nền để đổi góc nhìn.")), GENERIC = {
-    hieu: { goal: (n) => `Biết ${n} gồm những viên nào, cái gì làm mốc, và phần nào dùng lại được từ khối đã học.`, check: ["Kể được có mấy loại viên và mỗi loại di chuyển ra sao.", "Nói được bạn dùng gì làm mốc để biết màu của một mặt."] },
-    "ky-hieu": { goal: (n) => `Đọc một chuỗi ký hiệu và làm đúng trên ${n}.`, check: ["Làm đúng một chuỗi năm lượt mà không dừng lại nghĩ.", "Viết được chuỗi đảo ngược của nó."] },
-    "luyen-tap": { goal: (n) => `Giải ${n} đều tay và nhớ công thức khi chỉ nhìn hình.`, check: ["Có ít nhất năm lần giải được ghi lại.", "Mở mười ca ngẫu nhiên và nhớ đúng phần lớn."] }
-  };
-  function StagePage({ p, s, go, children }) {
-    useSaves();
-    let i = STAGES.findIndex((x) => x.id === s), st = STAGES[i], k = lvKey(s), lv = k ? LEVELS[p][k] : null, n = nameOf(p), id = `${p}-${s}`, ok = passed().includes(id), pr = progress(p, s), next = STAGES[i + 1], goal = lv?.goal ?? GENERIC[s].goal(n), check = lv?.check ?? GENERIC[s].check, need = lv?.need ?? (i ? [{ p, s: STAGES[i - 1].id, why: STAGES[i - 1].d.toLowerCase() }] : p === "c3" ? [] : [{ p: "c3", s: "co-ban", why: "để thấy điểm giống và khác" }]), m = marks(), done2 = (q) => passed().includes(`${q.p}-${q.s}`) || parts(q.p, q.s).length > 0 && parts(q.p, q.s).every((x) => m.has(x));
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("header", { className: "lead", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("h2", { children: [
-          n,
-          ": ",
-          st.t.toLowerCase()
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: goal }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "meta", children: [
-          need.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: "Cần trước" }),
-            need.map((q) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("button", { type: "button", onClick: () => go(q.p, q.s), title: q.why, children: [
-              done2(q) && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { d: I.check }),
-              nameOf(q.p),
-              ", ",
-              STAGES.find((x) => x.id === q.s).t.toLowerCase()
-            ] }, q.p + q.s))
-          ] }),
-          pr.of > 1 && /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: "Tiến độ" }),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("b", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(AnimatedNumber, { value: pr.n }),
-              " trên ",
-              pr.of
-            ] })
-          ] })
-        ] })
-      ] }),
-      children,
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { className: "gate", "data-ok": ok || void 0, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: ok ? "Bạn đã đạt chặng này" : "Tự kiểm trước khi đi tiếp" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { children: check.map((c) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("li", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { d: I.check }),
-          c
-        ] }, c)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", variant: ok ? "ghost" : "primary", onClick: () => toggleIn("passed", id), children: ok ? "Bỏ đánh dấu" : "Tôi làm được cả" }),
-          next ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(Button, { size: "lg", variant: ok ? "primary" : "secondary", iconRight: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { d: I.next }), onClick: () => go(p, next.id), children: [
-            "Chặng sau: ",
-            next.t
-          ] }) : (() => {
-            let q = ORDER[ORDER.indexOf(p) + 1];
-            return q ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(Button, { size: "lg", variant: ok ? "primary" : "secondary", iconRight: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { d: I.next }), onClick: () => go(q, "hieu"), children: [
-              "Khối tiếp theo: ",
-              nameOf(q)
-            ] }) : null;
-          })()
-        ] })
-      ] })
-    ] });
-  }
-  var KT = {
-    1: { l: "Tâm", d: "Tâm có một màu.", t: { c2: "", c4: "Bốn ô mỗi mặt, đều di chuyển được. Không có mốc màu sẵn, bạn phải nhớ thứ tự các mặt.", c5: "Ô chính giữa mỗi mặt cố định, tám ô quanh nó di chuyển. Ô góc và ô cạnh của tâm không đổi vai cho nhau.", c6: "16 ô mỗi mặt, đều di chuyển được.", c7: "Ô chính giữa cố định, 24 ô còn lại di chuyển.", skewb: "Sáu tâm vuông, đổi chỗ thật sự sau mỗi lượt.", mega: "12 tâm gắn vào trục, chỉ xoay tại chỗ. Tâm cho biết màu của mặt." } },
-    2: { l: "Cạnh", d: "Cạnh có hai màu.", t: { c4: "Mỗi cạnh dài gồm hai mảnh. Ghép hai mảnh cùng màu là một nửa công việc.", c5: "Mỗi cạnh dài gồm ba mảnh. Mảnh giữa luôn ở giữa.", c6: "Mỗi cạnh dài gồm bốn mảnh: hai mảnh giữa và hai mảnh ngoài.", c7: "Mỗi cạnh dài gồm năm mảnh.", pyra: "Sáu cạnh là phần duy nhất đổi chỗ. Đây là toàn bộ bài toán.", mega: "30 cạnh, di chuyển giống cạnh của 3×3." } },
-    3: { l: "Góc", d: "Góc có ba màu.", t: { c2: "Toàn bộ khối chỉ là tám góc, giống hệt góc của 3×3.", c4: "Tám góc, giống hệt góc của 3×3.", c5: "Tám góc, giống hệt góc của 3×3.", c6: "Tám góc, giống hệt góc của 3×3.", c7: "Tám góc, giống hệt góc của 3×3.", skewb: "Tám góc. Mỗi lượt xoay một góc tại chỗ và hoán vị ba góc khác.", mega: "20 góc, mỗi góc nằm giữa ba mặt." } },
-    t: { l: "Đỉnh nhỏ", d: "", t: { pyra: "Bốn đỉnh nhỏ chỉ xoay tại chỗ. Khớp chúng chỉ mất nhiều nhất bốn lượt." } },
-    a: { l: "Viên trục", d: "", t: { pyra: "Bốn viên ngay dưới đỉnh, cũng chỉ xoay tại chỗ. Chúng là mốc màu, đóng vai trò của tâm." } }
-  };
-  function Understand({ p }) {
-    let x = infoOf(p), z = puzzleOf(p), ks = (0, import_react19.useMemo)(() => {
-      let k = kinds(z), s = pieceOf(z), c = {};
-      return new Set(s).forEach((q) => {
-        let t = k[s.indexOf(q)];
-        c[t] = (c[t] ?? 0) + 1;
-      }), { k, c };
-    }, [z]), [v, setV] = (0, import_react19.useState)("*"), list = ["t", "a", "1", "2", "3"].filter((q) => ks.c[q]);
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "Các loại viên" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(SegmentedControl, { "aria-label": "Loại viên", tone: "accent", value: v, onValueChange: (q) => {
-          setV(q), pstage.s.item.id !== "free-" + p && loadPuzzle(p), pstage.look(q === "*" ? void 0 : (h) => ks.k[h] === q);
-        }, options: [{ value: "*", label: "Tất cả", count: Object.values(ks.c).reduce((a, b) => a + b, 0) }, ...list.map((q) => ({ value: q, label: KT[q].l, count: ks.c[q] }))] }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "swap", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(SwapText, { value: v, children: v === "*" ? x.mech : `${KT[v].d} ${KT[v].t[p] ?? ""}`.trim() }) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "So với 3×3" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("dl", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dt", { children: "Dùng lại được" }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dd", { children: x.same }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dt", { children: "Khác ở đâu" }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dd", { children: x.diff })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "Có bao nhiêu trạng thái?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("p", { children: [
-          x.name,
-          " có ",
-          x.count,
-          " trạng thái. ",
-          x.worst ?? "",
-          " Độ dài thanh là số chữ số của con số đó: thêm một chữ số là gấp mười lần."
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ol", { className: "bars", children: [...INFO, { id: "c3", name: "3×3", digits: 20 }].sort((a, b) => a.digits - b.digits).map((o) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("li", { "data-on": o.id === p || void 0, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: o.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("i", { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { style: { width: `${o.digits / 161 * 100}%` } }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("em", { children: [
-            o.digits,
-            " chữ số"
-          ] })
-        ] }, o.id)) })
-      ] })
-    ] });
-  }
-  var big = (n) => [["Sáu mặt", "Giống 3×3: chỉ xoay lớp ngoài cùng.", ["R", "L", "U", "D", "F", "B"]], ["Hai lớp cùng lúc", "Thêm chữ w: Rw xoay hai lớp bên phải.", ["Rw", "Lw", "Uw", "Dw", "Fw", "Bw"]], ["Một lớp bên trong", "Số đứng trước là thứ tự lớp tính từ mặt đó: 2R chỉ xoay lớp thứ hai.", ["2R", "2L", "2U", "2D", ...n > 5 ? ["3R", "3L"] : []]], ...n > 5 ? [["Ba lớp cùng lúc", "Số trước chữ w cho biết số lớp.", ["3Rw", "3Lw", "3Uw", "3Dw"]]] : [], ...n % 2 ? [["Lớp chính giữa", "M đi theo chiều của L.", ["M", "E", "S"]]] : []], KEYS2 = {
-    c2: [["Ba mặt là đủ", "R, U, F. Xoay L thực ra giống xoay R rồi xoay cả khối, nên công thức 2×2 thường chỉ dùng ba chữ này.", ["R", "U", "F"]], ["Ba mặt còn lại", "Vẫn dùng khi tiện tay.", ["L", "D", "B"]]],
-    c4: big(4),
-    c5: big(5),
-    c6: big(6),
-    c7: big(7),
-    pyra: [["Bốn lớp lớn", "U là đỉnh trên, L đỉnh trái, R đỉnh phải, B đỉnh sau. Nhìn thẳng vào đỉnh, xoay 120° theo chiều kim đồng hồ.", ["U", "L", "R", "B"]], ["Bốn đỉnh nhỏ", "Chữ thường: chỉ xoay riêng đỉnh.", ["u", "l", "r", "b"]]],
-    skewb: [["Bốn góc trục", "R là góc dưới sau phải, U là trên sau trái, L là dưới trước trái, B là dưới sau trái. Nhìn thẳng vào góc, xoay 120° theo chiều kim đồng hồ.", ["R", "U", "L", "B"]], ["Góc gần bạn nhất", "F là góc trên, trước, phải. Trang này dùng F cho công thức cơ bản. Từ chặng Trung cấp chỉ dùng bốn góc ở trên.", ["F"]]],
-    mega: [["Mặt trên và năm mặt quanh nó", "U ở trên. Đi vòng quanh: F phía trước, R bên phải, BR, BL ở sau, L bên trái. Mỗi lượt 72°.", ["U", "F", "R", "BR", "BL", "L"]], ["Nửa dưới", "D ở đáy, DR và DL nằm dưới mặt trước.", ["D", "DR", "DL"]]]
-  }, inv = (m) => m.endsWith("'") ? m.slice(0, -1) : m + "'";
-  function NotationOther({ p }) {
-    let [q, setQ] = (0, import_react19.useState)(null), [got, setGot] = (0, import_react19.useState)(null), [n, setN] = (0, import_react19.useState)(0), pool = KEYS2[p][0][2].concat(p[0] === "c" && +p[1] > 3 ? KEYS2[p][1][2].slice(0, 3) : []), ask = () => {
-      let r2 = () => pool[Math.floor(Math.random() * pool.length)] + ["", "'"][Math.floor(Math.random() * 2)], m = r2(), o = /* @__PURE__ */ new Set([m, inv(m)]);
-      for (; o.size < 4; ) o.add(r2());
-      loadPuzzle(p), setQ({ m, o: [...o].sort() }), setGot(null), setTimeout(() => pstage.key(m), 450);
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: "Dấu ' là ngược chiều kim đồng hồ, số 2 ở sau là xoay hai lần. Bấm để xem trên khối." }) }),
-      KEYS2[p].map(([t, d, k]) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: t }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: d }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "keys", children: k.flatMap((m) => [m, m + "'"]).map((m) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", variant: "secondary", className: "key", onClick: () => pstage.key(m), children: m }, m)) })
-      ] }, t)),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "Khối vừa xoay lượt nào?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "drill", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "row", children: [
-            q?.o.map((o) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", className: "key", variant: got && o === q.m ? "primary" : got === o ? "destructive" : "secondary", onClick: () => {
-              got || (setGot(o), setN(o === q.m ? n + 1 : 0));
-            }, children: o }, o)),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", variant: q && !got ? "ghost" : "primary", onClick: ask, children: q ? got ? "Lượt tiếp" : "Đổi lượt khác" : "Bắt đầu" })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { "aria-live": "polite", children: got && q ? got === q.m ? `Đúng, đó là ${q.m}.` : `Chưa đúng. Đó là ${q.m}.` : "" }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("p", { className: "streak", children: [
-            "Chuỗi đúng ",
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(AnimatedNumber, { value: n }) })
-          ] })
-        ] })
-      ] })
-    ] });
-  }
-  var LN = { CLL: "CLL", L4E: "L4E", SK: "Ca", MF2L: "Cặp" }, libCases = (l) => libOf(l.k).flatMap((x, j) => l.f.some((f) => f[0] === x[0]) ? [{ id: l.k + j, g: x[0], alg: x[1], cols: x[2], name: "" }] : []).map((c, i) => ({ ...c, name: `${LN[l.k]} ${i + 1}` }));
-  function Library2({ p, lib, note }) {
-    useSaves();
-    let all = (0, import_react19.useMemo)(() => libCases(lib), [lib]), [g, setG] = (0, import_react19.useState)(lib.f[0][0]), s = usePStage(), l = marks();
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "libbox", children: [
-      lib.f.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "chips", role: "group", "aria-label": "Lọc theo hình", children: lib.f.map(([v, t]) => {
-        let a = all.filter((c) => c.g === v);
-        return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(Button, { size: "lg", variant: g === v ? "primary" : "secondary", "aria-pressed": g === v, onClick: () => setG(v), children: [
-          t,
-          " (",
-          a.filter((c) => l.has(c.id)).length,
-          "/",
-          a.length,
-          ")"
-        ] }, v);
-      }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { className: "lib", children: all.filter((c) => c.g === g).map((c) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("li", { "data-on": s.item.id === c.id || void 0, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("button", { type: "button", className: "case", "aria-label": `Chạy ${c.name}`, onClick: () => pstage.load(caseItem(p, c.id, { name: c.name, alg: c.alg, when: "", cols: c.cols }, note), !0), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "pt", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Thumb, { id: p, a: c.alg, cols: c.cols }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: c.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Alg, { a: c.alg })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", { type: "button", className: "mark", "aria-pressed": l.has(c.id), "aria-label": `Đã thuộc ${c.name}`, title: "Đã thuộc", onClick: () => toggleIn("learned", c.id), children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { d: I.check }) })
-      ] }, c.id)) })
-    ] });
-  }
-  function Lessons({ p, s }) {
-    useSaves();
-    let lv = LEVELS[p][lvKey(s)], [open, setOpen] = (0, import_react19.useState)("0"), st = usePStage(), l = marks(), note = `${nameOf(p)}, ${STAGES.find((x) => x.id === s).t.toLowerCase()}`, show = (i) => {
-      let c = lv.lessons[i]?.cases?.[0];
-      c && pstage.load(caseItem(p, `${p}-${s}-${i}-0`, c, note));
-    };
-    return (0, import_react19.useEffect)(() => {
-      let i = lv.lessons.findIndex((x) => x.cases?.length), b = lv.lessons.find((x) => x.lib)?.lib;
-      if (lv.lessons[0].cases?.length) show(0);
-      else if (b) {
-        let c = libCases(b)[0];
-        pstage.load(caseItem(p, c.id, { name: c.name, alg: c.alg, when: "", cols: c.cols }, note));
-      } else i >= 0 ? show(i) : loadPuzzle(p);
-    }, []), /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Accordion, { value: open, onValueChange: (v) => {
-      setOpen(v), v && show(+v);
-    }, children: lv.lessons.map((x, i) => {
-      let id = `${p}-${s}-${i}`, ok = l.has(id);
-      return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(AccordionItem, { value: String(i), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(AccordionTrigger, { className: "steph", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", { className: "stept", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("i", { "data-done": ok || void 0, children: ok ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { d: I.check }) : i + 1 }),
-          x.t
-        ] }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(AccordionContent, { className: "stepb", children: [
-          x.think && /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "think", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: "Nghĩ trước khi xem" }),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: x.think })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: x.d }),
-          x.cases && x.cases.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { children: x.cases.map((c, k) => {
-            let cid = `${id}-${k}`, on = st.item.id === cid;
-            return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "algrow", "data-on": on || void 0, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "pt", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Thumb, { id: p, a: c.alg }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: c.name }),
-                /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("small", { children: c.when }),
-                /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Alg, { a: c.alg })
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", variant: on ? "primary" : "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Play, {}), "aria-label": `Chạy: ${c.name}`, onClick: () => pstage.load(caseItem(p, cid, c, note), !0), children: "Chạy" })
-            ] }, cid);
-          }) }),
-          x.lib && open === String(i) && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Library2, { p, lib: x.lib, note }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "row", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", variant: ok ? "ghost" : "primary", onClick: () => {
-            toggleIn("lessons", id), !ok && lv.lessons[i + 1] && (setOpen(String(i + 1)), show(i + 1));
-          }, children: ok ? "Đánh dấu chưa xong" : "Xong bài này" }) })
-        ] })
-      ] }, i);
-    }) });
-  }
-  function RecallOther({ p }) {
-    let s = usePStage(), lv = LEVELS[p], [k, setK] = (0, import_react19.useState)("tc"), pool = (0, import_react19.useMemo)(() => {
-      let out = [];
-      return lv[k].lessons.forEach((l, i) => {
-        l.cases?.forEach((c, j) => out.push({ id: `r-${i}-${j}`, c })), l.lib && libCases(l.lib).forEach((c) => out.push({ id: "r-" + c.id, c: { name: c.name, alg: c.alg, when: "", cols: c.cols } }));
-      }), out;
-    }, [p, k]), ask = () => {
-      let x = pool[Math.floor(Math.random() * pool.length)];
-      pstage.load({ ...caseItem(p, x.id, x.c, "Nhớ lại"), hidden: !0 });
-    }, on = s.item.hidden !== void 0;
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "Nhớ lại công thức" }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: "Khối hiện một ca ngẫu nhiên. Tự nói ra công thức trước khi mở đáp án." }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(SegmentedControl, { "aria-label": "Bộ công thức", value: k, onValueChange: (v) => setK(v), options: [{ value: "cb", label: "Cơ bản" }, { value: "tc", label: "Trung cấp" }, { value: "nc", label: "Nâng cao" }] }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "row", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", disabled: !pool.length, onClick: ask, children: "Ca ngẫu nhiên" }),
-        on && s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", variant: "secondary", onClick: () => {
-          pstage.reveal(), pstage.play();
-        }, children: "Hiện công thức" })
-      ] }),
-      !pool.length && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: "Chặng này không có công thức riêng để nhớ." }),
-      on && !s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("p", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("b", { children: [
-          s.item.title,
-          ": "
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Alg, { a: s.item.moves.map((m) => m.id).join(" ") })
-      ] })
-    ] });
-  }
-  function PracticePage({ p }) {
-    let s = usePStage(), chal = s.item.goal && s.item.pid === p;
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Timer, { p }, p),
-      p === "c3" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Recall, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Challenges, {})
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(RecallOther, { p }, "r" + p),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "Tự giải trên màn hình" }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: "Bắt đầu với vài lượt để tập suy luận ngược, rồi mới xáo kỹ." }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "row", children: [
-            [2, 3, 5].map((n) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(Button, { size: "lg", variant: "secondary", onClick: () => pstage.mix(n, `Xáo ${n} lượt`), children: [
-              "Xáo ",
-              n,
-              " lượt"
-            ] }, n)),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", onClick: () => pstage.mix(infoOf(p).scr, "Xáo kỹ"), children: "Xáo kỹ" })
-          ] }),
-          chal && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: s.won ? "verdict" : "", "aria-live": "polite", children: s.won ? `Xong trong ${s.free.length} lượt.` : `Đã đi ${s.free.length} lượt.` })
-        ] })
-      ] })
-    ] });
-  }
-  function StageBody({ p, s }) {
-    return s === "luyen-tap" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(PracticePage, { p }) : p !== "c3" ? s === "hieu" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Understand, { p }) : s === "ky-hieu" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(NotationOther, { p }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Lessons, { p, s }) : s === "hieu" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Mechanism, {}) : s === "ky-hieu" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Notation, {}) : s === "co-ban" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Basics, {}) : s === "trung-cap" ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Middle, {}) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Advanced, {});
-  }
-  function Roadmap({ go }) {
-    useSaves();
-    let m = marks(), ok = passed(), last = store("last", ["c3", "hieu"]), seen = store("last", null) !== null, lt = STAGES.find((x) => x.id === last[1]), total = ORDER.length * STAGES.length, got = ok.length;
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("header", { className: "lead", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h2", { children: "Lộ trình học Rubik" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: "Chín khối, mỗi khối sáu chặng giống nhau. Học xong một chặng thì tự kiểm rồi mới đi tiếp." }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "row", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Button, { size: "lg", onClick: () => go(last[0], last[1]), children: seen ? `Học tiếp: ${nameOf(last[0])}, ${lt.t.toLowerCase()}` : "Bắt đầu với 3×3" }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("p", { className: "tot", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(AnimatedNumber, { value: got }) }),
-          " trên ",
-          total,
-          " chặng đã đạt"
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "Bạn đang ở đâu?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { className: "where", children: [["Chưa từng giải được khối nào", "c3", "hieu"], ["Giải được 3×3 nhưng còn chậm", "c3", "trung-cap"], ["Đã quen 3×3, muốn thử khối mới", "c2", "hieu"], ["Muốn học khối nhiều lớp", "c4", "hieu"]].map(([t, p, s]) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("button", { type: "button", onClick: () => go(p, s), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: t }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", { children: [
-            "Bắt đầu ở ",
-            nameOf(p),
-            ", ",
-            STAGES.find((x) => x.id === s).t.toLowerCase()
-          ] })
-        ] }) }, t)) })
-      ] }),
-      GROUPS.map((g) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: g.t }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: g.d }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { className: "map", children: g.ids.map((p) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("li", { style: { "--c": TINT[p] }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("button", { type: "button", className: "who", onClick: () => go(p, "hieu"), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Thumb, { id: p }),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: nameOf(p) }),
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("small", { children: tagOf(p) })
-            ] })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ol", { children: STAGES.map((s) => {
-            let r2 = progress(p, s.id, m, ok);
-            return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("button", { type: "button", "data-done": r2.done || void 0, onClick: () => go(p, s.id), "aria-label": `${nameOf(p)}, ${s.t}: ${r2.done ? "đã đạt" : r2.of > 1 ? `${r2.n} trên ${r2.of}` : "chưa đạt"}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("i", { style: { width: `${r2.done ? 100 : r2.n / r2.of * 100}%` } }),
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: s.t }),
-              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("small", { children: r2.done ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { d: I.check }) : r2.of > 1 ? `${r2.n}/${r2.of}` : "" })
-            ] }) }, s.id);
-          }) })
-        ] }, p)) })
-      ] }, g.t)),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { children: "Ba cấp độ nghĩa là gì?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("dl", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dt", { children: "Cơ bản" }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dd", { children: "Giải trọn khối bằng ít công thức nhất, chấp nhận nhiều lượt." }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dt", { children: "Trung cấp" }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dd", { children: "Gộp các bước lặp lại, giảm số lần dừng để nhìn." }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dt", { children: "Nâng cao" }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("dd", { children: "Nhận ra mẫu và chọn đường ngắn. Chỉ nên học khi chặng trước đã trôi chảy." })
-        ] })
-      ] })
-    ] });
+  // src/mascot.tsx
+  var import_react21 = __toESM(require_react(), 1);
+
+  // src/mascot-shape.ts
+  var PH = 25 * Math.PI / 180, CP = Math.cos(PH), SP = Math.sin(PH), Q2 = Math.SQRT1_2, flat = (p) => [(p[0] - p[2]) * Q2, (p[0] + p[2]) * Q2 * SP - p[1] * CP], turnY = ([x, y, z], t) => {
+    let c = Math.cos(t), s = Math.sin(t);
+    return [x * c + z * s, y, -x * s + z * c];
+  }, seen = (n) => (n[0] + n[2]) * Q2 * CP + n[1] * SP > 0.012, inset2 = (q, d) => {
+    let e = (a, b) => {
+      let v2 = b.map((x, i) => x - a[i]), l = Math.hypot(...v2);
+      return v2.map((x) => x / l * d);
+    }, u = e(q[0], q[1]), v = e(q[0], q[3]);
+    return q.map((p, i) => p.map((x, j) => x + (i === 0 || i === 3 ? 1 : -1) * u[j] + (i < 2 ? 1 : -1) * v[j]));
+  }, BODY2 = "#121212", INK = "#111111", R = 0.12, CUT = -0.18, TOP = 1.02, SIDES = (y0, y1) => [
+    [[0, 0, 1], [[-1, y1, 1], [1, y1, 1], [1, y0, 1], [-1, y0, 1]]],
+    [[1, 0, 0], [[1, y1, 1], [1, y1, -1], [1, y0, -1], [1, y0, 1]]],
+    [[0, 0, -1], [[1, y1, -1], [-1, y1, -1], [-1, y0, -1], [1, y0, -1]]],
+    [[-1, 0, 0], [[-1, y1, -1], [-1, y1, 1], [-1, y0, 1], [-1, y0, -1]]]
+  ];
+  function mascot(deg, mood = "awake", top = "#cdbdff") {
+    let t = deg * Math.PI / 180, out = [], K = 60 / 3.12, cy = 0.02, xy = (p) => {
+      let [x, y] = flat(p);
+      return `${(32 + x * K).toFixed(2)},${(32 + (y - cy) * K).toFixed(2)}`;
+    }, poly = (q, c, r2) => out.push({ k: "poly", pts: q.map(xy).join(" "), c, w: +(2 * r2 * K).toFixed(2) }), line = (q, c, w) => out.push({ k: "line", pts: q.map(xy).join(" "), c, w: +(w * K).toFixed(2) }), lo = SIDES(-1.02, CUT), hi = SIDES(CUT, TOP).map(([n, q]) => [turnY(n, t), q.map((p) => turnY(p, t))]), lid = [[-1, TOP, -1], [1, TOP, -1], [1, TOP, 1], [-1, TOP, 1]].map((p) => turnY(p, t));
+    if (lo.slice(0, 2).forEach(([, q]) => poly(q, BODY2, R)), poly(inset2(lo[0][1], 0.2), "#b5dcff", 0.1), poly(inset2(lo[1][1], 0.2), "#b9efd2", 0.1), hi.forEach(([n, q]) => seen(n) && poly(q, BODY2, R)), poly(lid, BODY2, R), poly(inset2(lid, 0.2), top, 0.1), ["#ffffff", "#ffc4d8", "#ffd9a8", "#fbe58f"].forEach((c, i) => seen(hi[i][0]) && poly(inset2(hi[i][1], 0.2), c, 0.1)), (hi[0][0][0] + hi[0][0][2]) * Q2 < 0.3) return out;
+    let m = (CUT + TOP) / 2 + 0.06, at2 = (x, y) => turnY([x, y, 1], t), S4 = [-1, -0.6, -0.2, 0.2, 0.6, 1];
+    for (let s of [-1, 1]) {
+      let x = s * 0.36;
+      if (mood === "awake") line([at2(x, m - 0.1), at2(x, m + 0.11)], INK, 0.23);
+      else if (mood === "blink") line([at2(x - 0.13, m), at2(x + 0.13, m)], INK, 0.12);
+      else {
+        let g = mood === "happy" ? 1 : -1;
+        line(S4.map((d) => at2(x + d * 0.17, m + (g > 0 ? -0.05 : 0.07) + g * 0.14 * (1 - d * d))), INK, 0.12);
+      }
+      line([at2(s * 0.66 - 0.03, m - 0.27), at2(s * 0.66 + 0.03, m - 0.27)], "#ff9fbd", 0.17);
+    }
+    return mood === "sleep" ? line([at2(-0.03, m - 0.25), at2(0.03, m - 0.25)], INK, 0.1) : line(S4.map((d) => at2(d * 0.14, m - 0.19 - (mood === "happy" ? 0.12 : 0.08) * (1 - d * d))), INK, 0.09), out;
   }
 
   // src/theme.ts
-  var import_react21 = __toESM(require_react(), 1), import_react_dom4 = __toESM(require_react_dom(), 1);
+  var import_react20 = __toESM(require_react(), 1), import_react_dom4 = __toESM(require_react_dom(), 1);
 
   // vendor/knowns-ui/registry/knowns/ui/knowns/theme-toggle.tsx
-  var import_react20 = __toESM(require_react()), import_react_dom3 = __toESM(require_react_dom());
-  var import_jsx_runtime20 = __toESM(require_jsx_runtime());
+  var import_react19 = __toESM(require_react()), import_react_dom3 = __toESM(require_react_dom());
+  var import_jsx_runtime19 = __toESM(require_jsx_runtime());
   function revealRadius(x, y, w, h) {
     return Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
   }
@@ -20601,14 +20267,14 @@ Error generating stack: ` + x.message + `
     return "animated";
   }
   function SunMoonIcon({ dark, className }) {
-    let id = `kn-sm-${(0, import_react20.useId)().replace(/[^a-zA-Z0-9_-]/g, "")}`, ease = "transition-transform duration-(--kn-dur-slow) ease-(--kn-ease-out) motion-reduce:transition-none";
-    return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("svg", { viewBox: "0 0 24 24", className, "aria-hidden": "true", "data-dark": dark || void 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("mask", { id, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("rect", { width: "24", height: "24", fill: "#fff" }),
-        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("circle", { cx: "17", cy: "7", r: "5.5", fill: "#000", className: ease, style: { transform: dark ? "translate(0,0)" : "translate(9px,-9px)" } })
+    let id = `kn-sm-${(0, import_react19.useId)().replace(/[^a-zA-Z0-9_-]/g, "")}`, ease = "transition-transform duration-(--kn-dur-slow) ease-(--kn-ease-out) motion-reduce:transition-none";
+    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("svg", { viewBox: "0 0 24 24", className, "aria-hidden": "true", "data-dark": dark || void 0, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("mask", { id, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("rect", { width: "24", height: "24", fill: "#fff" }),
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("circle", { cx: "17", cy: "7", r: "5.5", fill: "#000", className: ease, style: { transform: dark ? "translate(0,0)" : "translate(9px,-9px)" } })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("circle", { cx: "12", cy: "12", r: "4.5", fill: "currentColor", mask: `url(#${id})`, className: ease, style: { transformBox: "fill-box", transformOrigin: "center", transform: dark ? "scale(2.3)" : "scale(1)" } }),
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("circle", { cx: "12", cy: "12", r: "4.5", fill: "currentColor", mask: `url(#${id})`, className: ease, style: { transformBox: "fill-box", transformOrigin: "center", transform: dark ? "scale(2.3)" : "scale(1)" } }),
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
         "g",
         {
           stroke: "currentColor",
@@ -20616,7 +20282,7 @@ Error generating stack: ` + x.message + `
           strokeLinecap: "round",
           className: cn("transition-[transform,opacity] duration-(--kn-dur-slow) ease-(--kn-ease-out) motion-reduce:transition-none", dark && "opacity-0"),
           style: { transformBox: "view-box", transformOrigin: "12px 12px", transform: dark ? "rotate(-60deg) scale(.9)" : "none" },
-          children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("path", { d: "M12 2.5v1.5M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1 1M17.7 17.7l1 1M5.3 18.7l1-1M17.7 6.3l1-1" })
+          children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("path", { d: "M12 2.5v1.5M12 20v1.5M2.5 12H4M20 12h1.5M5.3 5.3l1 1M17.7 17.7l1 1M5.3 18.7l1-1M17.7 6.3l1-1" })
         }
       )
     ] });
@@ -20640,12 +20306,448 @@ Error generating stack: ` + x.message + `
       save("theme", next), apply2();
     }), { origin });
   }
-  var useDark = () => (0, import_react21.useSyncExternalStore)((f) => (subs2.add(f), () => {
+  var useDark = () => (0, import_react20.useSyncExternalStore)((f) => (subs2.add(f), () => {
     subs2.delete(f);
   }), isDark);
 
+  // src/mascot.tsx
+  var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1), REST = 36, fans = /* @__PURE__ */ new Set(), cheer = () => fans.forEach((f) => f());
+  function useHead(follow) {
+    let ref = (0, import_react21.useRef)(null), [deg, setDeg] = (0, import_react21.useState)(REST), turns = (0, import_react21.useRef)(0), sp = (0, import_react21.useRef)(null);
+    sp.current ??= createSpring(REST, { config: { stiffness: 120, damping: 15, rest: 0.05 }, onUpdate: setDeg });
+    let aim = (d) => sp.current.set(d + turns.current * -90);
+    return (0, import_react21.useEffect)(() => () => sp.current?.stop(), []), (0, import_react21.useEffect)(() => {
+      if (!follow || prefersReducedMotion() || !matchMedia("(hover:hover)").matches) return;
+      let f = (e) => {
+        let r2 = ref.current?.getBoundingClientRect();
+        r2 && turns.current % 4 === 0 && aim(45 + Math.max(-1, Math.min(1, (e.clientX - r2.left - r2.width / 2) / 420)) * 26);
+      };
+      return addEventListener("pointermove", f, { passive: !0 }), () => removeEventListener("pointermove", f);
+    }, [follow]), { ref, deg, turn: (n = 1) => (turns.current += n, aim(turns.current % 4 ? 45 : REST), turns.current % 4) };
+  }
+  function Mascot({ size, top = "var(--tint)", mood: forced, head, awake }) {
+    let dark = useDark(), own = useHead(!head && !dark && !forced), h = head ?? own, [blink, setBlink] = (0, import_react21.useState)(!1), [joy, setJoy] = (0, import_react21.useState)(!1), was = (0, import_react21.useRef)(dark);
+    (0, import_react21.useEffect)(() => {
+      if (prefersReducedMotion()) return;
+      let t = 0, loop = () => {
+        t = window.setTimeout(() => {
+          setBlink(!0), t = window.setTimeout(() => {
+            setBlink(!1), loop();
+          }, 130);
+        }, 2600 + Math.random() * 3800);
+      };
+      return loop(), () => clearTimeout(t);
+    }, []);
+    let smile = (ms) => (setJoy(!0), window.setTimeout(() => setJoy(!1), ms));
+    (0, import_react21.useEffect)(() => {
+      let t = 0, f = () => {
+        clearTimeout(t), t = smile(2200), h.turn(4);
+      };
+      return fans.add(f), () => {
+        fans.delete(f), clearTimeout(t);
+      };
+    }, []), (0, import_react21.useEffect)(() => {
+      if (was.current && !dark) {
+        was.current = dark;
+        let t = smile(1100);
+        return () => clearTimeout(t);
+      }
+      was.current = dark;
+    }, [dark]);
+    let mood = forced ?? (joy ? "happy" : dark && !awake ? "sleep" : blink ? "blink" : "awake"), shapes = (0, import_react21.useMemo)(() => mascot(h.deg, mood, "T"), [h.deg, mood]);
+    return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("svg", { ref: h.ref, viewBox: "0 0 64 64", width: size, height: size, className: "mascot", "aria-hidden": "true", children: shapes.map((s, i) => {
+      let c = s.c === "T" ? top : s.c === BODY2 ? "var(--mbody)" : s.c;
+      return s.k === "poly" ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("polygon", { points: s.pts, fill: c, stroke: c, strokeWidth: s.w, strokeLinejoin: "round" }, i) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("polyline", { points: s.pts, fill: "none", stroke: c, strokeWidth: s.w, strokeLinecap: "round", strokeLinejoin: "round" }, i);
+    }) });
+  }
+  var SAY = ["Bốn lượt U thì đầu mình về như cũ.", "Mình vừa quay đầu một lượt U.", "Hai lượt rồi, viết gọn là U2.", "Ba lượt U cũng bằng một lượt U'."];
+  function MascotHero() {
+    let dark = useDark(), [near, setNear] = (0, import_react21.useState)(!1), head = useHead(!dark || near), [n, setN] = (0, import_react21.useState)(0), said = dark && !near && n % 4 === 0 ? "Đang ngủ. Bấm để gọi mình dậy." : n ? SAY[n % 4] : "Bấm vào đầu mình thử xem.";
+    return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "hero-m", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("button", { type: "button", onPointerEnter: () => setNear(!0), onPointerLeave: () => setNear(!1), onFocus: () => setNear(!0), onBlur: () => setNear(!1), onClick: () => {
+        head.turn(), setN(n + 1);
+      }, "aria-label": "Quay đầu nhân vật một lượt U", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Mascot, { size: 148, head, awake: near || n % 4 !== 0 }),
+        dark && !near && n % 4 === 0 && /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { className: "zz", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("i", { children: "z" }),
+          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("i", { children: "z" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { "aria-live": "polite", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(SwapText, { value: said, children: said }) })
+    ] });
+  }
+
+  // src/course.tsx
+  var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
+  function Thumb({ id, a, cols }) {
+    let v = (0, import_react22.useMemo)(() => {
+      let p = puzzleOf(id), { yaw, pitch, fit } = p.view, tilt = a ? Math.max(pitch, 0.62) : pitch, k = 100 / fit, P = (q) => {
+        let c = cam(q, yaw, tilt);
+        return [50 + c[0] * k, (id === "pyra" ? 58 : 50) - c[1] * k].map((t) => t.toFixed(1)).join();
+      }, st = a ? play(p, fresh(p), back(seq(p, a))) : fresh(p), r2 = recolorOf(p, st, cols);
+      return p.cells.map((c, i) => cam(c.n, yaw, tilt)[2] > 0.02 ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("polygon", { points: c.st.map(P).join(" "), fill: paintOf(p.colors[r2 ? r2[p.cells[st[i]].face] : p.cells[st[i]].face]), stroke: "var(--edge)", strokeWidth: id === "c7" || id === "c6" ? 1 : 1.6, strokeLinejoin: "round" }, i) : null);
+    }, [id, a, cols]);
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("svg", { viewBox: "0 0 100 100", "aria-hidden": "true", children: v });
+  }
+  var loadPuzzle = (id) => pstage.load(freeP(id, nameOf(id), "Kéo ô màu để xoay, kéo nền để đổi góc nhìn.")), GENERIC = {
+    hieu: { goal: (n) => `Biết ${n} gồm những viên nào, cái gì làm mốc, và phần nào dùng lại được từ khối đã học.`, check: ["Kể được có mấy loại viên và mỗi loại di chuyển ra sao.", "Nói được bạn dùng gì làm mốc để biết màu của một mặt."] },
+    "ky-hieu": { goal: (n) => `Đọc một chuỗi ký hiệu và làm đúng trên ${n}.`, check: ["Làm đúng một chuỗi năm lượt mà không dừng lại nghĩ.", "Viết được chuỗi đảo ngược của nó."] },
+    "luyen-tap": { goal: (n) => `Giải ${n} đều tay và nhớ công thức khi chỉ nhìn hình.`, check: ["Có ít nhất năm lần giải được ghi lại.", "Mở mười ca ngẫu nhiên và nhớ đúng phần lớn."] }
+  };
+  function StagePage({ p, s, go, children }) {
+    useSaves();
+    let i = STAGES.findIndex((x) => x.id === s), st = STAGES[i], k = lvKey(s), lv = k ? LEVELS[p][k] : null, n = nameOf(p), id = `${p}-${s}`, ok = passed().includes(id), pr = progress(p, s), next = STAGES[i + 1], goal = lv?.goal ?? GENERIC[s].goal(n), check = lv?.check ?? GENERIC[s].check, need = lv?.need ?? (i ? [{ p, s: STAGES[i - 1].id, why: STAGES[i - 1].d.toLowerCase() }] : p === "c3" ? [] : [{ p: "c3", s: "co-ban", why: "để thấy điểm giống và khác" }]), m = marks(), done2 = (q) => passed().includes(`${q.p}-${q.s}`) || parts(q.p, q.s).length > 0 && parts(q.p, q.s).every((x) => m.has(x));
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("header", { className: "lead", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("h2", { children: [
+          n,
+          ": ",
+          st.t.toLowerCase()
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: goal }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "meta", children: [
+          need.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: "Cần trước" }),
+            need.map((q) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", onClick: () => go(q.p, q.s), title: q.why, children: [
+              done2(q) && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.check }),
+              nameOf(q.p),
+              ", ",
+              STAGES.find((x) => x.id === q.s).t.toLowerCase()
+            ] }, q.p + q.s))
+          ] }),
+          pr.of > 1 && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: "Tiến độ" }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("b", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AnimatedNumber, { value: pr.n }),
+              " trên ",
+              pr.of
+            ] })
+          ] })
+        ] })
+      ] }),
+      children,
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { className: "gate", "data-ok": ok || void 0, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gate-h", children: [
+          ok && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Mascot, { size: 64, mood: "happy" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: ok ? "Bạn đã đạt chặng này" : "Tự kiểm trước khi đi tiếp" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("ul", { children: check.map((c) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.check }),
+          c
+        ] }, c)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: ok ? "ghost" : "primary", onClick: () => {
+            toggleIn("passed", id), ok || cheer();
+          }, children: ok ? "Bỏ đánh dấu" : "Tôi làm được cả" }),
+          next ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(Button, { size: "lg", variant: ok ? "primary" : "secondary", iconRight: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.next }), onClick: () => go(p, next.id), children: [
+            "Chặng sau: ",
+            next.t
+          ] }) : (() => {
+            let q = ORDER[ORDER.indexOf(p) + 1];
+            return q ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(Button, { size: "lg", variant: ok ? "primary" : "secondary", iconRight: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.next }), onClick: () => go(q, "hieu"), children: [
+              "Khối tiếp theo: ",
+              nameOf(q)
+            ] }) : null;
+          })()
+        ] })
+      ] })
+    ] });
+  }
+  var KT = {
+    1: { l: "Tâm", d: "Tâm có một màu.", t: { c2: "", c4: "Bốn ô mỗi mặt, đều di chuyển được. Không có mốc màu sẵn, bạn phải nhớ thứ tự các mặt.", c5: "Ô chính giữa mỗi mặt cố định, tám ô quanh nó di chuyển. Ô góc và ô cạnh của tâm không đổi vai cho nhau.", c6: "16 ô mỗi mặt, đều di chuyển được.", c7: "Ô chính giữa cố định, 24 ô còn lại di chuyển.", skewb: "Sáu tâm vuông, đổi chỗ thật sự sau mỗi lượt.", mega: "12 tâm gắn vào trục, chỉ xoay tại chỗ. Tâm cho biết màu của mặt." } },
+    2: { l: "Cạnh", d: "Cạnh có hai màu.", t: { c4: "Mỗi cạnh dài gồm hai mảnh. Ghép hai mảnh cùng màu là một nửa công việc.", c5: "Mỗi cạnh dài gồm ba mảnh. Mảnh giữa luôn ở giữa.", c6: "Mỗi cạnh dài gồm bốn mảnh: hai mảnh giữa và hai mảnh ngoài.", c7: "Mỗi cạnh dài gồm năm mảnh.", pyra: "Sáu cạnh là phần duy nhất đổi chỗ. Đây là toàn bộ bài toán.", mega: "30 cạnh, di chuyển giống cạnh của 3×3." } },
+    3: { l: "Góc", d: "Góc có ba màu.", t: { c2: "Toàn bộ khối chỉ là tám góc, giống hệt góc của 3×3.", c4: "Tám góc, giống hệt góc của 3×3.", c5: "Tám góc, giống hệt góc của 3×3.", c6: "Tám góc, giống hệt góc của 3×3.", c7: "Tám góc, giống hệt góc của 3×3.", skewb: "Tám góc. Mỗi lượt xoay một góc tại chỗ và hoán vị ba góc khác.", mega: "20 góc, mỗi góc nằm giữa ba mặt." } },
+    t: { l: "Đỉnh nhỏ", d: "", t: { pyra: "Bốn đỉnh nhỏ chỉ xoay tại chỗ. Khớp chúng chỉ mất nhiều nhất bốn lượt." } },
+    a: { l: "Viên trục", d: "", t: { pyra: "Bốn viên ngay dưới đỉnh, cũng chỉ xoay tại chỗ. Chúng là mốc màu, đóng vai trò của tâm." } }
+  };
+  function Understand({ p }) {
+    let x = infoOf(p), z = puzzleOf(p), ks = (0, import_react22.useMemo)(() => {
+      let k = kinds(z), s = pieceOf(z), c = {};
+      return new Set(s).forEach((q) => {
+        let t = k[s.indexOf(q)];
+        c[t] = (c[t] ?? 0) + 1;
+      }), { k, c };
+    }, [z]), [v, setV] = (0, import_react22.useState)("*"), list = ["t", "a", "1", "2", "3"].filter((q) => ks.c[q]);
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Các loại viên" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SegmentedControl, { "aria-label": "Loại viên", tone: "accent", value: v, onValueChange: (q) => {
+          setV(q), pstage.s.item.id !== "free-" + p && loadPuzzle(p), pstage.look(q === "*" ? void 0 : (h) => ks.k[h] === q);
+        }, options: [{ value: "*", label: "Tất cả", count: Object.values(ks.c).reduce((a, b) => a + b, 0) }, ...list.map((q) => ({ value: q, label: KT[q].l, count: ks.c[q] }))] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "swap", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SwapText, { value: v, children: v === "*" ? x.mech : `${KT[v].d} ${KT[v].t[p] ?? ""}`.trim() }) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "So với 3×3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("dl", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dt", { children: "Dùng lại được" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dd", { children: x.same }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dt", { children: "Khác ở đâu" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dd", { children: x.diff })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Có bao nhiêu trạng thái?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { children: [
+          x.name,
+          " có ",
+          x.count,
+          " trạng thái. ",
+          x.worst ?? "",
+          " Độ dài thanh là số chữ số của con số đó: thêm một chữ số là gấp mười lần."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("ol", { className: "bars", children: [...INFO, { id: "c3", name: "3×3", digits: 20 }].sort((a, b) => a.digits - b.digits).map((o) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("li", { "data-on": o.id === p || void 0, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: o.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("i", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { style: { width: `${o.digits / 161 * 100}%` } }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("em", { children: [
+            o.digits,
+            " chữ số"
+          ] })
+        ] }, o.id)) })
+      ] })
+    ] });
+  }
+  var big = (n) => [["Sáu mặt", "Giống 3×3: chỉ xoay lớp ngoài cùng.", ["R", "L", "U", "D", "F", "B"]], ["Hai lớp cùng lúc", "Thêm chữ w: Rw xoay hai lớp bên phải.", ["Rw", "Lw", "Uw", "Dw", "Fw", "Bw"]], ["Một lớp bên trong", "Số đứng trước là thứ tự lớp tính từ mặt đó: 2R chỉ xoay lớp thứ hai.", ["2R", "2L", "2U", "2D", ...n > 5 ? ["3R", "3L"] : []]], ...n > 5 ? [["Ba lớp cùng lúc", "Số trước chữ w cho biết số lớp.", ["3Rw", "3Lw", "3Uw", "3Dw"]]] : [], ...n % 2 ? [["Lớp chính giữa", "M đi theo chiều của L.", ["M", "E", "S"]]] : []], KEYS2 = {
+    c2: [["Ba mặt là đủ", "R, U, F. Xoay L thực ra giống xoay R rồi xoay cả khối, nên công thức 2×2 thường chỉ dùng ba chữ này.", ["R", "U", "F"]], ["Ba mặt còn lại", "Vẫn dùng khi tiện tay.", ["L", "D", "B"]]],
+    c4: big(4),
+    c5: big(5),
+    c6: big(6),
+    c7: big(7),
+    pyra: [["Bốn lớp lớn", "U là đỉnh trên, L đỉnh trái, R đỉnh phải, B đỉnh sau. Nhìn thẳng vào đỉnh, xoay 120° theo chiều kim đồng hồ.", ["U", "L", "R", "B"]], ["Bốn đỉnh nhỏ", "Chữ thường: chỉ xoay riêng đỉnh.", ["u", "l", "r", "b"]]],
+    skewb: [["Bốn góc trục", "R là góc dưới sau phải, U là trên sau trái, L là dưới trước trái, B là dưới sau trái. Nhìn thẳng vào góc, xoay 120° theo chiều kim đồng hồ.", ["R", "U", "L", "B"]], ["Góc gần bạn nhất", "F là góc trên, trước, phải. Trang này dùng F cho công thức cơ bản. Từ chặng Trung cấp chỉ dùng bốn góc ở trên.", ["F"]]],
+    mega: [["Mặt trên và năm mặt quanh nó", "U ở trên. Đi vòng quanh: F phía trước, R bên phải, BR, BL ở sau, L bên trái. Mỗi lượt 72°.", ["U", "F", "R", "BR", "BL", "L"]], ["Nửa dưới", "D ở đáy, DR và DL nằm dưới mặt trước.", ["D", "DR", "DL"]]]
+  }, inv = (m) => m.endsWith("'") ? m.slice(0, -1) : m + "'";
+  function NotationOther({ p }) {
+    let [q, setQ] = (0, import_react22.useState)(null), [got, setGot] = (0, import_react22.useState)(null), [n, setN] = (0, import_react22.useState)(0), pool = KEYS2[p][0][2].concat(p[0] === "c" && +p[1] > 3 ? KEYS2[p][1][2].slice(0, 3) : []), ask = () => {
+      let r2 = () => pool[Math.floor(Math.random() * pool.length)] + ["", "'"][Math.floor(Math.random() * 2)], m = r2(), o = /* @__PURE__ */ new Set([m, inv(m)]);
+      for (; o.size < 4; ) o.add(r2());
+      loadPuzzle(p), setQ({ m, o: [...o].sort() }), setGot(null), setTimeout(() => pstage.key(m), 450);
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("section", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Dấu ' là ngược chiều kim đồng hồ, số 2 ở sau là xoay hai lần. Bấm để xem trên khối." }) }),
+      KEYS2[p].map(([t, d, k]) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: t }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: d }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "keys", children: k.flatMap((m) => [m, m + "'"]).map((m) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", className: "key", onClick: () => pstage.key(m), children: m }, m)) })
+      ] }, t)),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Khối vừa xoay lượt nào?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "drill", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "row", children: [
+            q?.o.map((o) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", className: "key", variant: got && o === q.m ? "primary" : got === o ? "destructive" : "secondary", onClick: () => {
+              got || (setGot(o), setN(o === q.m ? n + 1 : 0));
+            }, children: o }, o)),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: q && !got ? "ghost" : "primary", onClick: ask, children: q ? got ? "Lượt tiếp" : "Đổi lượt khác" : "Bắt đầu" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { "aria-live": "polite", children: got && q ? got === q.m ? `Đúng, đó là ${q.m}.` : `Chưa đúng. Đó là ${q.m}.` : "" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "streak", children: [
+            "Chuỗi đúng ",
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AnimatedNumber, { value: n }) })
+          ] })
+        ] })
+      ] })
+    ] });
+  }
+  var LN = { CLL: "CLL", L4E: "L4E", SK: "Ca", MF2L: "Cặp" }, libCases = (l) => libOf(l.k).flatMap((x, j) => l.f.some((f) => f[0] === x[0]) ? [{ id: l.k + j, g: x[0], alg: x[1], cols: x[2], name: "" }] : []).map((c, i) => ({ ...c, name: `${LN[l.k]} ${i + 1}` }));
+  function Library2({ p, lib, note }) {
+    useSaves();
+    let all = (0, import_react22.useMemo)(() => libCases(lib), [lib]), [g, setG] = (0, import_react22.useState)(lib.f[0][0]), s = usePStage(), l = marks();
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "libbox", children: [
+      lib.f.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "chips", role: "group", "aria-label": "Lọc theo hình", children: lib.f.map(([v, t]) => {
+        let a = all.filter((c) => c.g === v);
+        return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(Button, { size: "lg", variant: g === v ? "primary" : "secondary", "aria-pressed": g === v, onClick: () => setG(v), children: [
+          t,
+          " (",
+          a.filter((c) => l.has(c.id)).length,
+          "/",
+          a.length,
+          ")"
+        ] }, v);
+      }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("ul", { className: "lib", children: all.filter((c) => c.g === g).map((c) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("li", { "data-on": s.item.id === c.id || void 0, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "case", "aria-label": `Chạy ${c.name}`, onClick: () => pstage.load(caseItem(p, c.id, { name: c.name, alg: c.alg, when: "", cols: c.cols }, note), !0), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pt", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thumb, { id: p, a: c.alg, cols: c.cols }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: c.name }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Alg, { a: c.alg })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", className: "mark", "aria-pressed": l.has(c.id), "aria-label": `Đã thuộc ${c.name}`, title: "Đã thuộc", onClick: () => toggleIn("learned", c.id), children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.check }) })
+      ] }, c.id)) })
+    ] });
+  }
+  function Lessons({ p, s }) {
+    useSaves();
+    let lv = LEVELS[p][lvKey(s)], [open, setOpen] = (0, import_react22.useState)("0"), st = usePStage(), l = marks(), note = `${nameOf(p)}, ${STAGES.find((x) => x.id === s).t.toLowerCase()}`, show = (i) => {
+      let c = lv.lessons[i]?.cases?.[0];
+      c && pstage.load(caseItem(p, `${p}-${s}-${i}-0`, c, note));
+    };
+    return (0, import_react22.useEffect)(() => {
+      let i = lv.lessons.findIndex((x) => x.cases?.length), b = lv.lessons.find((x) => x.lib)?.lib;
+      if (lv.lessons[0].cases?.length) show(0);
+      else if (b) {
+        let c = libCases(b)[0];
+        pstage.load(caseItem(p, c.id, { name: c.name, alg: c.alg, when: "", cols: c.cols }, note));
+      } else i >= 0 ? show(i) : loadPuzzle(p);
+    }, []), /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Accordion, { value: open, onValueChange: (v) => {
+      setOpen(v), v && show(+v);
+    }, children: lv.lessons.map((x, i) => {
+      let id = `${p}-${s}-${i}`, ok = l.has(id);
+      return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(AccordionItem, { value: String(i), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AccordionTrigger, { className: "steph", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { className: "stept", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("i", { "data-done": ok || void 0, children: ok ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.check }) : i + 1 }),
+          x.t
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(AccordionContent, { className: "stepb", children: [
+          x.think && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "think", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: "Nghĩ trước khi xem" }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: x.think })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: x.d }),
+          x.cases && x.cases.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { children: x.cases.map((c, k) => {
+            let cid = `${id}-${k}`, on = st.item.id === cid;
+            return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "algrow", "data-on": on || void 0, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pt", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thumb, { id: p, a: c.alg }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: c.name }),
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: c.when }),
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Alg, { a: c.alg })
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: on ? "primary" : "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Play, {}), "aria-label": `Chạy: ${c.name}`, onClick: () => pstage.load(caseItem(p, cid, c, note), !0), children: "Chạy" })
+            ] }, cid);
+          }) }),
+          x.lib && open === String(i) && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Library2, { p, lib: x.lib, note }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "row", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: ok ? "ghost" : "primary", onClick: () => {
+            toggleIn("lessons", id), !ok && lv.lessons[i + 1] && (setOpen(String(i + 1)), show(i + 1));
+          }, children: ok ? "Đánh dấu chưa xong" : "Xong bài này" }) })
+        ] })
+      ] }, i);
+    }) });
+  }
+  function RecallOther({ p }) {
+    let s = usePStage(), lv = LEVELS[p], [k, setK] = (0, import_react22.useState)("tc"), pool = (0, import_react22.useMemo)(() => {
+      let out = [];
+      return lv[k].lessons.forEach((l, i) => {
+        l.cases?.forEach((c, j) => out.push({ id: `r-${i}-${j}`, c })), l.lib && libCases(l.lib).forEach((c) => out.push({ id: "r-" + c.id, c: { name: c.name, alg: c.alg, when: "", cols: c.cols } }));
+      }), out;
+    }, [p, k]), ask = () => {
+      let x = pool[Math.floor(Math.random() * pool.length)];
+      pstage.load({ ...caseItem(p, x.id, x.c, "Nhớ lại"), hidden: !0 });
+    }, on = s.item.hidden !== void 0;
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Nhớ lại công thức" }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Khối hiện một ca ngẫu nhiên. Tự nói ra công thức trước khi mở đáp án." }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SegmentedControl, { "aria-label": "Bộ công thức", value: k, onValueChange: (v) => setK(v), options: [{ value: "cb", label: "Cơ bản" }, { value: "tc", label: "Trung cấp" }, { value: "nc", label: "Nâng cao" }] }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", disabled: !pool.length, onClick: ask, children: "Ca ngẫu nhiên" }),
+        on && s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", onClick: () => {
+          pstage.reveal(), pstage.play();
+        }, children: "Hiện công thức" })
+      ] }),
+      !pool.length && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Chặng này không có công thức riêng để nhớ." }),
+      on && !s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("b", { children: [
+          s.item.title,
+          ": "
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Alg, { a: s.item.moves.map((m) => m.id).join(" ") })
+      ] })
+    ] });
+  }
+  function PracticePage({ p }) {
+    let s = usePStage(), chal = s.item.goal && s.item.pid === p;
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Timer, { p }, p),
+      p === "c3" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Recall, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Challenges, {})
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(RecallOther, { p }, "r" + p),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Tự giải trên màn hình" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Bắt đầu với vài lượt để tập suy luận ngược, rồi mới xáo kỹ." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "row", children: [
+            [2, 3, 5].map((n) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(Button, { size: "lg", variant: "secondary", onClick: () => pstage.mix(n, `Xáo ${n} lượt`), children: [
+              "Xáo ",
+              n,
+              " lượt"
+            ] }, n)),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", onClick: () => pstage.mix(infoOf(p).scr, "Xáo kỹ"), children: "Xáo kỹ" })
+          ] }),
+          chal && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: s.won ? "verdict" : "", "aria-live": "polite", children: s.won ? `Xong trong ${s.free.length} lượt.` : `Đã đi ${s.free.length} lượt.` })
+        ] })
+      ] })
+    ] });
+  }
+  function StageBody({ p, s }) {
+    return s === "luyen-tap" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(PracticePage, { p }) : p !== "c3" ? s === "hieu" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Understand, { p }) : s === "ky-hieu" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(NotationOther, { p }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Lessons, { p, s }) : s === "hieu" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Mechanism, {}) : s === "ky-hieu" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Notation, {}) : s === "co-ban" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Basics, {}) : s === "trung-cap" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Middle, {}) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Advanced, {});
+  }
+  function Roadmap({ go }) {
+    useSaves();
+    let m = marks(), ok = passed(), last = store("last", ["c3", "hieu"]), seen2 = store("last", null) !== null, lt = STAGES.find((x) => x.id === last[1]), total = ORDER.length * STAGES.length, got = ok.length;
+    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("header", { className: "lead home", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h2", { children: "Lộ trình học Rubik" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: "Chín khối, mỗi khối sáu chặng giống nhau. Học xong một chặng thì tự kiểm rồi mới đi tiếp." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "row", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", onClick: () => go(last[0], last[1]), children: seen2 ? `Học tiếp: ${nameOf(last[0])}, ${lt.t.toLowerCase()}` : "Bắt đầu với 3×3" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "tot", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AnimatedNumber, { value: got }) }),
+            " trên ",
+            total,
+            " chặng đã đạt"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(MascotHero, {})
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Bạn đang ở đâu?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("ul", { className: "where", children: [["Chưa từng giải được khối nào", "c3", "hieu"], ["Giải được 3×3 nhưng còn chậm", "c3", "trung-cap"], ["Đã quen 3×3, muốn thử khối mới", "c2", "hieu"], ["Muốn học khối nhiều lớp", "c4", "hieu"]].map(([t, p, s]) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", onClick: () => go(p, s), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: t }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { children: [
+            "Bắt đầu ở ",
+            nameOf(p),
+            ", ",
+            STAGES.find((x) => x.id === s).t.toLowerCase()
+          ] })
+        ] }) }, t)) })
+      ] }),
+      GROUPS.map((g) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: g.t }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: g.d }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("ul", { className: "map", children: g.ids.map((p) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("li", { style: { "--c": TINT[p] }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "who", onClick: () => go(p, "hieu"), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thumb, { id: p }),
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: nameOf(p) }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: tagOf(p) })
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("ol", { children: STAGES.map((s) => {
+            let r2 = progress(p, s.id, m, ok);
+            return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", "data-done": r2.done || void 0, onClick: () => go(p, s.id), "aria-label": `${nameOf(p)}, ${s.t}: ${r2.done ? "đã đạt" : r2.of > 1 ? `${r2.n} trên ${r2.of}` : "chưa đạt"}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("i", { style: { width: `${r2.done ? 100 : r2.n / r2.of * 100}%` } }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: s.t }),
+              /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: r2.done ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.check }) : r2.of > 1 ? `${r2.n}/${r2.of}` : "" })
+            ] }) }, s.id);
+          }) })
+        ] }, p)) })
+      ] }, g.t)),
+      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h3", { children: "Ba cấp độ nghĩa là gì?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("dl", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dt", { children: "Cơ bản" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dd", { children: "Giải trọn khối bằng ít công thức nhất, chấp nhận nhiều lượt." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dt", { children: "Trung cấp" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dd", { children: "Gộp các bước lặp lại, giảm số lần dừng để nhìn." }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dt", { children: "Nâng cao" }),
+          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("dd", { children: "Nhận ra mẫu và chọn đường ngắn. Chỉ nên học khi chặng trước đã trôi chảy." })
+        ] })
+      ] })
+    ] });
+  }
+
   // src/app.tsx
-  var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1), OLD = { "co-che": ["c3", "hieu"], "ky-hieu": ["c3", "ky-hieu"], "co-ban": ["c3", "co-ban"], "trung-cap": ["c3", "trung-cap"], "nang-cao": ["c3", "nang-cao"], "luyen-tap": ["c3", "luyen-tap"] };
+  var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1), OLD = { "co-che": ["c3", "hieu"], "ky-hieu": ["c3", "ky-hieu"], "co-ban": ["c3", "co-ban"], "trung-cap": ["c3", "trung-cap"], "nang-cao": ["c3", "nang-cao"], "luyen-tap": ["c3", "luyen-tap"] };
   function read() {
     let h = location.hash.slice(1), last = store("last", ["c3", "hieu"]);
     if (h === "tu-duy") return { v: "tu-duy", p: last[0], s: last[1] };
@@ -20667,15 +20769,15 @@ Error generating stack: ` + x.message + `
   }
   function ThemeButton() {
     let dark = useDark(), t = dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối";
-    return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", className: "theme", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SunMoonIcon, { dark }), "aria-label": t, title: t, onClick: (e) => flipTheme(originFromEvent(e)) });
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "secondary", className: "theme", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SunMoonIcon, { dark }), "aria-label": t, title: t, onClick: (e) => flipTheme(originFromEvent(e)) });
   }
   var useBoth = (other) => {
     let a = useStage(), b = usePStage();
     return other ? b : a;
   };
   function StageView({ other }) {
-    let s = useBoth(other), st = other ? pstage : stage, cv = (0, import_react22.useRef)(null), strip = (0, import_react22.useRef)(null), root2 = (0, import_react22.useRef)(null);
-    (0, import_react22.useEffect)(() => {
+    let s = useBoth(other), st = other ? pstage : stage, cv = (0, import_react23.useRef)(null), strip = (0, import_react23.useRef)(null), root2 = (0, import_react23.useRef)(null);
+    (0, import_react23.useEffect)(() => {
       let sc = other ? new PScene(cv.current) : new Scene(cv.current), paint = () => {
         sc.ground = getComputedStyle(root2.current).getPropertyValue("--ground").trim(), sc.mark();
       };
@@ -20684,54 +20786,56 @@ Error generating stack: ` + x.message + `
       return mo.observe(document.documentElement, { attributes: !0, attributeFilter: ["class"] }), document.fonts?.ready.then(() => sc.mark()), () => {
         mo.disconnect(), st.detach();
       };
-    }, []), (0, import_react22.useEffect)(() => {
+    }, []), (0, import_react23.useEffect)(() => {
       let el = strip.current, b = el?.children[Math.max(0, s.pos - 1)];
       el && b && el.scrollTo({ left: b.offsetLeft - el.clientWidth / 2 + 20, behavior: prefersReducedMotion() ? "instant" : "smooth" });
-    }, [s.pos, s.item]);
+    }, [s.pos, s.item]), (0, import_react23.useEffect)(() => {
+      s.won && cheer();
+    }, [s.won]);
     let n = s.item.moves.length, free = s.free.length;
-    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("aside", { className: "stage", ref: root2, "aria-label": "Khối Rubik mô phỏng", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("header", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "ttl", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("h1", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("a", { href: "#lo-trinh", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Logo, {}),
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("aside", { className: "stage", ref: root2, "aria-label": "Khối Rubik mô phỏng", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("header", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "ttl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("h1", { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("a", { href: "#lo-trinh", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Mascot, { size: 44 }),
             "Học Rubik"
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(SwapText, { value: s.item.id + s.item.hidden, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: s.item.hidden ? "Ca này là gì?" : s.item.title }),
-            s.item.note && !s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: s.item.note })
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(SwapText, { value: s.item.id + s.item.hidden, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("b", { children: s.item.hidden ? "Ca này là gì?" : s.item.title }),
+            s.item.note && !s.item.hidden && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { children: s.item.note })
           ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "acts", children: [
-          free > 0 && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.undo }), onClick: () => st.undo(), children: "Hoàn tác" }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.reset }), onClick: () => st.reset(), children: "Đặt lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ThemeButton, {})
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "acts", children: [
+          free > 0 && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { d: I.undo }), onClick: () => st.undo(), children: "Hoàn tác" }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "ghost", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { d: I.reset }), onClick: () => st.reset(), children: "Đặt lại" }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ThemeButton, {})
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("canvas", { ref: cv, role: "img", "aria-label": `${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}` }),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("footer", { children: n > 0 && !s.item.hidden ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "strip", ref: strip, children: s.item.moves.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("button", { type: "button", "data-s": free ? void 0 : i === s.pos - 1 ? "now" : i < s.pos ? "done" : void 0, onClick: () => st.seek(i + 1), "aria-label": `Đến lượt ${i + 1}: ${m.id}`, children: m.id }, i)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "scrub", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TimelineScrubber, { min: 0, max: n, step: 1, tickEvery: Math.max(1, Math.ceil(n / 8)), value: s.pos, onValueChange: (v) => st.seek(v), label: "Vị trí trong công thức", formatValue: (v) => `Lượt ${v} trên ${n}` }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "ctl", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.prev }), "aria-label": "Lùi một lượt", onClick: () => st.step(-1) }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", icon: s.playing ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Play, {}), onClick: () => st.play(), children: s.playing ? "Dừng" : "Chạy" }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: I.next }), "aria-label": "Tiến một lượt", onClick: () => st.step(1) }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SegmentedControl, { "aria-label": "Tốc độ", value: String(s.speed), onValueChange: (v) => st.speed(+v), options: [{ value: "0.5", label: "Chậm" }, { value: "1", label: "Vừa" }, { value: "2", label: "Nhanh" }] })
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("canvas", { ref: cv, role: "img", "aria-label": `${s.item.hidden ? "Ca ẩn tên" : s.item.title}. ${n ? `Lượt ${s.pos} trên ${n}.` : ""} ${free ? `Đã tự xoay ${free} lượt.` : ""}` }),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("footer", { children: n > 0 && !s.item.hidden ? /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "strip", ref: strip, children: s.item.moves.map((m, i) => /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("button", { type: "button", "data-s": free ? void 0 : i === s.pos - 1 ? "now" : i < s.pos ? "done" : void 0, onClick: () => st.seek(i + 1), "aria-label": `Đến lượt ${i + 1}: ${m.id}`, children: m.id }, i)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "scrub", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(TimelineScrubber, { min: 0, max: n, step: 1, tickEvery: Math.max(1, Math.ceil(n / 8)), value: s.pos, onValueChange: (v) => st.seek(v), label: "Vị trí trong công thức", formatValue: (v) => `Lượt ${v} trên ${n}` }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "ctl", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { d: I.prev }), "aria-label": "Lùi một lượt", onClick: () => st.step(-1) }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", icon: s.playing ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Pause, {}) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Play, {}), onClick: () => st.play(), children: s.playing ? "Dừng" : "Chạy" }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Button, { size: "lg", variant: "secondary", icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { d: I.next }), "aria-label": "Tiến một lượt", onClick: () => st.step(1) }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SegmentedControl, { "aria-label": "Tốc độ", value: String(s.speed), onValueChange: (v) => st.speed(+v), options: [{ value: "0.5", label: "Chậm" }, { value: "1", label: "Vừa" }, { value: "2", label: "Nhanh" }] })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "count1", children: s.item.hidden ? "Nhớ lại trước, rồi mở đáp án" : free ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "count1", children: s.item.hidden ? "Nhớ lại trước, rồi mở đáp án" : free ? /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
         "Đã xoay ",
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(AnimatedNumber, { value: free }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(AnimatedNumber, { value: free }) }),
         " lượt"
       ] }) : "Kéo ô màu để xoay một lớp" }) })
     ] });
   }
   function App() {
-    let other = useActive() === "other", [r2, setR] = (0, import_react22.useState)(read), panel = (0, import_react22.useRef)(null), first = (0, import_react22.useRef)(!0), id = r2.v === "hoc" ? `${r2.p}-${r2.s}` : r2.v;
-    (0, import_react22.useEffect)(() => {
+    let other = useActive() === "other", [r2, setR] = (0, import_react23.useState)(read), panel = (0, import_react23.useRef)(null), first = (0, import_react23.useRef)(!0), id = r2.v === "hoc" ? `${r2.p}-${r2.s}` : r2.v;
+    (0, import_react23.useEffect)(() => {
       let f = () => setR(read());
       return addEventListener("hashchange", f), () => removeEventListener("hashchange", f);
-    }, []), (0, import_react22.useLayoutEffect)(() => {
+    }, []), (0, import_react23.useLayoutEffect)(() => {
       opening(r2);
-    }, [id]), (0, import_react22.useEffect)(() => {
+    }, [id]), (0, import_react23.useEffect)(() => {
       if (r2.v === "hoc" && save("last", [r2.p, r2.s]), first.current) {
         first.current = !1;
         return;
@@ -20742,7 +20846,7 @@ Error generating stack: ` + x.message + `
     let to = (n) => {
       setR(n), location.hash = n.v === "hoc" ? `${n.p}-${n.s}` : n.v;
     }, go = (p, s) => to({ v: "hoc", p, s });
-    (0, import_react22.useEffect)(() => {
+    (0, import_react23.useEffect)(() => {
       let k = (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,textarea,[role=menu]") || document.querySelector('.pad[data-st="run"]')) return;
         let c = e.key.toUpperCase();
@@ -20756,34 +20860,34 @@ Error generating stack: ` + x.message + `
       return addEventListener("keydown", k), () => removeEventListener("keydown", k);
     }, []);
     let tint = r2.v === "hoc" ? TINT[r2.p] : r2.v === "tu-duy" ? "#fbe58f" : "#cdbdff";
-    return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "shell", style: { "--tint": tint }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(MotionStyle, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(StageView, { other }, other ? "o" : "c"),
-      /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("main", { ref: panel, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("nav", { "aria-label": "Điều hướng", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(SegmentedControl, { "aria-label": "Khu vực", value: r2.v, onValueChange: (v) => to({ ...r2, v }), options: [{ value: "lo-trinh", label: "Lộ trình" }, { value: "hoc", label: "Học" }, { value: "tu-duy", label: "Tư duy" }] }),
-          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "shell", style: { "--tint": tint }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(MotionStyle, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(StageView, { other }, other ? "o" : "c"),
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("main", { ref: panel, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("nav", { "aria-label": "Điều hướng", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(SegmentedControl, { "aria-label": "Khu vực", value: r2.v, onValueChange: (v) => to({ ...r2, v }), options: [{ value: "lo-trinh", label: "Lộ trình" }, { value: "hoc", label: "Học" }, { value: "tu-duy", label: "Tư duy" }] }),
+          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
             Menu,
             {
               "aria-label": "Chọn khối",
               align: "end",
               width: 270,
-              trigger: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: "which", "aria-label": `Đang học ${nameOf(r2.p)}. Đổi khối`, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thumb, { id: r2.p }),
-                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: nameOf(r2.p) }),
-                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { d: "M4.5 6.5 8 10l3.5-3.5" })
+              trigger: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("button", { type: "button", className: "which", "aria-label": `Đang học ${nameOf(r2.p)}. Đổi khối`, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Thumb, { id: r2.p }),
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("b", { children: nameOf(r2.p) }),
+                /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Icon, { d: "M4.5 6.5 8 10l3.5-3.5" })
               ] }),
-              items: GROUPS.map((g) => ({ id: g.t, label: g.t, items: g.ids.map((p) => ({ id: p, label: nameOf(p), description: tagOf(p), icon: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thumb, { id: p }), kind: "radio", checked: p === r2.p })) })),
+              items: GROUPS.map((g) => ({ id: g.t, label: g.t, items: g.ids.map((p) => ({ id: p, label: nameOf(p), description: tagOf(p), icon: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Thumb, { id: p }), kind: "radio", checked: p === r2.p })) })),
               onSelect: (it) => go(it.id, r2.s)
             }
           ),
-          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Tabs, { value: r2.s, onValueChange: (s) => go(r2.p, s), children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabsList, { "aria-label": "Sáu chặng", flush: !0, children: STAGES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabsTrigger, { value: s.id, children: s.t }, s.id)) }) })
+          r2.v === "hoc" && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Tabs, { value: r2.s, onValueChange: (s) => go(r2.p, s), children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(TabsList, { "aria-label": "Sáu chặng", flush: !0, children: STAGES.map((s) => /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(TabsTrigger, { value: s.id, children: s.t }, s.id)) }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(TabPanelTransition, { value: r2.v === "hoc" ? r2.s : r2.v, order: ["lo-trinh", ...STAGES.map((s) => s.id), "tu-duy"], children: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "body", children: [
-          r2.v === "lo-trinh" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Roadmap, { go }) : r2.v === "tu-duy" ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Thinking, {}) : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(StagePage, { p: r2.p, s: r2.s, go, children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(StageBody, { p: r2.p, s: r2.s }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("p", { className: "credit", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(TabPanelTransition, { value: r2.v === "hoc" ? r2.s : r2.v, order: ["lo-trinh", ...STAGES.map((s) => s.id), "tu-duy"], children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("div", { className: "body", children: [
+          r2.v === "lo-trinh" ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Roadmap, { go }) : r2.v === "tu-duy" ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Thinking, {}) : /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(StagePage, { p: r2.p, s: r2.s, go, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(StageBody, { p: r2.p, s: r2.s }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)("p", { className: "credit", children: [
             "Component và chuyển động từ ",
-            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("a", { href: "https://knowns-ui.com/", children: "Knowns UI" }),
+            /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { href: "https://knowns-ui.com/", children: "Knowns UI" }),
             ", bản miễn phí, giấy phép MIT, © 2026 Knowns Lab. Mỗi công thức trên trang đã được chạy thử trên bộ mô phỏng."
           ] })
         ] }, id) })
@@ -20791,7 +20895,7 @@ Error generating stack: ` + x.message + `
     ] });
   }
   startTheme();
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime21.jsx)(App, {}));
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime22.jsx)(App, {}));
 })();
 /*! Bundled license information:
 

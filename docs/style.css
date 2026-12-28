@@ -2362,6 +2362,7 @@
   --good: #b9efd2;
   --bad: #ffc2cf;
   --edge: #161618;
+  --mbody: #121212;
   --pad: #111;
   --pad-ink: #fff;
   --display: "M PLUS Rounded 1c","Be Vietnam Pro",sans-serif;
@@ -2381,6 +2382,7 @@
   --pad: #fff;
   --pad-ink: #111;
   --edge: #000;
+  --mbody: #454545;
 }
 :root, .shell {
   --primary: var(--tint);
@@ -2448,10 +2450,10 @@
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
-.logo {
-  width: 40px;
-  height: 40px;
+.mascot {
   flex: none;
+  display: block;
+  overflow: visible;
 }
 .stage .theme {
   margin-left: 4px;
@@ -2980,6 +2982,68 @@ ul.how {
   flex: none;
   margin-top: 4px;
 }
+.home {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 190px;
+  gap: 20px;
+  align-items: center;
+}
+.hero-m {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.hero-m button {
+  position: relative;
+  border-radius: 28px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hero-m button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.hero-m p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 2.8em;
+  color: var(--foreground);
+}
+.zz i {
+  position: absolute;
+  right: 10px;
+  top: 14px;
+  font: 800 20px/1 var(--display);
+  font-style: normal;
+  color: var(--tint);
+  animation: zz 3.2s var(--kn-ease-out) infinite;
+}
+.zz i+i {
+  font-size: 14px;
+  right: 26px;
+  top: 30px;
+  animation-delay: -1.6s;
+}
+@keyframes zz {
+  0% {
+    opacity: 0;
+    transform: translate(-8px,10px);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px,-14px);
+  }
+}
+.gate-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .where {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -3368,9 +3432,9 @@ label {
     font-size: 16px;
     margin-bottom: 6px;
   }
-  .logo {
-    width: 28px;
-    height: 28px;
+  .stage h1 .mascot {
+    width: 34px;
+    height: 34px;
   }
   .stage h1 a {
     gap: 7px;
@@ -3392,6 +3456,19 @@ label {
   }
 }
 @media (max-width:560px) {
+  .home {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .hero-m {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    text-align: left;
+    align-items: center;
+  }
+  .hero-m .mascot {
+    width: 104px;
+    height: 104px;
+  }
   main nav {
     gap: 4px 8px;
     flex-wrap: wrap;
